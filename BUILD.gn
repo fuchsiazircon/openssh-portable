@@ -1,0 +1,328 @@
+# Copyright 2017 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("openssh-portable") {
+  deps = [
+    ":ssh",
+    ":sshd",
+    ":ssh-keygen",
+    ":config-files",
+  ]
+}
+
+config("fuchsia") {
+  cflags = [
+    "-I" + rebase_path("."),
+    "-I" + rebase_path("fuchsia"),
+    "-Du_int64_t=uint64_t",
+    "-DSSHDIR=\"/system/data/ssh\"",
+    "-include",
+    rebase_path("fuchsia/fuchsia-compat.h"),
+  ]
+
+  configs = [
+    "//third_party/boringssl:boringssl_config",
+    "//third_party/zlib:zlib_config",
+  ]
+}
+
+copy("config-files") {
+  sources = ["fuchsia/sshd_config"]
+  outputs = ["$root_out_dir/{{source_file_part}}"]
+}
+
+source_set("fuchsia-compat") {
+  sources = [
+    "fuchsia/fuchsia-compat.c",
+  ]
+  configs += [ ":fuchsia" ]
+}
+
+static_library("libopenssh") {
+  sources = [
+    "bitmap.c",
+    "krl.c",
+    "ssh_api.c",
+    "sshbuf-getput-basic.c",
+    "sshbuf-getput-crypto.c",
+    "sshbuf-misc.c",
+    "sshbuf.c",
+    "ssherr.c",
+    "sshkey.c",
+  ]
+  configs += [ ":fuchsia" ]
+
+  deps = [
+    "//third_party/boringssl",
+    "//third_party/zlib",
+  ]
+}
+
+config("umac128_config") {
+  cflags = [
+    "-DUMAC_OUTPUT_LEN=16",
+    "-Dumac_new=umac128_new",
+    "-Dumac_update=umac128_update",
+    "-Dumac_final=umac128_final",
+    "-Dumac_delete=umac128_delete",
+    "-Dumac_ctx=umac128_ctx",
+  ]
+}
+
+source_set("umac128") {
+  sources = [
+    "umac.c",
+  ]
+  configs += [
+    ":umac128_config",
+    ":fuchsia",
+  ]
+}
+
+static_library("libssh") {
+  sources = [
+    "addrmatch.c",
+    "atomicio.c",
+    "authfd.c",
+    "authfile.c",
+    "blocks.c",
+    "bufaux.c",
+    "bufbn.c",
+    "bufec.c",
+    "buffer.c",
+    "canohost.c",
+    "chacha.c",
+    "channels.c",
+    "cipher-3des1.c",
+    "cipher-aes.c",
+    "cipher-aesctr.c",
+    "cipher-bf1.c",
+    "cipher-chachapoly.c",
+    "cipher-ctr.c",
+    "cipher.c",
+
+    #    "cleanup.c",
+    "compat.c",
+    "crc32.c",
+    "deattack.c",
+    "dh.c",
+    "digest-libc.c",
+    "digest-openssl.c",
+    "dispatch.c",
+    "dns.c",
+    "ed25519.c",
+    "entropy.c",
+    "fatal.c",
+    "fe25519.c",
+    "ge25519.c",
+    "gss-genr.c",
+    "hash.c",
+    "hmac.c",
+    "hostfile.c",
+    "kex.c",
+    "kexc25519.c",
+    "kexc25519c.c",
+    "kexc25519s.c",
+    "kexdh.c",
+    "kexdhc.c",
+    "kexdhs.c",
+    "kexecdh.c",
+    "kexecdhc.c",
+    "kexecdhs.c",
+    "kexgex.c",
+    "kexgexc.c",
+    "kexgexs.c",
+    "key.c",
+    "log.c",
+    "mac.c",
+    "match.c",
+    "md-sha256.c",
+    "misc.c",
+    "moduli.c",
+    "monitor_fdpass.c",
+    "msg.c",
+    "nchan.c",
+    "opacket.c",
+    "packet.c",
+    "platform-pledge.c",
+    "platform-tracing.c",
+    "poly1305.c",
+    "progressmeter.c",
+    "readpass.c",
+    "rijndael.c",
+    "rsa.c",
+    "sc25519.c",
+    "smult_curve25519_ref.c",
+    "ssh-dss.c",
+    "ssh-ecdsa.c",
+    "ssh-ed25519.c",
+    "ssh-pkcs11.c",
+    "ssh-rsa.c",
+    "ttymodes.c",
+    "uidswap.c",
+    "umac.c",
+    "utf8.c",
+    "uuencode.c",
+    "verify.c",
+    "xmalloc.c",
+  ]
+
+  deps = [
+    ":fuchsia-compat",
+    ":libopenssh",
+    ":openbsd-compat",
+    ":umac128",
+    "//third_party/boringssl",
+  ]
+  configs += [ ":fuchsia" ]
+}
+
+source_set("openbsd-compat") {
+  sources = [
+    "openbsd-compat/arc4random.c",
+    "openbsd-compat/base64.c",
+    "openbsd-compat/basename.c",
+    "openbsd-compat/bcrypt_pbkdf.c",
+    "openbsd-compat/bindresvport.c",
+    "openbsd-compat/blowfish.c",
+    "openbsd-compat/bsd-asprintf.c",
+    "openbsd-compat/bsd-closefrom.c",
+    "openbsd-compat/bsd-cray.c",
+    "openbsd-compat/bsd-cygwin_util.c",
+    "openbsd-compat/bsd-err.c",
+    "openbsd-compat/bsd-getpeereid.c",
+    "openbsd-compat/bsd-misc.c",
+    "openbsd-compat/bsd-nextstep.c",
+    "openbsd-compat/bsd-openpty.c",
+    "openbsd-compat/bsd-poll.c",
+    "openbsd-compat/bsd-setres_id.c",
+    "openbsd-compat/bsd-snprintf.c",
+    "openbsd-compat/bsd-statvfs.c",
+    "openbsd-compat/bsd-waitpid.c",
+    "openbsd-compat/daemon.c",
+    "openbsd-compat/dirname.c",
+    "openbsd-compat/explicit_bzero.c",
+    "openbsd-compat/fake-rfc2553.c",
+    "openbsd-compat/fmt_scaled.c",
+    "openbsd-compat/getcwd.c",
+    "openbsd-compat/getgrouplist.c",
+    "openbsd-compat/getopt_long.c",
+    "openbsd-compat/getrrsetbyname-ldns.c",
+    "openbsd-compat/getrrsetbyname.c",
+    "openbsd-compat/glob.c",
+    "openbsd-compat/inet_aton.c",
+    "openbsd-compat/inet_ntoa.c",
+    "openbsd-compat/inet_ntop.c",
+
+    #    "openbsd-compat/xcrypt.c",
+    "openbsd-compat/kludge-fd_set.c",
+    "openbsd-compat/md5.c",
+    "openbsd-compat/mktemp.c",
+    "openbsd-compat/openssl-compat.c",
+    "openbsd-compat/pwcache.c",
+    "openbsd-compat/readpassphrase.c",
+    "openbsd-compat/reallocarray.c",
+    "openbsd-compat/realpath.c",
+    "openbsd-compat/rmd160.c",
+    "openbsd-compat/rresvport.c",
+    "openbsd-compat/setenv.c",
+    "openbsd-compat/setproctitle.c",
+    "openbsd-compat/sha1.c",
+    "openbsd-compat/sha2.c",
+    "openbsd-compat/sigact.c",
+    "openbsd-compat/strcasestr.c",
+    "openbsd-compat/strlcat.c",
+    "openbsd-compat/strlcpy.c",
+    "openbsd-compat/strmode.c",
+    "openbsd-compat/strnlen.c",
+    "openbsd-compat/strptime.c",
+    "openbsd-compat/strsep.c",
+    "openbsd-compat/strtoll.c",
+    "openbsd-compat/strtonum.c",
+    "openbsd-compat/strtoul.c",
+    "openbsd-compat/strtoull.c",
+    "openbsd-compat/timingsafe_bcmp.c",
+    "openbsd-compat/vis.c",
+  ]
+  configs += [ ":fuchsia" ]
+}
+
+executable("ssh") {
+  sources = [
+    "clientloop.c",
+    "mux.c",
+    "readconf.c",
+    "ssh.c",
+    "sshconnect.c",
+    "sshconnect1.c",
+    "sshconnect2.c",
+    "sshtty.c",
+  ]
+  deps = [
+    ":libssh",
+  ]
+  configs += [ ":fuchsia" ]
+}
+
+executable("sshd") {
+  sources = [
+    "audit-bsm.c",
+    "audit-linux.c",
+    "audit.c",
+    "auth-bsdauth.c",
+    "auth-krb5.c",
+    "auth-options.c",
+    "auth-pam.c",
+    "auth-passwd.c",
+    "auth-rhosts.c",
+    "auth-shadow.c",
+    "auth-sia.c",
+    "auth-skey.c",
+    "auth.c",
+    "auth2-chall.c",
+    "auth2-gss.c",
+    "auth2-hostbased.c",
+    "auth2-kbdint.c",
+    "auth2-none.c",
+    "auth2-passwd.c",
+    "auth2-pubkey.c",
+    "auth2.c",
+    "groupaccess.c",
+    "gss-serv-krb5.c",
+    "gss-serv.c",
+    "loginrec.c",
+    "md5crypt.c",
+    "monitor.c",
+    "monitor_wrap.c",
+    "platform.c",
+    "sandbox-capsicum.c",
+    "sandbox-darwin.c",
+    "sandbox-null.c",
+    "sandbox-pledge.c",
+    "sandbox-rlimit.c",
+    "sandbox-seccomp-filter.c",
+    "sandbox-solaris.c",
+    "sandbox-systrace.c",
+    "servconf.c",
+    "serverloop.c",
+    "session.c",
+    "sftp-common.c",
+    "sftp-server.c",
+    "sshd.c",
+    "sshlogin.c",
+    "sshpty.c",
+  ]
+  configs += [ ":fuchsia" ]
+  deps = [
+    ":libssh",
+  ]
+}
+
+executable("ssh-keygen") {
+  configs += [ ":fuchsia" ]
+  sources = ["ssh-keygen.c", "cleanup.c"]
+  deps = [
+    ":libssh",
+  ]
+}
