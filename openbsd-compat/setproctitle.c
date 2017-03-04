@@ -43,7 +43,11 @@
 #endif
 #include <string.h>
 
+#ifdef HAVE_VIS_H
 #include <vis.h>
+#else
+#include "vis.h"
+#endif
 
 #define SPT_NONE	0	/* don't use it at all */
 #define SPT_PSTAT	1	/* use pstat(PSTAT_SETCMD, ...) */
