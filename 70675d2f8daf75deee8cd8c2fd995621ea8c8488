@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1f975f9_cfa12695",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-03-06T22:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2bfea0_3a4f0e70",
+      "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d412dd6_6ced87fc",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-06T19:20:33Z",
       "side": 1,
       "message": "why a static_library instead of a source_set? if there\u0027s a reason this is needed, add a comment",
+      "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86bc9034_3cc46894",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-03-06T22:13:57Z",
+      "side": 1,
+      "message": "Added comments explaining why.",
+      "parentUuid": "0d412dd6_6ced87fc",
       "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e06ded9b_7f0be952",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-03-06T22:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9799972_a5fc5dcb",
+      "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b49066ea_1b2584af",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-03-06T19:20:33Z",
       "side": 1,
       "message": "defines instead of -D",
+      "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97996c8b_bb69b046",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-03-06T22:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49066ea_1b2584af",
       "revId": "70675d2f8daf75deee8cd8c2fd995621ea8c8488",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
