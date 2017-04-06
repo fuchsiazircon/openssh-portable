@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3a7710_31f4d9b3",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-04-06T18:22:29Z",
+      "side": 1,
+      "message": "Should this be /system/data/sshd/authorized_keys ?",
+      "revId": "24b15e10b1f1bd046f3aa08e1e15c5df458ca5b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
