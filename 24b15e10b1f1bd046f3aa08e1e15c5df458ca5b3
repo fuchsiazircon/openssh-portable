@@ -34,6 +34,24 @@
       "revId": "24b15e10b1f1bd046f3aa08e1e15c5df458ca5b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e1af67_951de2c0",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-04-06T19:03:10Z",
+      "side": 1,
+      "message": "Ok.  I was just wondering if we wanted to use /system/data/ssh for the ssh client program and /system/data/sshd for the ssh server.  Doesn\u0027t matter much one way or another.",
+      "parentUuid": "daf85aa3_407ce0f4",
+      "revId": "24b15e10b1f1bd046f3aa08e1e15c5df458ca5b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
