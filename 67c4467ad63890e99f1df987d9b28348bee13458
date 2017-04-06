@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18ff48e7_2cff64c6",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-06T17:13:19Z",
+      "side": 1,
+      "message": "In practice we don\u0027t have that many child processes. A better optimization might just be to lower NUM_CHILDREN. Anyway, this is quicker than a wait syscall :)",
+      "parentUuid": "a0aa9b01_c073ffd4",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "67c4467ad63890e99f1df987d9b28348bee13458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e0c71f7_c1871f2b",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "64af5d36_8b326eeb",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-06T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0c71f7_c1871f2b",
+      "revId": "67c4467ad63890e99f1df987d9b28348bee13458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58d4426a_29d9db64",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-04-06T01:40:50Z",
       "side": 1,
       "message": "just i",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "67c4467ad63890e99f1df987d9b28348bee13458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfada870_68e8ea7e",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-06T17:13:19Z",
+      "side": 1,
+      "message": "Good catch. Thanks.",
+      "parentUuid": "58d4426a_29d9db64",
       "range": {
         "startLine": 69,
         "startChar": 17,
