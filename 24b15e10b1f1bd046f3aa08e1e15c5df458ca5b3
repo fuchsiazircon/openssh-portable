@@ -16,6 +16,24 @@
       "revId": "24b15e10b1f1bd046f3aa08e1e15c5df458ca5b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf85aa3_407ce0f4",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-06T18:36:25Z",
+      "side": 1,
+      "message": "No, all of this goes in /system/data/ssh/. There is no /system/data/sshd/",
+      "parentUuid": "da3a7710_31f4d9b3",
+      "revId": "24b15e10b1f1bd046f3aa08e1e15c5df458ca5b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
