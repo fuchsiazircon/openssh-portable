@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3747654c_9b3bd5ff",
+        "filename": "fuchsia/developer-keys/developer-keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2017-04-07T07:26:02Z",
+      "side": 1,
+      "message": "it still seems to try to create a file. will this toss an exception sicne the path isn\u0027t present?",
+      "revId": "18a693668590febd9fc265b627cc711ecc61d9a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
