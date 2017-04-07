@@ -16,6 +16,24 @@
       "revId": "18a693668590febd9fc265b627cc711ecc61d9a8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "980a699f_28909da6",
+        "filename": "fuchsia/developer-keys/developer-keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5231
+      },
+      "writtenOn": "2017-04-07T07:32:09Z",
+      "side": 1,
+      "message": "this is being created in the output dir, to go onto the target device. it is necessary or else some later step will complain that authorized_keys doesn\u0027t exist.",
+      "parentUuid": "3747654c_9b3bd5ff",
+      "revId": "18a693668590febd9fc265b627cc711ecc61d9a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
