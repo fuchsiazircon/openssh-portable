@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55dafe02_659a9e2d",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5035
+      },
+      "writtenOn": "2017-04-12T22:18:38Z",
+      "side": 1,
+      "message": "Great. Did you end-up generating a random key on the other side or baking-in a pre-generated one?\n\nPlease also add:\n\nForwardAgent no\nForwardX11 no\nGSSAPIDelegateCredentials no",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "50db45752500cd0391b650503e6cfc94ecbc9201",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
