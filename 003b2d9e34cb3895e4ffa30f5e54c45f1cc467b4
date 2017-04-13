@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b0775c_26a878d5",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "Should this be `authorized-keys` ?",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d2419ac_a7525a00",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "Is \"foo\" a Magenta device name? If so, could you use aaaa-bbbb-cccc-dddd format to make this obvious?",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fc7f6a4_b6d0bd58",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "Same here about the device name.",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65ca27bd_0e9e925c",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "Eventually, it would be nice if ssh understood Magenta device names.",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a21baa_8905aad0",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "It\u0027s a little ambiguous that \"local\" and \"remote\" are actually paths. Maybe /local/path/file.txt and /remote/path/file.txt?",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "623af8e2_94504171",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5190
+      },
+      "writtenOn": "2017-04-13T23:46:41Z",
+      "side": 1,
+      "message": "Please list a couple of the most obvious. IIRC, it acts as a dumb terminal and does not handle escape sequences.",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
