@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c4bf9dc_ba9aac66",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b0775c_26a878d5",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d2419ac_a7525a00",
         "filename": "fuchsia/README.md",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-13T23:46:41Z",
       "side": 1,
       "message": "Is \"foo\" a Magenta device name? If so, could you use aaaa-bbbb-cccc-dddd format to make this obvious?",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318740dc_2839c716",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2419ac_a7525a00",
       "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "064e3274_afeeca1d",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc7f6a4_b6d0bd58",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65ca27bd_0e9e925c",
         "filename": "fuchsia/README.md",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-04-13T23:46:41Z",
       "side": 1,
       "message": "Eventually, it would be nice if ssh understood Magenta device names.",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fec09f11_7dff3eb8",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "I understand that dalesat is working on mdns support which means we\u0027ll just be able to use our system resolver to get the addresses.",
+      "parentUuid": "65ca27bd_0e9e925c",
       "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ac43157d_73542025",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a21baa_8905aad0",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "623af8e2_94504171",
         "filename": "fuchsia/README.md",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2017-04-13T23:46:41Z",
       "side": 1,
       "message": "Please list a couple of the most obvious. IIRC, it acts as a dumb terminal and does not handle escape sequences.",
+      "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2d753eb_76aa349f",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-17T17:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623af8e2_94504171",
       "revId": "003b2d9e34cb3895e4ffa30f5e54c45f1cc467b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
