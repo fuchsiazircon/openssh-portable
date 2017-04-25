@@ -4,6 +4,7 @@
 
 #include <launchpad/launchpad.h>
 #include <magenta/syscalls.h>
+#include <mxio/io.h>
 #include <pthread.h>
 #include <pwd.h>
 #include <signal.h>
@@ -11,8 +12,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/types.h>
+#include <unistd.h>
 
 #include "openbsd-compat/bsd-misc.h"
+#include "misc.h"
 
 int chroot(const char *path) { return -1; }
 
@@ -100,7 +103,157 @@ static void* wait_thread_func(void* voidp) {
   return NULL;
 }
 
-pid_t fuchsia_launch_child(const char *command, int in, int out, int err) {
+// Write to a non-blocking fd, blocking until writing has completed or an error has occurred.
+static bool blocking_write(int fd, const char *buffer, size_t length) {
+  uint32_t events;
+  size_t offset = 0;
+  while (offset < length) {
+    mxio_wait_fd(fd, MXIO_EVT_WRITABLE, &events, MX_TIME_INFINITE);
+    ssize_t length_written = write(fd, buffer+offset, length-offset);
+    if (length_written <= 0) {
+      // EOF or error.
+      return false;
+    }
+    offset += length_written;
+  }
+  return true;
+}
+
+// A thread that processes output.
+// Currently just nothing but shuffle bytes.
+static void* process_input_thread_func(void* voidp) {
+  int *fds = voidp;
+  char buf[128];
+
+  for (;;) {
+    uint32_t events;
+    mxio_wait_fd(fds[0], MXIO_EVT_READABLE, &events, MX_TIME_INFINITE);
+    int l = read(fds[0], buf, sizeof(buf));
+    if (l <= 0) {
+      // EOF or error.
+      break;
+    }
+    if (!blocking_write(fds[1], buf, l)) {
+      break;
+    }
+  }
+
+  close(fds[0]);
+  close(fds[1]);
+
+  free(fds);
+
+return NULL;
+}
+
+// Start an input processing thread that reads from fd.
+// The returned fd will receive the processed input.
+static int run_input_processing_thread(int fd) {
+  int pip[2];
+  if (pipe(pip) < 0) {
+    fprintf(stderr, "Error creating pipe: %s\n", strerror(errno));
+    return -1;
+  }
+
+  set_nonblock(pip[0]);
+  set_nonblock(pip[1]);
+
+  // Allocate the structure to send the fds to the thread.
+  int* fds = malloc(2*sizeof(int));
+  fds[0] = fd;
+  fds[1] = pip[1];
+
+  // Start the thread.
+  pthread_t processing_thread;
+  if (pthread_create(&processing_thread, NULL, process_input_thread_func, fds) != 0) {
+    fprintf(stderr, "Failed to create input processing thread for %d: %s\n", fd, strerror(errno));
+    return -1;
+  }
+
+  return pip[0];
+}
+
+// A thread that processes output.
+// Currently just does \n -> \r\n translation.
+static void* process_output_thread_func(void* voidp) {
+  int *fds = voidp;
+  char buf[128];
+
+  for (;;) {
+    uint32_t events;
+    mxio_wait_fd(fds[0], MXIO_EVT_READABLE, &events, MX_TIME_INFINITE);
+    int l = read(fds[0], buf, sizeof(buf));
+    if (l <= 0) {
+      // EOF or error.
+      break;
+    }
+    char *p = buf;
+    while (l > 0) {
+      char *lf = memchr(p, '\n', l);
+      if (lf == NULL) {
+        // No \n found.
+        if (!blocking_write(fds[1], p, l)) {
+          goto out_end;
+        }
+        break;
+      } else {
+        // \n found at lf.
+        if (lf != p) {
+          // There are some bytes to print there first.
+          if (!blocking_write(fds[1], p, lf - p)) {
+            goto out_end;
+          }
+        }
+        // Send \r\n.
+        const char* crlf = "\r\n";
+        if (!blocking_write(fds[1], crlf, 2)) {
+          goto out_end;
+        }
+        // Skip over the \n and what came before it.
+        l -= (lf - p) + 1;
+        p = lf + 1;
+      }
+    }
+  }
+out_end:
+
+  close(fds[0]);
+  close(fds[1]);
+
+  free(fds);
+
+  return NULL;
+}
+
+// Start an output processing thread that reads from fd.
+// The returned fd will receive the processed output.
+static int run_output_processing_thread(int fd) {
+  // Create a pipe to return processed bytes.
+  int pip[2];
+  if (pipe(pip) < 0) {
+    fprintf(stderr, "Error creating pipe: %s\n", strerror(errno));
+    return -1;
+  }
+
+  set_nonblock(pip[0]);
+  set_nonblock(pip[1]);
+
+  // Allocate the structure to send the fds to the thread.
+  int* fds = malloc(2*sizeof(int));
+  fds[0] = pip[0];
+  fds[1] = fd;
+
+  // Start the thread.
+  pthread_t processing_thread;
+  if (pthread_create(&processing_thread, NULL, process_output_thread_func, fds) != 0) {
+    fprintf(stderr, "Failed to create output processing thread for %d: %s\n", fd, strerror(errno));
+    return -1;
+  }
+
+  return pip[1];
+}
+
+pid_t fuchsia_launch_child(const char *command, int in, int out, int err, bool transform) {
   const char *argv[ARGV_MAX];
   int argc = 1;
   argv[0] = "/boot/bin/sh";
@@ -111,6 +264,17 @@ pid_t fuchsia_launch_child(const char *command, int in, int out, int err) {
     command = argv[0];
   }
   argv[argc] = NULL;
+
+  if (transform) {
+    in = run_input_processing_thread(in);
+    bool same = (out == err);
+    out = run_output_processing_thread(out);
+    if (same) {
+      err = out;
+    } else {
+      err = run_output_processing_thread(err);
+    }
+  }
 
   launchpad_t *lp;
   launchpad_create(0, command, &lp);
@@ -136,6 +300,7 @@ pid_t fuchsia_launch_child(const char *command, int in, int out, int err) {
   mx_status_t status = launchpad_go(lp, &proc, &errmsg);
   if (status < 0) {
     fprintf(stderr, "error from launchpad_go: %s\n", errmsg);
+    fprintf(stderr, " status=%d\n", launchpad_get_status(lp));
     exit(1);
   }
 
@@ -147,6 +312,7 @@ pid_t fuchsia_launch_child(const char *command, int in, int out, int err) {
   pthread_t wait_thread;
   if (pthread_create(&wait_thread, NULL, wait_thread_func, (void*)child) != 0) {
     fprintf(stderr, "Failed to create process waiter thread: %s\n", strerror(errno));
+    exit(1);
   }
 
   return pid;
