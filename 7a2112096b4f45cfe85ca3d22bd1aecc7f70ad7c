@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2855e1_1bd9cee8",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "const char* buffer",
+      "range": {
+        "startLine": 107,
+        "startChar": 44,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9eac20c_2d5946e3",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "This can fail on the arguments being invalid or the wait itself failing internally.",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "395ec54d_ceb1a25c",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "int* fds\n\nCheck voidp isn\u0027t NULL?",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1073c2_f9479447",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76befa5c_526a76e8",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "nit: generally please use something more greppable than \u0027L\u0027, even if it\u0027s not a problem in this particular context.",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 9
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b738b2fd_b6e6f40b",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "Missing indent.",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e125c2df_79fbc79c",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "Does fd need to be validated, or is it ok to fail later for bad args?",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd06203_f4d5d064",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "Check allocation.",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d4e91a_d24cee8f",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "int* fds",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 7
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9f35b7_8f8aa491",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "Same as above about \u0027L\u0027, except more important here because it\u0027s used below as well.",
+      "range": {
+        "startLine": 185,
+        "startChar": 3,
+        "endLine": 186,
+        "endChar": 9
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0c54dc_6b2cf28a",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "char* p",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f0eae1_630a2b38",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "char* lf",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 12
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264939c0_0b92769f",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "If malloc fails?",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557a8545_bf965842",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "if (out \u003d\u003d err) { without the intermediate same \u003d seems fine here. Was same used for something else before?",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b09d352_e8937cc2",
+        "filename": "session.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T18:59:21Z",
+      "side": 1,
+      "message": "nit: rest of the file uses tabs.",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
