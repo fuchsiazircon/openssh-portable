@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b23511c1_5225484c",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T19:18:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b258aa9_893e098d",
+      "range": {
+        "startLine": 107,
+        "startChar": 44,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9eac20c_2d5946e3",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "This is only called from one place so it *shouldn\u0027t* be null ever...",
       "parentUuid": "395ec54d_ceb1a25c",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6749770_f3802202",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T19:18:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b4467b3_ec8eb602",
       "range": {
         "startLine": 125,
         "startChar": 2,
@@ -277,6 +325,24 @@
       "side": 1,
       "message": "It\u0027s okay. In practice the will more likely fail later because someone goes and closes that fd unexpectedly...",
       "parentUuid": "e125c2df_79fbc79c",
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3faf39cb_f59759b0",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T19:18:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ffa8c56_b57fa3b0",
       "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -564,6 +630,30 @@
       "side": 1,
       "message": "The value of our changes on line 271 so I need to do the check first.",
       "parentUuid": "557a8545_bf965842",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "7a2112096b4f45cfe85ca3d22bd1aecc7f70ad7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4511da33_8ccbae31",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5232
+      },
+      "writtenOn": "2017-04-25T19:18:31Z",
+      "side": 1,
+      "message": "doh, gotcha.",
+      "parentUuid": "cf2195f8_7180ba1d",
       "range": {
         "startLine": 270,
         "startChar": 1,
