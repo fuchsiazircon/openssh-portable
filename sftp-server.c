@@ -1100,6 +1100,7 @@ process_remove(u_int32_t id)
 	logit("remove name \"%s\"", name);
 	r = unlink(name);
 	status = (r == -1) ? errno_to_portable(errno) : SSH2_FX_OK;
+	status = (status == SSH2_FX_NO_SUCH_FILE) ? SSH2_FX_OK : status;
 	send_status(id, status);
 	free(name);
 }
