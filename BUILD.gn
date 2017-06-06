@@ -2,8 +2,38 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-group("openssh-portable") {
+import("//packages/package.gni")
+
+package("openssh-portable") {
   deps = [
+    ":all",
+  ]
+
+  binaries = [
+    {
+      name = "scp"
+    },
+
+    {
+      name = "sftp-server"
+    },
+
+    {
+      name = "sshd"
+    },
+
+    {
+      name = "sshd_config"
+    },
+
+    {
+      name = "ssh-keygen"
+    },
+  ]
+}
+
+group("all") {
+  public_deps = [
     ":config-files",
     ":scp",
     ":sftp-server",
