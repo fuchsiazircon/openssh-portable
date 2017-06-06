@@ -2,8 +2,30 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-group("developer-keys") {
+import("//packages/package.gni")
+
+package("developer-keys") {
   deps = [
+    ":all",
+  ]
+
+  binaries = [
+    {
+      name = "ssh-keys/authorized_keys"
+    },
+
+    {
+      name = "ssh-keys/ssh_host_ed25519_key"
+    },
+
+    {
+      name = "ssh-keys/ssh_host_ed25519_key.pub"
+    },
+  ]
+}
+
+group("all") {
+  public_deps = [
     ":authorized_keys",
     ":host_key",
     ":id_key",
@@ -22,7 +44,7 @@ action("host_key") {
   ]
   outputs = [
     key_file,
-    key_file + ".pub"
+    key_file + ".pub",
   ]
 }
 
@@ -35,7 +57,7 @@ action("id_key") {
   ]
   outputs = [
     key_file,
-    key_file + ".pub"
+    key_file + ".pub",
   ]
 }
 
