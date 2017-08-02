@@ -16,6 +16,24 @@
       "revId": "3c5517179c7de3deea1c96c8fe6140aaaafd24de",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e034538_629092c0",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2017-08-02T17:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d9eefe_93292482",
+      "revId": "3c5517179c7de3deea1c96c8fe6140aaaafd24de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
