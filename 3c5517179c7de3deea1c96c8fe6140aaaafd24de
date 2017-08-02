@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2d9eefe_93292482",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-08-02T17:06:54Z",
+      "side": 1,
+      "message": "could we put the local username in the path? /tmp/fuchsia-ssh-$USER/....?",
+      "revId": "3c5517179c7de3deea1c96c8fe6140aaaafd24de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
