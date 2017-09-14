@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c74f376a_27506ee2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2017-09-14T20:58:02Z",
+      "side": 1,
+      "message": "I think this example would be helpful in declare_args(); at least, the piece that points to $HOME/.ssh/id_rsa.pub as a typical value.",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40555c3_db8fec2b",
+        "filename": "fuchsia/developer-keys/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2017-09-14T20:58:02Z",
+      "side": 1,
+      "message": "This name kind of implies that it could refer to multiple files; maybe \"extra_authorized_keys_file\"?\n\nOr even \"extra_ssh_authorized_keys_file\" to make it clear that this is SSH-related?",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d157450d_26f224ef",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2017-09-14T20:58:02Z",
+      "side": 1,
+      "message": "Please add a comment on the intent of this script since the syntax is kind of obscure. Could be a usage string at the top like \"concat_authorized_keys.sh \u003coutput-file\u003e \u003cinput-files\u003e...\".\n\nAlso, this script will block on stdin if given one argument; consider adding a $# check at the top.\n\nAnd, on the off chance that one of the paths includes a space, consider adding quotes:\n\n  cat \"${@:2}\" \u003e \"$1\"\n\n(this does the Right Thing with $@, yielding multiple quoted arguments to cat)",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
