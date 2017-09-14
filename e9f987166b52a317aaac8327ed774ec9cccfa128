@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "208e059d_40208147",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-09-14T20:59:26Z",
+      "side": 1,
+      "message": "Would it be possible to write this in Python please? I\u0027d like to eventually disallow using shell script from GN, because it makes the build more difficult to manage (if you remove all restrictions, people use all kinds of crazy stuff like Perl etc.)",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d157450d_26f224ef",
         "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
         "patchSetId": 1
