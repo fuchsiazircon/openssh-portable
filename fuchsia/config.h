@@ -681,7 +681,7 @@
 #define HAVE_LANGINFO_H 1
 
 /* Define to 1 if you have the <lastlog.h> header file. */
-#define HAVE_LASTLOG_H 1
+/* #undef HAVE_LASTLOG_H */
 
 /* Define if you want ldns support */
 /* #undef HAVE_LDNS */
@@ -1336,16 +1336,16 @@
 #define HAVE_UTIME_H 1
 
 /* Define to 1 if you have the `utmpname' function. */
-#define HAVE_UTMPNAME 1
+/* #undef HAVE_UTMPNAME */
 
 /* Define to 1 if you have the `utmpxname' function. */
-#define HAVE_UTMPXNAME 1
+/* #undef HAVE_UTMPXNAME */
 
 /* Define to 1 if you have the <utmpx.h> header file. */
-#define HAVE_UTMPX_H 1
+/* #undef HAVE_UTMPX_H */
 
 /* Define to 1 if you have the <utmp.h> header file. */
-#define HAVE_UTMP_H 1
+/* #undef HAVE_UTMP_H */
 
 /* define if you have u_char data type */
 #define HAVE_U_CHAR 1
