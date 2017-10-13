@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bd90dd2d_a29e496e",
+        "filename": "ssh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T21:03:23Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to file bugs on people and delay the removal of the libc functions until they\u0027re fixed.",
+      "parentUuid": "dfdda710_0857a8f7",
+      "revId": "a9bfcd114e8d3b0a69d8d92d4ddc689784e85d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afcf22d7_553cc7b7",
         "filename": "ssh.c",
         "patchSetId": 2
