@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98e733af_a239a497",
+        "filename": "ssh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T20:44:21Z",
+      "side": 1,
+      "message": "This whole function should just be stubbed out or not defined and it\u0027s caller changed.\nIt\u0027s all stuff that will never work this way on Fuchsia and is not being used at all.",
+      "revId": "a9bfcd114e8d3b0a69d8d92d4ddc689784e85d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcf22d7_553cc7b7",
+        "filename": "ssh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T20:44:21Z",
+      "side": 1,
+      "message": "Just disable -f support and all this code can go away (maybe just #if 0 out the functions).",
+      "revId": "a9bfcd114e8d3b0a69d8d92d4ddc689784e85d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026190ae_c8b081df",
+        "filename": "sshd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T20:44:21Z",
+      "side": 1,
+      "message": "Just make it refuse to work without -D and remove or #if 0 all the code that implies.",
+      "revId": "a9bfcd114e8d3b0a69d8d92d4ddc689784e85d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
