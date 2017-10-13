@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2903d2d0_26d6f207",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T23:00:38Z",
+      "side": 1,
+      "message": "I\u0027d define these two and DISABLE_LASTLOG even if they\u0027re redundant.",
+      "revId": "5cd0675e28d7a4f5ad115d31bb516ff6670e4cf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
