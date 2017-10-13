@@ -16,6 +16,24 @@
       "revId": "b7d845b77488ec5f744a115918f47fc88c77db3f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94dd8aba_72de6990",
+        "filename": "ssh.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-10-13T20:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f870fe_2a411345",
+      "revId": "b7d845b77488ec5f744a115918f47fc88c77db3f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
