@@ -850,7 +850,7 @@
 /* #undef HAVE_PAM_PUTENV */
 
 /* Define to 1 if you have the <paths.h> header file. */
-#define HAVE_PATHS_H 1
+/* #undef HAVE_PATHS_H */
 
 /* Define if you have ut_pid in utmp.h */
 #define HAVE_PID_IN_UTMP 1
