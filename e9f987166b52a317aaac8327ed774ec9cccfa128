@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbf334a8_08fdc264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-10-26T18:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74f376a_27506ee2",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e40555c3_db8fec2b",
         "filename": "fuchsia/developer-keys/BUILD.gn",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d61690_35e3db42",
+        "filename": "fuchsia/developer-keys/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-10-26T18:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e40555c3_db8fec2b",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "424ce92d_838d1365",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-10-26T18:49:09Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it in shell because it\u0027s simple. There are a lot of shell scripts in our build system so while I\u0027m adding a new script I\u0027m not adding a new language (like Perl).",
+      "parentUuid": "208e059d_40208147",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d157450d_26f224ef",
         "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5769d8f3_b9a1a18c",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-10-26T18:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d157450d_26f224ef",
+      "revId": "e9f987166b52a317aaac8327ed774ec9cccfa128",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
