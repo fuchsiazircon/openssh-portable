@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775aeeca_da024b04",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2017-10-26T23:13:02Z",
+      "side": 1,
+      "message": "Safer to add double quotes around \"$1\" here and below, in case the filename has spaces in it. (I\u0027m always paranoid about \"rm -f\" calls)",
+      "revId": "9612d959b2433e8bbe8b63e2e7da72a9c972d054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
