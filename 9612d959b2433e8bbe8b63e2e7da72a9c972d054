@@ -16,6 +16,24 @@
       "revId": "9612d959b2433e8bbe8b63e2e7da72a9c972d054",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76535fff_7e75fa16",
+        "filename": "fuchsia/developer-keys/concat_authorized_keys.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-10-27T15:20:13Z",
+      "side": 1,
+      "message": "At least it\u0027s not rm -rf. Unless $1 is \"-r /\"...",
+      "parentUuid": "775aeeca_da024b04",
+      "revId": "9612d959b2433e8bbe8b63e2e7da72a9c972d054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
