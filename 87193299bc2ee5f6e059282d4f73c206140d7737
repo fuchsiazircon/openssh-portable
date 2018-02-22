@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cebe6d7_88fde45c",
+        "filename": "session.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-02-22T20:49:45Z",
+      "side": 1,
+      "message": "maybe gate this on HAVE_PATHS_H or _PATH_MAILDIR instead of __Fuchsia__?",
+      "revId": "87193299bc2ee5f6e059282d4f73c206140d7737",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
