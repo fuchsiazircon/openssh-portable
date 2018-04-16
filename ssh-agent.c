@@ -1286,7 +1286,11 @@ skip:
 
 	while (1) {
 		prepare_poll(&pfd, &npfd, &timeout);
+#ifdef __Fuchsia__
+		result = fuchsia_select(max_fd + 1, readsetp, writesetp, tvp);
+#else
 		result = poll(pfd, npfd, timeout);
+#endif
 		saved_errno = errno;
 		if (parent_alive_interval != 0)
 			check_parent_exists();
