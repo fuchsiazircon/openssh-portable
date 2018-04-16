@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bb851d52_1c64ef3d",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-16T23:49:24Z",
+      "side": 1,
+      "message": "whoops, fixed",
+      "parentUuid": "edece0ab_53a6af38",
+      "range": {
+        "startLine": 382,
+        "startChar": 18,
+        "endLine": 382,
+        "endChar": 27
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72c396cc_9209ae12",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-04-16T21:59:24Z",
       "side": 1,
       "message": "I\u0027d say \"Don\u0027t accept\" rather than \"ignore\", and maybe mention this constraint by the header declaration.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 10
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e00c78_ffcb5868",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-16T23:49:24Z",
+      "side": 1,
+      "message": "actually i can just drop the parameter.",
+      "parentUuid": "72c396cc_9209ae12",
       "range": {
         "startLine": 390,
         "startChar": 4,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b7719b93_4de6da1e",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-16T23:49:24Z",
+      "side": 1,
+      "message": "removed the parameter",
+      "parentUuid": "486eb977_cd1c5a25",
+      "range": {
+        "startLine": 391,
+        "startChar": 15,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25530111_0f7c531f",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -108,6 +180,24 @@
       "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2cbb422_7e7bad08",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-16T23:49:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25530111_0f7c531f",
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +235,30 @@
       "writtenOn": "2018-04-16T22:44:16Z",
       "side": 1,
       "message": "There are many calls to select in the openssh codebase and this only attempts to support the functionality needed in a few of them. Maybe document what the limitations are here and/or which users of select are being considered.",
+      "range": {
+        "startLine": 13,
+        "startChar": 64,
+        "endLine": 13,
+        "endChar": 71
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92669e94_a96a5ee1",
+        "filename": "fuchsia/fuchsia-compat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-16T23:49:24Z",
+      "side": 1,
+      "message": "With this patch none of the programs defined in https://fuchsia.googlesource.com/third_party/openssh-portable/+/master/BUILD.gn#7 link against the \u0027select\u0027 symbol from libc, so this is comprehensive of all use cases we care about on target.  I expect the API to diverge from libc select() in order to be less heavyweight.",
+      "parentUuid": "50b5e448_babde043",
       "range": {
         "startLine": 13,
         "startChar": 64,
