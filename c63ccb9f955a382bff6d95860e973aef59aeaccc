@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "486eb977_cd1c5a25",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-04-16T22:04:15Z",
+      "side": 1,
+      "message": "Maybe this should be an assertion failure.",
+      "range": {
+        "startLine": 391,
+        "startChar": 15,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee03dc45_111f59ba",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
