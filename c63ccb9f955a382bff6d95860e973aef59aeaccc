@@ -114,6 +114,29 @@
       "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b5e448_babde043",
+        "filename": "fuchsia/fuchsia-compat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-04-16T22:44:16Z",
+      "side": 1,
+      "message": "There are many calls to select in the openssh codebase and this only attempts to support the functionality needed in a few of them. Maybe document what the limitations are here and/or which users of select are being considered.",
+      "range": {
+        "startLine": 13,
+        "startChar": 64,
+        "endLine": 13,
+        "endChar": 71
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
