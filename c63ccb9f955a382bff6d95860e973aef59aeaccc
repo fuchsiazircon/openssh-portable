@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9b59ce5_a2f35045",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-16T22:41:57Z",
+      "side": 1,
+      "message": "701",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edece0ab_53a6af38",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
