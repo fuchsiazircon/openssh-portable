@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edece0ab_53a6af38",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-16T21:59:24Z",
+      "side": 1,
+      "message": "inefficient?",
+      "range": {
+        "startLine": 382,
+        "startChar": 18,
+        "endLine": 382,
+        "endChar": 27
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c396cc_9209ae12",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-16T21:59:24Z",
+      "side": 1,
+      "message": "I\u0027d say \"Don\u0027t accept\" rather than \"ignore\", and maybe mention this constraint by the header declaration.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 10
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee03dc45_111f59ba",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-16T21:59:24Z",
+      "side": 1,
+      "message": "Slightly longer than 100 columns.",
+      "range": {
+        "startLine": 448,
+        "startChar": 93,
+        "endLine": 448,
+        "endChar": 96
+      },
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
