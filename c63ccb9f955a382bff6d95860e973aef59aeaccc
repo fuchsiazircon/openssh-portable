@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "25530111_0f7c531f",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-16T23:08:08Z",
+      "side": 1,
+      "message": "I get this compile error:\n\n../../third_party/openssh-portable/fuchsia/fuchsia-compat.c:396:14: error: variable-sized object may not be initialized\n        fdio_t* ios[nfds] \u003d { 0 };\n                    ^~~~",
+      "revId": "c63ccb9f955a382bff6d95860e973aef59aeaccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee03dc45_111f59ba",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
