@@ -22,6 +22,30 @@
       "revId": "810daa94bca2cccaa7435d39d458011cb6f20abe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e7e797_67e727d8",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-17T22:13:27Z",
+      "side": 1,
+      "message": "Yes, that is true but since this is basically an internal error (i.e. should never ever happen) I think deviating from the spec is OK.  I\u0027m not sure how to implement the full POSIX behavior without storing an extra copy of the fd_set, and the callers to this never look at the file sets in the error case, so I think this is sufficient for openssh.  This would not be great in a general-purpose select() implementation, but this isn\u0027t a fully general select() implementation.",
+      "parentUuid": "a2c877ef_e3044117",
+      "range": {
+        "startLine": 488,
+        "startChar": 1,
+        "endLine": 490,
+        "endChar": 16
+      },
+      "revId": "810daa94bca2cccaa7435d39d458011cb6f20abe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
