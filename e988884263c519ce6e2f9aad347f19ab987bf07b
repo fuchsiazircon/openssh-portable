@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a832b9_bb7d34ce",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-17T21:57:31Z",
+      "side": 1,
+      "message": "Is \"this\" the __fdio_wait_begin call? That just munges from fd+pollbits -\u003e handle+zx::signals. It doesn\u0027t upref the fdio_t. It\u0027s the __fdio_fd_to_io that uprefs.",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 87
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f199a01_1f775997",
+        "filename": "ssh-agent.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-17T21:57:31Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1446,
+        "startChar": 59,
+        "endLine": 1446,
+        "endChar": 63
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d8e678_1660d44a",
+        "filename": "ssh-pkcs11-helper.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-17T21:57:31Z",
+      "side": 1,
+      "message": "Is this code built? Shouldn\u0027t it not be taking NULL for the non-existent exceptfd parameter?",
+      "range": {
+        "startLine": 326,
+        "startChar": 40,
+        "endLine": 326,
+        "endChar": 44
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3046bd96_f7b78fd2",
+        "filename": "sshconnect.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-17T21:57:31Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 366,
+        "startChar": 39,
+        "endLine": 366,
+        "endChar": 43
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
