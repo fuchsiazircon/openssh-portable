@@ -22,6 +22,29 @@
       "revId": "687e3251237fae5ae0c90b3d44b5d99c1c2f2752",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb076c15_c5f54abf",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-04-17T19:34:01Z",
+      "side": 1,
+      "message": "next time i\u0027d be nice to format separately :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "687e3251237fae5ae0c90b3d44b5d99c1c2f2752",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
