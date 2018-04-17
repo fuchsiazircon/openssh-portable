@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1eaa0de6_6010d16f",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-17T22:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a832b9_bb7d34ce",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 87
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f199a01_1f775997",
         "filename": "ssh-agent.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-17T21:57:31Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1446,
+        "startChar": 59,
+        "endLine": 1446,
+        "endChar": 63
+      },
+      "revId": "e988884263c519ce6e2f9aad347f19ab987bf07b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e3e413_12fbed5f",
+        "filename": "ssh-agent.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-04-17T22:06:52Z",
+      "side": 1,
+      "message": "hm, yeah we don\u0027t build these apparently. i\u0027ll update them since we might want to use them in the future",
+      "parentUuid": "1f199a01_1f775997",
       "range": {
         "startLine": 1446,
         "startChar": 59,
