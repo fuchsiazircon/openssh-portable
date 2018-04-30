@@ -26,7 +26,7 @@ HostKey /data/ssh/ssh_host_ed25519_key
 
 # Logging
 #SyslogFacility AUTH
-LogLevel ERROR
+LogLevel DEBUG
 
 # Authentication:
 
@@ -93,7 +93,7 @@ PasswordAuthentication no
 #PrintMotd yes
 #PrintLastLog yes
 TCPKeepAlive no
-ClientAliveInterval 1
+ClientAliveInterval 0
 ClientAliveCountMax 5
 #UseLogin no
 UsePrivilegeSeparation no
@@ -120,3 +120,5 @@ Subsystem	sftp	/system/bin/sftp-server
 #	AllowTcpForwarding no
 #	PermitTTY no
 #	ForceCommand cvs server
+
+PermitTTY yes
