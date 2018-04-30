@@ -13,6 +13,6 @@ Host *
   ControlPersist yes
   ControlMaster auto
   ControlPath /tmp/fuchsia-$USER-%r@%h:%p
-  ServerAliveInterval 1
+  ServerAliveInterval 0
   ServerAliveCountMax 1
 EOF
