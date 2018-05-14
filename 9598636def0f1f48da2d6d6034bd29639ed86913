@@ -16,6 +16,23 @@
       "revId": "9598636def0f1f48da2d6d6034bd29639ed86913",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9c485b_0756f018",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 18695
+      },
+      "writtenOn": "2018-05-14T23:20:43Z",
+      "side": 1,
+      "message": "technically errno will not be set if length_written \u003d\u003d 0 (line 121). So the logic is incorrect, and this could pickup an old value of errno.",
+      "revId": "9598636def0f1f48da2d6d6034bd29639ed86913",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
