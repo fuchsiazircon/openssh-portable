@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5666d217_8913ce3e",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-05-14T23:40:09Z",
+      "side": 1,
+      "message": "Well it won\u0027t get an EINTR since the fd is non-blocking and we really need to redo to wait too.",
+      "parentUuid": "49325a84_b91b1d2f",
+      "revId": "9598636def0f1f48da2d6d6034bd29639ed86913",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a9c485b_0756f018",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "9598636def0f1f48da2d6d6034bd29639ed86913",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b26287_ac376752",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-05-14T23:40:09Z",
+      "side": 1,
+      "message": "Good call. Fixed in follow-up.",
+      "parentUuid": "3a9c485b_0756f018",
+      "revId": "9598636def0f1f48da2d6d6034bd29639ed86913",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
