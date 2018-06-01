@@ -383,31 +383,13 @@ pid_t waitpid(pid_t pid, int* status, int options) {
 	return pid;
 }
 
-// This is a very inefficient way to emulate select() by creating a port, adding all of the fds
-// of interest as async waits, and blocking until we get a port packet back.
-// The callers of this (like serverloop) generally have a static set of fds they care about, so
-// it'd be much more efficient for them to register async waits on a port object that persists
-// across blocking calls.
+// Translate from select-style semantics to poll-style.
 int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *timeout) {
 	fd_set* readfds_fd_set = (fd_set*) readfds;
 	fd_set* writefds_fd_set = (fd_set*) writefds;
 
-	int ret = 0;
-	zx_handle_t port = ZX_HANDLE_INVALID;
-	fdio_t* ios[FD_SETSIZE] = { 0 };
-
-	// Create a fresh port for this wait.
-	zx_status_t st = zx_port_create(0, &port);
-
-	if (st != ZX_OK) {
-		fprintf(stderr, "Can't allocate new port.\n");
-		errno = EINVAL;
-		ret = -1;
-		goto cleanup;
-	}
-
-
-	// Register port waits for file descriptors in the read and write sets.
+	struct pollfd pfds[FD_SETSIZE] = { 0 };
+	nfds_t npfds = 0;
 	for (int fd = 0; fd < nfds; ++fd) {
 		uint32_t events = 0;
 		if (readfds_fd_set && FD_ISSET(fd, readfds_fd_set)) {
@@ -418,26 +400,93 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *time
 		}
 		if (!events)
 			continue;
+		struct pollfd *pfd = &pfds[npfds++];
+		pfd->fd = fd;
+		pfd->events = events;
+	}
 
+	int ms_timeout;
+	if (timeout == NULL) {
+		ms_timeout = -1;
+	} else if (mul_overflow(timeout->tv_sec, 1000, &ms_timeout) ||
+		add_overflow(ms_timeout, timeout->tv_usec / 1000, &ms_timeout)) {
+		errno = EINVAL;
+		return -1;
+	}
+
+	int ret = fuchsia_poll(pfds, npfds, ms_timeout);
+	if (ret <= 0) {
+		return ret;
+	}
+
+	if (readfds_fd_set) {
+		FD_ZERO(readfds_fd_set);
+	}
+	if (writefds_fd_set) {
+		FD_ZERO(writefds_fd_set);
+	}
+	for (nfds_t i = 0; i < npfds; ++i) {
+		struct pollfd *pfd = &pfds[i];
+		if (readfds_fd_set && pfd->revents & POLLIN) {
+			FD_SET(pfd->fd, readfds_fd_set);
+		}
+		if (writefds_fd_set && pfd->revents & POLLOUT) {
+			FD_SET(pfd->fd, writefds_fd_set);
+		}
+	}
+
+	return ret;
+}
+
+// This is a very inefficient way to emulate poll() by creating a port, adding all of the fds
+// of interest as async waits, and blocking until we get a port packet back.
+// The callers of this (like serverloop) generally have a static set of fds they care about, so
+// it'd be much more efficient for them to register async waits on a port object that persists
+// across blocking calls.
+int fuchsia_poll(struct pollfd fds[], nfds_t nfds, int timeout) {
+	int ret = 0;
+	zx_handle_t port = ZX_HANDLE_INVALID;
+
+	// All the current calls to poll() were originally implemented with select(), so its unlikely
+	// nfds exceeds FD_SETSIZE.  Applying that as an arbitrary limit lets us avoid a heap allocation
+	// or taking the extra locks that calling __fdio_fd_to_io again would.
+	if (nfds > FD_SETSIZE) {
+		fprintf(stderr, "More than %d file descriptors is not supported\n", FD_SETSIZE);
+		errno = EINVAL;
+		return -1;
+	}
+	fdio_t* ios[FD_SETSIZE] = { 0 };
+
+	// Create a fresh port for this wait.
+	zx_status_t st = zx_port_create(0, &port);
+	if (st != ZX_OK) {
+		fprintf(stderr, "Can't allocate new port.\n");
+		errno = EINVAL;
+		ret = -1;
+		goto cleanup;
+	}
+
+	// Register port waits for file descriptors.
+	for (nfds_t i = 0; i < nfds; ++i) {
+		struct pollfd *pfd = &fds[i];
 		fdio_t* io;
 		// This acquires a reference to the fdio which is released in the cleanup path below.
-		if ((io = __fdio_fd_to_io(fd)) == NULL) {
+		if ((io = __fdio_fd_to_io(pfd->fd)) == NULL) {
 			errno = EBADF;
 			ret = -1;
 			goto cleanup;
 		}
-		ios[fd] = io;
+		ios[i] = io;
 		zx_handle_t h;
 		zx_signals_t sigs;
-		// Translate the poll-style events to fdio-specific signal bits to wait on.
-		__fdio_wait_begin(io, events, &h, &sigs);
+		// Translate the events to fdio-specific signal bits to wait on.
+		__fdio_wait_begin(io, (uint32_t) pfd->events, &h, &sigs);
 		if (h == ZX_HANDLE_INVALID) {
 			errno = EBADF;
 			ret = -1;
 			goto cleanup;
 		}
-		uint64_t key = fd;
-		st = zx_object_wait_async(h, port, key, sigs, ZX_WAIT_ASYNC_ONCE);
+		st = zx_object_wait_async(h, port, i, sigs, ZX_WAIT_ASYNC_ONCE);
 		if (st != ZX_OK) {
 			fprintf(stderr, "Can't wait on object %d.\n", st);
 			errno = EINVAL;
@@ -446,8 +495,7 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *time
 		}
 	}
 
-	zx_time_t deadline = (timeout == NULL) ? ZX_TIME_INFINITE :
-			zx_deadline_after(ZX_SEC(timeout->tv_sec) + ZX_USEC(timeout->tv_usec));
+	zx_time_t deadline = (timeout < 0) ? ZX_TIME_INFINITE : zx_deadline_after(ZX_MSEC(timeout));
 
 	for (;;) {
 		zx_port_packet_t packet;
@@ -462,35 +510,27 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *time
 				ret = -1;
 				goto cleanup;
 			}
-			// We've heard about an fd in the set we care about. Update the read/write
-			// sets to reflect this information, then remove them from the set we are
-			// listening to.
-			int fd = (int)packet.key;
-			uint32_t events = 0;
-			fdio_t* io = ios[fd];
-			if (!io) {
-				fprintf(stderr, "Can't find fd for packet key %d.\n", fd);
+			// We've heard about an fd in the set we care about. Update the poll fd to reflect this
+			// information, then remove them from the set we are listening to.
+			uint64_t i = packet.key;
+			fdio_t* io;
+			if (i >= nfds || (io = ios[i]) == NULL) {
+				fprintf(stderr, "Can't find fd for packet key %" PRIu64 ".\n", i);
 				errno = EINVAL;
 				ret = -1;
 				goto cleanup;
 			}
+			uint32_t revents;
 			// __fdio_wait_end translates the signals back to poll-style flags.
-			__fdio_wait_end(io, packet.signal.observed, &events);
-			if (readfds_fd_set && FD_ISSET(fd, readfds_fd_set)) {
-				if (events & POLLIN)
-					ret++;
-				else
-					FD_CLR(fd, readfds_fd_set);
+			__fdio_wait_end(io, packet.signal.observed, &revents);
+			struct pollfd *pfd = &fds[i];
+			pfd->revents = (short) revents;
+			if (pfd->events & pfd->revents) {
+				ret++;
 			}
-			if (writefds_fd_set && FD_ISSET(fd, writefds_fd_set)) {
-				if (events & POLLOUT)
-					ret++;
-				else
-					FD_CLR(fd, writefds_fd_set);
-			}
-			// The read and write sets for this fd are now updated, and our wait has expired, so
-			// remove this fd from the set of things we care about.
-			ios[fd] = NULL;
+			// The poll fd is now updated, and our wait has expired, so remove this fd from the set
+			// of things we care about.
+			ios[i] = NULL;
 			__fdio_release(io);
 		} else if (st == ZX_ERR_TIMED_OUT) {
 			break;
@@ -502,30 +542,15 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *time
 		}
 
 		// After pulling the first packet out, poll without blocking by doing another wait with a
-		// deadline in the past. This will populate any other members of the read/write set that
-		// are ready to go now.
+		// deadline in the past. This will populate any other members that are ready to go now.
 		deadline = 0;
-	}
-
-	// If there are any entries left in ios at this point, we have not received a port packet
-	// indicating that those fds are readable or writable and so we should clear those from the
-	// read/write sets.
-	for (int fd = 0; fd < nfds; ++fd) {
-		if (ios[fd]) {
-			if (readfds_fd_set && FD_ISSET(fd, readfds_fd_set)) {
-				FD_CLR(fd, readfds_fd_set);
-			}
-			if (writefds_fd_set && FD_ISSET(fd, writefds_fd_set)) {
-				FD_CLR(fd, writefds_fd_set);
-			}
-		}
 	}
 
 cleanup:
 	// Release reference to any fdio objects we acquired with __fdio_fd_to_io().
-	for (int fd = 0; fd < nfds; ++fd) {
-		if (ios[fd]) {
-			__fdio_release(ios[fd]);
+	for (nfds_t i = 0; i < nfds; ++i) {
+		if (ios[i]) {
+			__fdio_release(ios[i]);
 		}
 	}
 

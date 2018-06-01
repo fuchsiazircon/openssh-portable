@@ -462,7 +462,7 @@ waitrfd(int fd, int *timeoutp)
 	pfd.events = POLLIN;
 	for (; *timeoutp >= 0;) {
 #ifdef __Fuchsia__
-		r = fuchsia_select(sockfd + 1, NULL, fdset, &tv);
+		r = fuchsia_poll(&pfd, 1, *timeoutp);
 #else
 		r = poll(&pfd, 1, *timeoutp);
 #endif
