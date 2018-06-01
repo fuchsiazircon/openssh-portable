@@ -97,11 +97,14 @@ ssh_rsa_generate_additional_parameters(struct sshkey *key)
 		r = SSH_ERR_ALLOC_FAIL;
 		goto out;
 	}
+#ifdef __Fuchsia__
+	BN_copy(&d, key->rsa->d);
+#else
 	BN_set_flags(aux, BN_FLG_CONSTTIME);
 
 	BN_init(&d);
 	BN_with_flags(&d, key->rsa->d, BN_FLG_CONSTTIME);
-
+#endif
 	if ((BN_sub(aux, key->rsa->q, BN_value_one()) == 0) ||
 	    (BN_mod(key->rsa->dmq1, &d, aux, ctx) == 0) ||
 	    (BN_sub(aux, key->rsa->p, BN_value_one()) == 0) ||

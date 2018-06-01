@@ -1287,7 +1287,7 @@ skip:
 	while (1) {
 		prepare_poll(&pfd, &npfd, &timeout);
 #ifdef __Fuchsia__
-		result = fuchsia_select(max_fd + 1, readsetp, writesetp, tvp);
+		result = fuchsia_poll(pfd, npfd, timeout);
 #else
 		result = poll(pfd, npfd, timeout);
 #endif

@@ -3,6 +3,9 @@
 // found in the LICENSE file.
 
 #pragma once
+
+#include <poll.h>
+
 #include <zircon/types.h>
 
 struct timeval;
@@ -15,6 +18,9 @@ int fuchsia_launch_child(const char *command, int in, int out, int err, bool tra
  * smult_curve25519_ref.c, which declares a completely unrelated function called select() */
 /* Doesn't export exceptfds */
 int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval *timeout);
+
+/* This implements the subset of poll() functionality used by openssh. */
+int fuchsia_poll(struct pollfd fds[], nfds_t nfds, int timeout);
 
 #define CUSTOM_SYS_AUTH_PASSWD
 
