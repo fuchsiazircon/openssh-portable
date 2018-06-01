@@ -401,12 +401,12 @@ kex_input_ext_info(int type, u_int32_t seq, struct ssh *ssh)
 				return SSH_ERR_INVALID_FORMAT;
 			}
 			debug("%s: %s=<%s>", __func__, name, val);
-			found = match_list("rsa-sha2-256", val, NULL);
+			found = match_list("rsa-sha2-256", (char *) val, NULL);
 			if (found) {
 				kex->rsa_sha2 = 256;
 				free(found);
 			}
-			found = match_list("rsa-sha2-512", val, NULL);
+			found = match_list("rsa-sha2-512", (char *) val, NULL);
 			if (found) {
 				kex->rsa_sha2 = 512;
 				free(found);
