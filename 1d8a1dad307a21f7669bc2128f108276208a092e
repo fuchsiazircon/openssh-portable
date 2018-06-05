@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e87099d7_62fc5958",
+        "filename": "channels.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2018-06-05T23:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bfcef66_0b29dfd1",
+      "range": {
+        "startLine": 3861,
+        "startChar": 0,
+        "endLine": 3862,
+        "endChar": 0
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5d2146d_9a46d596",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a2adcd2d_fad58010",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2018-06-05T23:12:51Z",
+      "side": 1,
+      "message": "Unfortunately, it is still in use.  The upstream commit https://github.com/openssh/openssh-portable/commit/4540428cd0adf039bcf5a8a27f2d5cdf09191513 changed a few select()s to poll()s, but not all of them.  I\u0027ve left the fuchsia_select()s in place that accompany those.",
+      "parentUuid": "b5d2146d_9a46d596",
+      "range": {
+        "startLine": 387,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 18
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85a14589_7b143a12",
         "filename": "session.c",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e498d23_b1cd0fab",
+        "filename": "session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2018-06-05T23:12:51Z",
+      "side": 1,
+      "message": "Can you tell that my editor is configured to automatically trim trailing whitespace and to save on focus lost?\n\nDone.",
+      "parentUuid": "85a14589_7b143a12",
+      "range": {
+        "startLine": 654,
+        "startChar": 25,
+        "endLine": 654,
+        "endChar": 26
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
