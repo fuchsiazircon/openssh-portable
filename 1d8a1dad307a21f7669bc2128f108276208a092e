@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bfcef66_0b29dfd1",
+        "filename": "channels.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-06-05T22:59:50Z",
+      "side": 1,
+      "message": "nit: whitespace changes",
+      "range": {
+        "startLine": 3861,
+        "startChar": 0,
+        "endLine": 3862,
+        "endChar": 0
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d2146d_9a46d596",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-06-05T22:59:50Z",
+      "side": 1,
+      "message": "is fuchsia_select still used anywhere? can we get rid of it?",
+      "range": {
+        "startLine": 387,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 18
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a14589_7b143a12",
+        "filename": "session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-06-05T22:59:50Z",
+      "side": 1,
+      "message": "nit: restore whitespace here and elsewhere in this file?",
+      "range": {
+        "startLine": 654,
+        "startChar": 25,
+        "endLine": 654,
+        "endChar": 26
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
