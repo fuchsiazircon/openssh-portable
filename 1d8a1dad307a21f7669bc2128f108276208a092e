@@ -140,6 +140,30 @@
       "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecdb732b_e0de025a",
+        "filename": "session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-06-05T23:20:39Z",
+      "side": 1,
+      "message": "Your editor is correctly configured. These files are incorrectly formatted :)",
+      "parentUuid": "7e498d23_b1cd0fab",
+      "range": {
+        "startLine": 654,
+        "startChar": 25,
+        "endLine": 654,
+        "endChar": 26
+      },
+      "revId": "1d8a1dad307a21f7669bc2128f108276208a092e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
