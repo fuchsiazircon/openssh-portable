@@ -16,6 +16,24 @@
       "revId": "72ebf0e2a1898d5fd77c52746ea85b89277a260b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ea04bc_5bf36121",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-06-13T17:01:48Z",
+      "side": 1,
+      "message": "Tabs!  Oh my.",
+      "parentUuid": "5a18e5b2_445fa74f",
+      "revId": "72ebf0e2a1898d5fd77c52746ea85b89277a260b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
