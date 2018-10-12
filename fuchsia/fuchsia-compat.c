@@ -84,6 +84,8 @@ static pid_t get_unused_pid() {
 static volatile mysig_t sigchld_handler = SIG_IGN;
 
 static void* wait_thread_func(void* voidp) {
+	pthread_detach(pthread_self());
+
 	Child* child = voidp;
 
 	zx_signals_t observed;
@@ -135,6 +137,8 @@ static bool blocking_write(int fd, const char* buffer, size_t length) {
 // A thread that processes output.
 // Currently just nothing but shuffle bytes.
 static void* process_input_thread_func(void* voidp) {
+	pthread_detach(pthread_self());
+
 	int* fds = voidp;
 	char buf[128];
 
@@ -196,6 +200,8 @@ static int run_input_processing_thread(int fd) {
 // A thread that processes output.
 // Currently just does \n -> \r\n translation.
 static void* process_output_thread_func(void* voidp) {
+	pthread_detach(pthread_self());
+
 	int* fds = voidp;
 	char buf[128];
 
