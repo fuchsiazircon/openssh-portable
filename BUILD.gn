@@ -8,14 +8,11 @@ package("openssh-portable") {
   deprecated_system_image = true
 
   deps = [
-    ":all",
+    ":sftp-server",
+    ":sshd",
   ]
 
   binaries = [
-    {
-      name = "scp"
-    },
-
     {
       name = "sftp-server"
     },
@@ -23,16 +20,34 @@ package("openssh-portable") {
     {
       name = "sshd"
     },
-
-    {
-      name = "ssh-keygen"
-    },
   ]
 
   resources = [ {
         path = rebase_path("fuchsia/sshd_config")
         dest = "ssh/sshd_config"
       } ]
+}
+
+package("openssh-tools") {
+  deprecated_system_image = true
+
+  deps = [
+    ":scp",
+    ":ssh",
+    ":ssh-keygen",
+  ]
+
+  binaries = [
+    {
+      name = "scp"
+    },
+    {
+      name = "ssh"
+    },
+    {
+      name = "ssh-keygen"
+    },
+  ]
 }
 
 group("all") {
