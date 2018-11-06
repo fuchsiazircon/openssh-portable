@@ -8,12 +8,16 @@ package("openssh-portable") {
   deprecated_system_image = true
 
   deps = [
+    ":hostkeygen",
     ":scp",
     ":sftp-server",
     ":sshd",
   ]
 
   binaries = [
+    {
+      name = "hostkeygen"
+    },
     {
       name = "scp"
     },
@@ -460,6 +464,16 @@ executable("ssh-keygen") {
   configs += [ ":fuchsia" ]
   sources = [
     "ssh-keygen.c",
+  ]
+  deps = [
+    ":libssh",
+  ]
+}
+
+executable("hostkeygen") {
+  configs += [ ":fuchsia" ]
+  sources = [
+    "fuchsia/hostkeygen/hostkeygen.c",
   ]
   deps = [
     ":libssh",
