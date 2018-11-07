@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49315aa8_a1780b99",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-11-07T18:18:55Z",
+      "side": 1,
+      "message": "Could sftp-server be distributed in a package now?",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "4d4efd415c9834fa391551a4c158c1b7358216bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
