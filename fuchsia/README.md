@@ -2,36 +2,44 @@
 
 ## Server
 
-OpenSSH's sshd is run by default at start-up. It's listening on IPv4 and IPv6.
-The username it expects is `fuchsia`.
+Fuchsia builds that include `sshd` start a program called `listen` that is
+similar in nature to `inetd` from other platforms, in that `listen` takes the
+responsibility to listen on a socket and spawn programs when connections are
+made. `listen` is configured to spawn `sshd` when it receives a connection on
+port 22 over either IPv4 or IPv6.
 
-An SSH key is generated at build time and included in `authorized-keys`. An
-`ssh_config` referencing that key is also generated. The easiest way to ssh to
-your default Fuchsia device is:
+The sshd is configured such that it expects a username of `fuchsia`.
 
-```
-ssh -F $FUCHSIA_BUILD_DIR/ssh-keys/ssh_config \
-  $($FUCHSIA_OUT_DIR/build-zircon/tools/netaddr --fuchsia)
-```
+## Host Keys
 
-Similarly you can `scp` or `sftp` using the same config file. Note that
-scp and sftp require the ipv6 address to be in square brackets, unlike ssh.
+There is a minimal program called `hostkeygen` that is also run on startup,
+that will create a host private key file in `/data/ssh/` if none is already
+present.
 
-```
-sftp -F $FUCHSIA_BUILD_DIR/ssh-keys/ssh_config \
-  [$($FUCHSIA_OUT_DIR/build-zircon/tools/netaddr --fuchsia)]
+## User Keys
 
-scp -F $FUCHSIA_BUILD_DIR/ssh-keys/ssh_config \
-  /local/path/file.txt \
-  [$($FUCHSIA_OUT_DIR/build-zircon/tools/netaddr --fuchsia)]:/remote/path
-```
+The `jiri` tool is configured to run a script on checkout that provisions a
+user specific SSH key into `$FUCHSIA_DIR/.ssh/pkey` and an associated
+authorized_keys file into `$FUCHSIA_DIR/.ssh/authorized_keys`. Users are free
+to replace the contents of the authorized_keys file with their preferred keys
+if they desire, for example to add keys from your ssh-agent, one might
+invoke: `ssh-add -L > $FUCHSIA_DIR/.ssh/authorized_keys`.
 
-*NOTE 1*: Transfers of large files will stall and eventually fail. The cause is
-being investigated.
+User keys can be provisioned to Fuchsia devices in several ways:
 
-*NOTE 2*: There remain some serious issues with the shell terminal handling.
-Escape characters in the prompt are printed verbatim. Enter must be pressed
-twice to run a command.
+* During "paving", using the `bootserver` tools `--authorized-keys` argument
+  (`fx pave` does this).
+* By embedding keys into the build, using the `extra_authorized_keys` build
+  argument. This approach is not recommended, as the image artifacts produced
+  by a build in this case are by side effect specialized to the given keys.
+* By some usual on-target means, such as fetching the keys from Github:
+  `curl -o /data/ssh/authorized_keys https://github.com/<username>.keys`
+
+## Notes
+
+* There remain some serious issues with the shell terminal handling.
+  Escape characters in the prompt are printed verbatim. Enter must be pressed
+  twice to run a command.
 
 ## Client
 
