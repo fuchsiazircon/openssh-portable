@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23591850_42b8f548",
+        "filename": "fuchsia/hostkeygen/hostkeygen.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-11-07T08:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd8814c_b9461733",
+      "revId": "e6a18a901e8844fea201a1d4e25ae858e7098175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0a7c1f7_399ebc41",
         "filename": "fuchsia/hostkeygen/hostkeygen.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e6a18a901e8844fea201a1d4e25ae858e7098175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57dbad63_b56a6826",
+        "filename": "fuchsia/hostkeygen/hostkeygen.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-11-07T08:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a7c1f7_399ebc41",
+      "revId": "e6a18a901e8844fea201a1d4e25ae858e7098175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
