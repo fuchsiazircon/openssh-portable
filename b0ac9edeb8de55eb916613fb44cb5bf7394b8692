@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb70dbd_c68aa6f1",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2018-11-07T21:12:38Z",
+      "side": 1,
+      "message": "what!?\n\nI do not have these problems. I have *other* terminal handling problems but not these.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "b0ac9edeb8de55eb916613fb44cb5bf7394b8692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
