@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81a11d7e_4f4b9958",
+        "filename": "fuchsia/developer-keys/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-11-07T08:01:03Z",
+      "side": 0,
+      "message": "Can we delete this script?",
+      "revId": "e6a18a901e8844fea201a1d4e25ae858e7098175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
