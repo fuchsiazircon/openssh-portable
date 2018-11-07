@@ -16,10 +16,15 @@
 int main() {
   char* key_type = "ed25519";
   char* path = "/data/ssh/ssh_host_ed25519_key";
+  char* dir = "/data/ssh";
 
   int type, r;
   struct stat st;
   struct sshkey *private, *public;
+
+  // ignore errors, if the dir already exists, this is benign, if it does not
+  // and this fails, the write will fail.
+  mkdir(dir, 0700);
 
   if (stat(path, &st) == 0) {
     return 0;
