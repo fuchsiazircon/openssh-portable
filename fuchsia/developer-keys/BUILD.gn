@@ -23,42 +23,18 @@ package("developer-keys") {
       path = rebase_path("$root_out_dir/ssh-keys/authorized_keys")
       dest = "ssh/authorized_keys"
     },
-
-    {
-      path = rebase_path("$root_out_dir/ssh-keys/ssh_host_ed25519_key")
-      dest = "ssh/ssh_host_ed25519_key"
-    },
-
-    {
-      path = rebase_path("$root_out_dir/ssh-keys/ssh_host_ed25519_key.pub")
-      dest = "ssh/ssh_host_ed25519_key.pub"
-    },
   ]
 }
 
 group("all") {
   public_deps = [
     ":authorized_keys",
-    ":host_key",
     ":id_key",
     ":ssh_config",
   ]
 }
 
 keys_dir = "${root_build_dir}/ssh-keys"
-
-action("host_key") {
-  key_file = "${keys_dir}/ssh_host_ed25519_key"
-  script = "ssh-keygen-wrapper"
-  args = [
-    "ed25519",
-    rebase_path(key_file),
-  ]
-  outputs = [
-    key_file,
-    key_file + ".pub",
-  ]
-}
 
 action("id_key") {
   key_file = "${keys_dir}/id_ed25519"
