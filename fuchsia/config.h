@@ -1654,7 +1654,7 @@
 /* #undef UNIXWARE_LONG_PASSWORDS */
 
 /* Specify default $PATH */
-#define USER_PATH "/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin"
+#define USER_PATH "/pkg/bin:/boot/bin:/system/bin"
 
 /* Define this if you want to use libkafs' AFS support */
 /* #undef USE_AFS */
