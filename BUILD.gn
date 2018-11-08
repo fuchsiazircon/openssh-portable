@@ -4,39 +4,6 @@
 
 import("//build/package.gni")
 
-package("openssh-portable") {
-  deprecated_system_image = true
-
-  deps = [
-    ":hostkeygen",
-    ":scp",
-    ":sftp-server",
-    ":sshd",
-  ]
-
-  binaries = [
-    {
-      name = "hostkeygen"
-    },
-    {
-      name = "scp"
-    },
-
-    {
-      name = "sftp-server"
-    },
-
-    {
-      name = "sshd"
-    },
-  ]
-
-  resources = [ {
-        path = rebase_path("fuchsia/sshd_config")
-        dest = "ssh/sshd_config"
-      } ]
-}
-
 package("openssh-tools") {
   deprecated_system_image = true
 
@@ -55,16 +22,6 @@ package("openssh-tools") {
   ]
 }
 
-group("all") {
-  public_deps = [
-    ":scp",
-    ":sftp-server",
-    ":ssh",
-    ":ssh-keygen",
-    ":sshd",
-  ]
-}
-
 config("fuchsia") {
   include_dirs = [
     ".",
@@ -72,7 +29,7 @@ config("fuchsia") {
   ]
   defines = [
     "u_int64_t=uint64_t",
-    "SSHDIR=\"/system/data/ssh\"",
+    "SSHDIR=\"/pkg/data/ssh\"",
   ]
   cflags = [
     "-include",
