@@ -1,0 +1,12 @@
+{
+    "program": {
+        "binary": "bin/sshd"
+    },
+    "sandbox": {
+        "features": [ "shell" ],
+        "services": [
+            "fuchsia.process.Launcher",
+            "fuchsia.net.LegacySocketProvider"
+        ]
+    }
+}

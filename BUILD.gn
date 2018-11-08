@@ -5,7 +5,7 @@
 import("//build/package.gni")
 
 package("openssh-portable") {
-  deprecated_system_image = true
+
 
   deps = [
     ":hostkeygen",
@@ -28,6 +28,17 @@ package("openssh-portable") {
 
     {
       name = "sshd"
+    },
+  ]
+
+  meta = [
+    {
+      path = rebase_path("fuchsia/meta/sshd.cmx")
+      dest = "sshd.cmx"
+    },
+    {
+      path = rebase_path("fuchsia/meta/hostkeygen.cmx")
+      dest = "hostkeygen.cmx"
     },
   ]
 
