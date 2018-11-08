@@ -9,4 +9,4 @@ TCPKeepAlive no
 ClientAliveInterval 1
 ClientAliveCountMax 5
 
-Subsystem	sftp	/system/bin/sftp-server
+Subsystem	sftp	/pkg/bin/sftp-server
