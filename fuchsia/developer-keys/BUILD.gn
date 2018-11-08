@@ -22,7 +22,7 @@ package("developer-keys") {
 
   if (extra_authorized_keys_file != "") {
     resources += [{
-      path = rebase_path("$root_out_dir/ssh-keys/authorized_keys")
+      path = rebase_path(extra_authorized_keys_file)
       dest = "ssh/authorized_keys"
     }]
   }
