@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c235b25_37cec2c8",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5113
+      },
+      "writtenOn": "2018-11-09T02:11:33Z",
+      "side": 1,
+      "message": "Fuchsia",
+      "revId": "fcc02b4a641d48dd43ff67774e7bfe2f41056ec3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
