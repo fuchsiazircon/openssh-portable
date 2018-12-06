@@ -116,7 +116,7 @@ static bool blocking_write(int fd, const char* buffer, size_t length) {
 	uint32_t events;
 	size_t offset = 0;
 	while (offset < length) {
-		if (fdio_wait_fd(fd, FDIO_EVT_WRITABLE, &events, ZX_TIME_INFINITE) < 0) {
+		if (fdio_wait_fd(fd, FDIO_EVT_WRITABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
 			// Wait failed.
 			return false;
 		}
@@ -144,7 +144,7 @@ static void* process_input_thread_func(void* voidp) {
 
 	for (;;) {
 		uint32_t events;
-		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE, &events, ZX_TIME_INFINITE) < 0) {
+		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
 			// Wait failed.
 			break;
 		}
@@ -207,7 +207,7 @@ static void* process_output_thread_func(void* voidp) {
 
 	for (;;) {
 		uint32_t events;
-		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE, &events, ZX_TIME_INFINITE) < 0) {
+		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
 			// Wait failed.
 			break;
 		}
