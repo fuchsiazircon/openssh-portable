@@ -54,7 +54,8 @@
 #endif
 
 #ifdef __Fuchsia__
-#include <zircon/device/pty.h>
+#include <fuchsia/hardware/pty/c/fidl.h>
+#include <lib/fdio/unsafe.h>
 #endif  // __Fuchsia__
 
 /*
@@ -171,11 +172,15 @@ pty_change_window_size(int ptyfd, u_int row, u_int col,
 	u_int xpixel, u_int ypixel)
 {
 #ifdef __Fuchsia__
-        pty_window_size_t w;
+    fdio_t* io = fdio_unsafe_fd_to_io(ptyfd);
+    fuchsia_hardware_pty_WindowSize w;
+	zx_status_t status;
 
-        w.width = col;
-        w.height = row;
-        ioctl_pty_set_window_size(ptyfd, &w);
+	w.width = col;
+	w.height = row;
+
+	fuchsia_hardware_pty_DeviceSetWindowSize(fdio_unsafe_borrow_channel(io), &w, &status);
+    fdio_unsafe_release(io);
 #else
 	struct winsize w;
 

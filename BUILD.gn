@@ -422,6 +422,10 @@ executable("sshd") {
   configs += [ ":fuchsia" ]
   deps = [
     ":libssh",
+    "//zircon/public/lib/fdio",
+  ]
+  public_deps = [
+    "//zircon/public/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
   ]
 }
 
