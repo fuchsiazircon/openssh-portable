@@ -54,6 +54,7 @@ source_set("fuchsia-compat") {
   ]
   public_deps = [
     "//zircon/public/lib/fdio",
+    "//zircon/public/lib/loader-service",
   ]
   configs += [ ":fuchsia" ]
 }
