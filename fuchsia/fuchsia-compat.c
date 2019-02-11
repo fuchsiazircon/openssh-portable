@@ -309,19 +309,40 @@ pid_t fuchsia_launch_child(const char* command, int in, int out, int err, bool t
 		}
 	}
 
-	fdio_spawn_action_t actions[3] = {
-		{
-			.action = (in == out) ? FDIO_SPAWN_ACTION_CLONE_FD : FDIO_SPAWN_ACTION_TRANSFER_FD,
-			.fd = {.local_fd = in, .target_fd = STDIN_FILENO},
-		},
-		{
-			.action = (out == err) ? FDIO_SPAWN_ACTION_CLONE_FD : FDIO_SPAWN_ACTION_TRANSFER_FD,
-			.fd = {.local_fd = out, .target_fd = STDOUT_FILENO},
-		},
-		{
-			.action = FDIO_SPAWN_ACTION_TRANSFER_FD,
-			.fd = {.local_fd = err, .target_fd = STDERR_FILENO},
-		},
+	// TODO(CF-578): replace most of this with a "shell runner" instead
+	loader_service_t *ldsvc;
+	if ((zx_status_t s = loader_service_create_fs(nil, &ldsvc)) != ZX_OK) {
+		fprintf(stderr, "failed to create loader service: %s\n", zx_status_get_string(s));
+		exit(1);
+	}
+
+	zx_handle_t ldsvc_hnd;
+	if ((zx_status_t s = loader_service_connect(ldsvc, &ldsvc_hnd)) != ZX_OK) {
+		fprintf(stderr, "failed to connect to loader service: %s\n", zx_status_get_string(s));
+		loader_service_release(ldsvc);
+		exit(1);
+	}
+	loader_service_release(ldsvc);
+
+	fdio_spawn_action_t actions[4] = {
+			{
+				.action = FDIO_SPAWN_ACTION_ADD_HANDLE,
+				.h = {.id = PA_LDSVC_LOADER, .handle = ldsvc_hnd},
+			},
+			{
+					.action = (in == out) ? FDIO_SPAWN_ACTION_CLONE_FD
+																: FDIO_SPAWN_ACTION_TRANSFER_FD,
+					.fd = {.local_fd = in, .target_fd = STDIN_FILENO},
+			},
+			{
+					.action = (out == err) ? FDIO_SPAWN_ACTION_CLONE_FD
+																	: FDIO_SPAWN_ACTION_TRANSFER_FD,
+					.fd = {.local_fd = out, .target_fd = STDOUT_FILENO},
+			},
+			{
+					.action = FDIO_SPAWN_ACTION_TRANSFER_FD,
+					.fd = {.local_fd = err, .target_fd = STDERR_FILENO},
+			},
 	};
 
 	// TODO: set up environment
@@ -329,7 +350,7 @@ pid_t fuchsia_launch_child(const char* command, int in, int out, int err, bool t
 	zx_handle_t proc = 0;
 	char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
 
-	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_DEFAULT_LDSVC | FDIO_SPAWN_CLONE_NAMESPACE;
+	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
 	zx_status_t status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, NULL, 3, actions, &proc, err_msg);
 
 	if (status < 0) {
