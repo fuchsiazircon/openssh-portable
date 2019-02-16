@@ -5,8 +5,6 @@
 import("//build/package.gni")
 
 package("openssh-tools") {
-  deprecated_system_image = true
-
   deps = [
     ":scp",
     ":ssh",
@@ -16,12 +14,15 @@ package("openssh-tools") {
   binaries = [
     {
       name = "scp"
+      shell = true
     },
     {
       name = "ssh"
+      shell = true
     },
     {
       name = "ssh-keygen"
+      shell = true
     },
   ]
 }
