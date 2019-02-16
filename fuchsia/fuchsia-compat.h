@@ -7,6 +7,8 @@
 
 struct timeval;
 
+void fuchsia_init_async(void);
+
 int chroot(const char *path);
 int fuchsia_launch_child(const char *command, int in, int out, int err, bool transform);
 
