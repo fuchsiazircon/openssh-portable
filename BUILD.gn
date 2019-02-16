@@ -53,6 +53,7 @@ source_set("fuchsia-compat") {
     "fuchsia/fuchsia-compat.h",
   ]
   public_deps = [
+    "//zircon/public/lib/async",
     "//zircon/public/lib/fdio",
     "//zircon/public/lib/loader-service",
   ]
