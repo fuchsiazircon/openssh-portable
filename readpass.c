@@ -129,7 +129,9 @@ read_passphrase(const char *prompt, int flags)
 			use_askpass = 1;
 		}
 	} else {
+		#ifndef __Fuchsia__
 		rppflags |= RPP_REQUIRE_TTY;
+		#endif
 		ttyfd = open(_PATH_TTY, O_RDWR);
 		if (ttyfd >= 0)
 			close(ttyfd);
