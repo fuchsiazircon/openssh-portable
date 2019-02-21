@@ -311,7 +311,8 @@ static int run_output_processing_thread(int fd) {
 	return pip[1];
 }
 
-pid_t fuchsia_launch_child(const char* command, int in, int out, int err, bool transform) {
+// Note: **env is consumed by this function and will be freed.
+pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int err, bool transform) {
 	const char* argv[ARGV_MAX];
 	int argc = 1;
 	argv[0] = "/boot/bin/sh";
@@ -374,8 +375,14 @@ pid_t fuchsia_launch_child(const char* command, int in, int out, int err, bool t
 	zx_handle_t proc = 0;
 	char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
 
-	uint32_t flags = FDIO_SPAWN_CLONE_ENVIRON | FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
-	status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, NULL, 4, actions, &proc, err_msg);
+	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
+	status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const *)env, 4, actions, &proc, err_msg);
+	// env is constructed in session.c by child_set_env that always printf's new values and callocs the list pointer.
+	// walk each member, freeing them, then free the list.
+	while(*env != NULL) {
+		free(*env++);
+	}
+	free(env);
 
 	if (status < 0) {
 		fprintf(stderr, "error from fdio_spawn_etc: %s\n", err_msg);

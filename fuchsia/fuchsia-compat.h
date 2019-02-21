@@ -10,7 +10,9 @@ struct timeval;
 void fuchsia_init_async(void);
 
 int chroot(const char *path);
-int fuchsia_launch_child(const char *command, int in, int out, int err, bool transform);
+
+// Note: char** env is consumed by this function and will be freed.
+int fuchsia_launch_child(const char* command, char** env, int in, int out, int err, bool transform);
 
 /* This implements the subset of select() functionality used by openssh */
 /* Uses void* instead of fd_set* for the read/write fd sets since this compat header is included in

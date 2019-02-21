@@ -384,6 +384,17 @@ xauth_valid_string(const char *s)
 }
 
 #define USE_PIPES 1
+
+// Fuchsia change, this function is defined below (and left there in order to ease merges from upstream).
+// This function is made available for the Fuchsia port, as we do not fork (and
+// later run do_setup_env in the child), instead we must use this function to
+// generate the new environment and pass it to fuchsia_launch_child.
+// This function allocates the char**, which is a nullptr terminated list of environment variables.
+#ifdef __Fuchsia__
+static char **
+do_setup_env(struct ssh *ssh, Session *s, const char *shell);
+#endif
+
 /*
  * This is called to fork and execute a command when we have no tty.  This
  * will call do_child from the child, and server_loop from the parent after
@@ -442,7 +453,8 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 	session_proctitle(s);
 
 #ifdef __Fuchsia__
-	pid = fuchsia_launch_child(command, pin[0], pout[1], perr[1], false);
+	char** env = do_setup_env(ssh, s, "");
+	pid = fuchsia_launch_child(command, env, pin[0], pout[1], perr[1], false);
 	if (pid <= 0) {
 #ifdef USE_PIPES
 		close(pin[0]);
@@ -616,7 +628,8 @@ do_exec_pty(struct ssh *ssh, Session *s, const char *command)
 	}
 
 #ifdef __Fuchsia__
-	pid = fuchsia_launch_child(command, ttyfd, ttyfd, ttyfd, true);
+	char** env = do_setup_env(ssh, s, "");
+	pid = fuchsia_launch_child(command, env, ttyfd, ttyfd, ttyfd, true);
 
 #else
 	/* Fork the child. */
