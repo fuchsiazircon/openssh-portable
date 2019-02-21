@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61b0fa85_18c64d28",
+        "filename": "session.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-02-21T16:46:53Z",
+      "side": 1,
+      "message": "Does this function allocate memory?  If so, do the callers need to free it?",
+      "revId": "36747b461c3314d36d97afae3acf072693c5c71b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
