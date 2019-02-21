@@ -384,6 +384,10 @@ xauth_valid_string(const char *s)
 }
 
 #define USE_PIPES 1
+
+static char **
+do_setup_env(struct ssh *ssh, Session *s, const char *shell);
+
 /*
  * This is called to fork and execute a command when we have no tty.  This
  * will call do_child from the child, and server_loop from the parent after
@@ -442,7 +446,8 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 	session_proctitle(s);
 
 #ifdef __Fuchsia__
-	pid = fuchsia_launch_child(command, pin[0], pout[1], perr[1], false);
+	char** env = do_setup_env(ssh, s, "");
+	pid = fuchsia_launch_child(command, env, pin[0], pout[1], perr[1], false);
 	if (pid <= 0) {
 #ifdef USE_PIPES
 		close(pin[0]);
@@ -616,7 +621,8 @@ do_exec_pty(struct ssh *ssh, Session *s, const char *command)
 	}
 
 #ifdef __Fuchsia__
-	pid = fuchsia_launch_child(command, ttyfd, ttyfd, ttyfd, true);
+	char** env = do_setup_env(ssh, s, "");
+	pid = fuchsia_launch_child(command, env, ttyfd, ttyfd, ttyfd, true);
 
 #else
 	/* Fork the child. */
