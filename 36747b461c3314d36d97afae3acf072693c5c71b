@@ -16,6 +16,24 @@
       "revId": "36747b461c3314d36d97afae3acf072693c5c71b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11f491c_2ff2a99a",
+        "filename": "session.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-02-22T20:31:11Z",
+      "side": 1,
+      "message": "It does, the function is defined below. It normally doesn\u0027t have a free because it\u0027s normally used in a fork and replaces **environ, that does get freed, though I omitted walking the set. Fixed up and doc strings added.",
+      "parentUuid": "61b0fa85_18c64d28",
+      "revId": "36747b461c3314d36d97afae3acf072693c5c71b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
