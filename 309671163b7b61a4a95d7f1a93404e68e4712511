@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e6de74_bfcbcd25",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-03-06T08:48:24Z",
+      "side": 1,
+      "message": "I think this constant is available in an FDIO header.",
+      "revId": "309671163b7b61a4a95d7f1a93404e68e4712511",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
