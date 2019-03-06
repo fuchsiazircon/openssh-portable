@@ -141,16 +141,18 @@ static bool blocking_write(int fd, const char* buffer, size_t length) {
 	uint32_t events;
 	size_t offset = 0;
 	while (offset < length) {
-		if (fdio_wait_fd(fd, FDIO_EVT_WRITABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
-			// Wait failed.
-			return false;
-		}
 		ssize_t length_written = write(fd, buffer + offset, length - offset);
 		if (length_written == -1 && errno == EAGAIN) {
-			// Wait and read again.
+			if (fdio_wait_fd(fd, FDIO_EVT_WRITABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
+				// Wait failed.
+				return false;
+			}
+			if ((events & FDIO_EVT_PEER_CLOSED) != 0){
+				return false;
+			}
 			continue;
 		}
-		if (length_written <= 0) {
+		if (length_written == 0) {
 			// EOF or error.
 			return false;
 		}
@@ -165,15 +167,21 @@ static void* process_input_thread_func(void* voidp) {
 	pthread_detach(pthread_self());
 
 	int* fds = voidp;
-	char buf[128];
+	char buf[FDIO_CHUNK_SIZE];
 
 	for (;;) {
 		uint32_t events;
-		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
-			// Wait failed.
-			break;
-		}
 		int length = read(fds[0], buf, sizeof(buf));
+		if (length == -1 && errno == EAGAIN) {
+			if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
+				// Wait failed.
+				break;
+			}
+			if ((events & FDIO_EVT_PEER_CLOSED) != 0) {
+				break;
+			}
+			continue;
+		}
 		if (length <= 0) {
 			// EOF or error.
 			break;
@@ -200,9 +208,6 @@ static int run_input_processing_thread(int fd) {
 		return -1;
 	}
 
-	set_nonblock(pip[0]);
-	set_nonblock(pip[1]);
-
 	// Allocate the structure to send the fds to the thread.
 	int* fds = malloc(2 * sizeof(int));
 	if (!fds) {
@@ -228,16 +233,22 @@ static void* process_output_thread_func(void* voidp) {
 	pthread_detach(pthread_self());
 
 	int* fds = voidp;
-	char buf[128];
+	char buf[FDIO_CHUNK_SIZE];
 
 	for (;;) {
-		uint32_t events;
-		if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
-			// Wait failed.
-			break;
-		}
 		int length = read(fds[0], buf, sizeof(buf));
-		if (length <= 0) {
+		if (length < 0) {
+			uint32_t events;
+			if (fdio_wait_fd(fds[0], FDIO_EVT_READABLE|FDIO_EVT_PEER_CLOSED, &events, ZX_TIME_INFINITE) < 0) {
+				// Wait failed.
+				break;
+			}
+			if ((events & FDIO_EVT_PEER_CLOSED) != 0) {
+				break;
+			}
+			continue;
+		}
+		if (length == 0) {
 			// EOF or error.
 			break;
 		}
@@ -288,9 +299,6 @@ static int run_output_processing_thread(int fd) {
 		fprintf(stderr, "Error creating pipe: %s\n", strerror(errno));
 		return -1;
 	}
-
-	set_nonblock(pip[0]);
-	set_nonblock(pip[1]);
 
 	// Allocate the structure to send the fds to the thread.
 	int* fds = malloc(2 * sizeof(int));
