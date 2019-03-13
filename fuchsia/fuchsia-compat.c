@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <assert.h>
+#include <fcntl.h>
 #include <pthread.h>
 #include <pwd.h>
 #include <signal.h>
@@ -12,6 +13,9 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <fuchsia/hardware/pty/c/fidl.h>
+#include <lib/async-loop/loop.h>
+#include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
 #include <lib/fdio/spawn.h>
 #include <lib/fdio/unsafe.h>
@@ -20,10 +24,9 @@
 #include <zircon/status.h>
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/port.h>
-#include <lib/async-loop/loop.h>
 
-#include "openbsd-compat/bsd-misc.h"
 #include "misc.h"
+#include "openbsd-compat/bsd-misc.h"
 
 static async_loop_t* loop;
 static thrd_t loop_thread;
@@ -602,4 +605,50 @@ cleanup:
 		zx_handle_close(port);
 	}
 	return ret;
+}
+
+int fuchsia_open_pty_client(int fd, uint32_t id) {
+  fdio_t* io = fdio_unsafe_fd_to_io(fd);
+  if (io == NULL) {
+    fprintf(stderr, "Failed to open PTY client: couldn't create fdio\n");
+    return -1;
+  }
+
+  zx_handle_t device_channel, client_channel;
+  zx_status_t status =
+      zx_channel_create(0 /* flags */, &device_channel, &client_channel);
+  if (status != ZX_OK) {
+    fprintf(stderr, "Failed to open PTY client: %s\n",
+            zx_status_get_string(status));
+    return -1;
+  }
+
+  zx_status_t fidl_status = fuchsia_hardware_pty_DeviceOpenClient(
+      fdio_unsafe_borrow_channel(io), id, device_channel, &status);
+  fdio_unsafe_release(io);
+  if (fidl_status != ZX_OK) {
+    fprintf(stderr, "Failed to open PTY client: %s\n",
+            zx_status_get_string(fidl_status));
+    zx_handle_close(device_channel);
+    zx_handle_close(client_channel);
+    return -1;
+  }
+  if (status != ZX_OK) {
+    fprintf(stderr, "Failed to open PTY client: %s\n",
+            zx_status_get_string(status));
+    zx_handle_close(device_channel);
+    zx_handle_close(client_channel);
+    return -1;
+  }
+
+  int client_fd;
+  status = fdio_fd_create(client_channel, &client_fd);
+  if (status != ZX_OK) {
+    fprintf(stderr, "Failed to open PTY client: %s\n",
+            zx_status_get_string(status));
+    zx_handle_close(device_channel);
+    zx_handle_close(client_channel);
+    return -1;
+  }
+  return client_fd;
 }
