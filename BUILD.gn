@@ -57,6 +57,7 @@ source_set("fuchsia-compat") {
     "//zircon/public/lib/async",
     "//zircon/public/lib/fdio",
     "//zircon/public/lib/loader-service",
+    "//zircon/public/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
   ]
   configs += [ ":fuchsia" ]
 }

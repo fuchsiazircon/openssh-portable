@@ -68,34 +68,33 @@ int
 pty_allocate(int *ptyfd, int *ttyfd, char *namebuf, size_t namebuflen)
 {
 #ifdef __Fuchsia__
-        *ptyfd = open("/dev/misc/ptmx", O_RDWR | O_NONBLOCK);
-        if (*ptyfd < 0) {
-                error("open /dev/misc/ptmx: %s", strerror(errno));
-                return 0;
-        }
-        *ttyfd = openat(*ptyfd, "0", O_RDWR | O_NONBLOCK);
-        if (*ttyfd < 0) {
-                error("openat /dev/misc/ptmx 0: %s", strerror(errno));
-                return 0;
-        }
-        // ssh thinks it wants to be able to manipulate a PTY by filename but
-        // that isn't possible on Fuchsia.
-        strlcpy(namebuf, "/dev/not-a-file", namebuflen);
+  *ptyfd = open("/dev/misc/ptmx", O_RDWR | O_NONBLOCK);
+  if (*ptyfd < 0) {
+    error("open /dev/misc/ptmx: %s", strerror(errno));
+    return 0;
+  }
+  *ttyfd = fuchsia_open_pty_client(*ptyfd, 0);
+  if (*ttyfd < 0) {
+    return 0;
+  }
+  // ssh thinks it wants to be able to manipulate a PTY by filename but
+  // that isn't possible on Fuchsia.
+  strlcpy(namebuf, "/dev/not-a-file", namebuflen);
 #else
-	/* openpty(3) exists in OSF/1 and some other os'es */
-	char *name;
-	int i;
+  /* openpty(3) exists in OSF/1 and some other os'es */
+  char *name;
+  int i;
 
-	i = openpty(ptyfd, ttyfd, NULL, NULL, NULL);
-	if (i < 0) {
-		error("openpty: %.100s", strerror(errno));
-		return 0;
-	}
-	name = ttyname(*ttyfd);
-	if (!name)
-		fatal("openpty returns device for which ttyname fails.");
+  i = openpty(ptyfd, ttyfd, NULL, NULL, NULL);
+  if (i < 0) {
+    error("openpty: %.100s", strerror(errno));
+    return 0;
+  }
+  name = ttyname(*ttyfd);
+  if (!name)
+    fatal("openpty returns device for which ttyname fails.");
 
-	strlcpy(namebuf, name, namebuflen);	/* possible truncation */
+  strlcpy(namebuf, name, namebuflen); /* possible truncation */
 #endif  // __Fuchsia__
 	return 1;
 }
