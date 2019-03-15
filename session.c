@@ -454,7 +454,7 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 
 #ifdef __Fuchsia__
 	char** env = do_setup_env(ssh, s, "");
-	pid = fuchsia_launch_child(command, env, pin[0], pout[1], perr[1], false);
+	pid = fuchsia_launch_child(command, env, pin[0], pout[1], perr[1]);
 	if (pid <= 0) {
 #ifdef USE_PIPES
 		close(pin[0]);
@@ -629,7 +629,7 @@ do_exec_pty(struct ssh *ssh, Session *s, const char *command)
 
 #ifdef __Fuchsia__
 	char** env = do_setup_env(ssh, s, "");
-	pid = fuchsia_launch_child(command, env, ttyfd, ttyfd, ttyfd, true);
+	pid = fuchsia_launch_child(command, env, ttyfd, ttyfd, ttyfd);
 
 #else
 	/* Fork the child. */
