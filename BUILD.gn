@@ -39,6 +39,7 @@ config("fuchsia") {
   cflags = [
     "-include",
     rebase_path("fuchsia/fuchsia-compat.h"),
+    "-Wno-newline-eof",
     "-Wno-pointer-sign",
   ]
 
