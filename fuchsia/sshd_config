@@ -2,7 +2,7 @@ HostKey /data/ssh/ssh_host_ed25519_key
 
 LogLevel ERROR
 
-AuthorizedKeysFile	/boot/data/ssh/authorized_keys /system/data/ssh/authorized_keys /data/ssh/authorized_keys
+AuthorizedKeysFile	/boot/data/ssh/authorized_keys /data/ssh/authorized_keys /config/data/authorized_keys
 
 PasswordAuthentication no
 TCPKeepAlive no
