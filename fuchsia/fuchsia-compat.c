@@ -29,9 +29,10 @@
 #include "openbsd-compat/bsd-misc.h"
 
 static async_loop_t* loop;
-static thrd_t loop_thread;
+//static thrd_t loop_thread;
 
 void fuchsia_init_async(void) {
+#if 0
 	zx_status_t status;
 	status = async_loop_create(&kAsyncLoopConfigNoAttachToThread, &loop);
 	if (status != ZX_OK) {
@@ -44,6 +45,7 @@ void fuchsia_init_async(void) {
 		fprintf(stderr, "fatal: failed to create async loop\n");
 		exit(1);
 	}
+#endif
 }
 
 async_dispatcher_t* get_async() {
@@ -123,6 +125,9 @@ static void* wait_thread_func(void* voidp) {
 	size_t actual;
 	zx_object_get_info(child->handle, ZX_INFO_PROCESS, &info, sizeof(info), &actual, NULL);
 
+
+fprintf(stderr, "openssh-wait-proc retc:%ld \n", info.return_code);
+
 	child->state = STOPPED;
 	child->exit_code = info.return_code;
 
@@ -141,6 +146,7 @@ static void* wait_thread_func(void* voidp) {
 
 // Note: **env is consumed by this function and will be freed.
 pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int err) {
+
 	const char* argv[ARGV_MAX];
 	int argc = 1;
 	argv[0] = "/boot/bin/sh";
@@ -154,8 +160,9 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
 
 	// TODO(CF-578): replace most of this with a "shell runner" instead
 	zx_status_t status;
+#if 0
 	loader_service_t *ldsvc;
-	if ((status = loader_service_create_fs(get_async(), &ldsvc)) != ZX_OK) {
+	if ((status = loader_service_create_fs(NULL /* get_async() */, &ldsvc)) != ZX_OK) {
 		fprintf(stderr, "failed to create loader service: %s\n", zx_status_get_string(status));
 		exit(1);
 	}
@@ -167,12 +174,15 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
 		exit(1);
 	}
 	loader_service_release(ldsvc);
+#endif
 
-	fdio_spawn_action_t actions[4] = {
+	fdio_spawn_action_t actions[3] = {
+#if 0
 		{
 				.action = FDIO_SPAWN_ACTION_ADD_HANDLE,
 				.h = {.id = PA_LDSVC_LOADER, .handle = ldsvc_hnd},
 		},
+#endif
 		{
 				.action = (in == out) ? FDIO_SPAWN_ACTION_CLONE_FD
 															: FDIO_SPAWN_ACTION_TRANSFER_FD,
@@ -192,7 +202,7 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
 	zx_handle_t proc = 0;
 	char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
 
-	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
+	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE | FDIO_SPAWN_DEFAULT_LDSVC;
 	status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const *)env, 4, actions, &proc, err_msg);
 	// env is constructed in session.c by child_set_env that always printf's new values and callocs the list pointer.
 	// walk each member, freeing them, then free the list.
