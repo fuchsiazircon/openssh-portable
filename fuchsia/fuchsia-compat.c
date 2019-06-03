@@ -29,21 +29,8 @@
 #include "openbsd-compat/bsd-misc.h"
 
 static async_loop_t* loop;
-static thrd_t loop_thread;
 
 void fuchsia_init_async(void) {
-	zx_status_t status;
-	status = async_loop_create(&kAsyncLoopConfigNoAttachToThread, &loop);
-	if (status != ZX_OK) {
-		fprintf(stderr, "fatal: failed to create async loop\n");
-		exit(1);
-	}
-
-	status = async_loop_start_thread(loop, "sshd-async-loop", &loop_thread);
-	if (status != ZX_OK) {
-		fprintf(stderr, "fatal: failed to create async loop\n");
-		exit(1);
-	}
 }
 
 async_dispatcher_t* get_async() {
@@ -154,25 +141,7 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
 
 	// TODO(CF-578): replace most of this with a "shell runner" instead
 	zx_status_t status;
-	loader_service_t *ldsvc;
-	if ((status = loader_service_create_fs(get_async(), &ldsvc)) != ZX_OK) {
-		fprintf(stderr, "failed to create loader service: %s\n", zx_status_get_string(status));
-		exit(1);
-	}
-
-	zx_handle_t ldsvc_hnd;
-	if ((status = loader_service_connect(ldsvc, &ldsvc_hnd)) != ZX_OK) {
-		fprintf(stderr, "failed to connect to loader service: %s\n", zx_status_get_string(status));
-		loader_service_release(ldsvc);
-		exit(1);
-	}
-	loader_service_release(ldsvc);
-
-	fdio_spawn_action_t actions[4] = {
-		{
-				.action = FDIO_SPAWN_ACTION_ADD_HANDLE,
-				.h = {.id = PA_LDSVC_LOADER, .handle = ldsvc_hnd},
-		},
+	fdio_spawn_action_t actions[3] = {
 		{
 				.action = (in == out) ? FDIO_SPAWN_ACTION_CLONE_FD
 															: FDIO_SPAWN_ACTION_TRANSFER_FD,
@@ -192,8 +161,8 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
 	zx_handle_t proc = 0;
 	char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
 
-	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
-	status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const *)env, 4, actions, &proc, err_msg);
+	uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE | FDIO_SPAWN_DEFAULT_LDSVC;
+	status = fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const *)env, 3, actions, &proc, err_msg);
 	// env is constructed in session.c by child_set_env that always printf's new values and callocs the list pointer.
 	// walk each member, freeing them, then free the list.
 	char **envf = env;
