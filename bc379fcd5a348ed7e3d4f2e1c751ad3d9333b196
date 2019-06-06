@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c400bc41_6633378d",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2019-06-06T23:14:22Z",
+      "side": 1,
+      "message": "i can\u0027t figure it if we are supposed to use \"-\" or \"_\" as a delimiter in binaries like this - if we have a standard, please let me know what it is.",
+      "revId": "bc379fcd5a348ed7e3d4f2e1c751ad3d9333b196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
