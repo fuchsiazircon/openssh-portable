@@ -16,6 +16,24 @@
       "revId": "bc379fcd5a348ed7e3d4f2e1c751ad3d9333b196",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c90f0cd_d9e0fcdb",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 32164
+      },
+      "writtenOn": "2019-06-07T00:07:10Z",
+      "side": 1,
+      "message": "¯\\_(ツ)_/¯ An unscientific search over BUILD.gn files looking for a regex like \"binary\\([^)]+_\" and \"binary\\([^)]+-\" makes me think that \"_\" is more popular. Although that doesn\u0027t make it a standard.",
+      "parentUuid": "c400bc41_6633378d",
+      "revId": "bc379fcd5a348ed7e3d4f2e1c751ad3d9333b196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
