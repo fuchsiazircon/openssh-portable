@@ -59,26 +59,31 @@ int sys_auth_passwd(Authctxt* authctxt, const char* password) {
 	return 0;
 }
 
-struct passwd* getpwent(void) {
-	static struct passwd static_passwd = {
-			.pw_name = "fuchsia",
-			.pw_passwd = "",
-			.pw_uid = 23,  // matches ZX_UID
-			.pw_gid = 23,
-			.pw_gecos = "Fuchsia",
-			.pw_dir = "/",
-			.pw_shell = "/boot/bin/sh",
-	};
+#define USERNAME_MAX 32
+static char username[USERNAME_MAX + 1] = { 'f', 'u', 'c', 'h', 's', 'i', 'a', 0 };
+static struct passwd static_passwd = {
+	.pw_name = username,
+	.pw_passwd = "",
+	.pw_uid = 23,  // matches ZX_UID
+	.pw_gid = 23,
+	.pw_gecos = "Fuchsia",
+	.pw_dir = "/",
+	.pw_shell = "/boot/bin/sh",
+};
 
+struct passwd* getpwnam(const char* name) {
+	size_t len = strlen(name);
+	if (len > USERNAME_MAX) {
+		errno = EINVAL;
+		return NULL;
+	}
+	strncpy(username, name, len);
+	username[len] = 0;
 	return &static_passwd;
 }
 
-struct passwd* getpwnam(const char* name) {
-	return getpwent();
-}
-
 struct passwd* getpwuid(uid_t uid) {
-	return getpwent();
+	return &static_passwd;
 }
 
 #define ARGV_MAX 256
