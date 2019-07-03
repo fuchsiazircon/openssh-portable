@@ -46,6 +46,30 @@
       "revId": "9710bd49594ecca41e0081a8b15971d7d215e3e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd365f9_d8bdf338",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-07-03T01:33:16Z",
+      "side": 1,
+      "message": "tested locally; tcp keepalive is too infrequent to be useful. disregard.",
+      "parentUuid": "c232a293_72c94d2e",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "9710bd49594ecca41e0081a8b15971d7d215e3e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
