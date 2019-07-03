@@ -22,6 +22,30 @@
       "revId": "9710bd49594ecca41e0081a8b15971d7d215e3e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c232a293_72c94d2e",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-07-03T01:24:35Z",
+      "side": 1,
+      "message": "actually that probably doesn\u0027t buy us much. I do think we might want the keepalive on the client side though",
+      "parentUuid": "f9c7214e_10d37d95",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "9710bd49594ecca41e0081a8b15971d7d215e3e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
