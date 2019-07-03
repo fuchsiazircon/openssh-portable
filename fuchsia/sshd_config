@@ -7,7 +7,7 @@ AuthorizedKeysFile	/boot/data/ssh/authorized_keys /system/data/ssh/authorized_ke
 PasswordAuthentication no
 TCPKeepAlive no
 ClientAliveInterval 1
-ClientAliveCountMax 5
+ClientAliveCountMax 10
 
 Subsystem	sftp	/pkg/bin/sftp-server
 Subsystem	sl4f	/pkg/bin/sl4f-server
