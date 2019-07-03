@@ -14,6 +14,6 @@ Host *
   ControlMaster auto
   ControlPath /tmp/fuchsia-$USER-%r@%h:%p
   ServerAliveInterval 1
-  ServerAliveCountMax 1
+  ServerAliveCountMax 10
   LogLevel ERROR
 EOF
