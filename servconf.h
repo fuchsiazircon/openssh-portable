@@ -181,6 +181,7 @@ typedef struct {
 	char   *adm_forced_command;
 
 	int	use_pam;		/* Enable auth via PAM */
+	int	ignore_valid_after;	/* Ignore certificate start validity check */
 
 	int	permit_tun;
 

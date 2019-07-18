@@ -774,6 +774,11 @@ user_cert_trusted_ca(struct ssh *ssh, struct passwd *pw, struct sshkey *key,
 	}
 	if (use_authorized_principals && principals_opts == NULL)
 		fatal("%s: internal error: missing principals_opts", __func__);
+	if (options.ignore_valid_after != 0) {
+		debug2("%s: ignoring start time of certificate based on config",
+			__func__);
+		key->cert->valid_after = 0;
+	}
 	if (sshkey_cert_check_authority(key, 0, 1,
 	    use_authorized_principals ? NULL : pw->pw_name, &reason) != 0)
 		goto fail_reason;
