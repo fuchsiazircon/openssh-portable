@@ -13,6 +13,7 @@ Host *
   ControlPersist yes
   ControlMaster auto
   ControlPath /tmp/fuchsia-$USER-%r@%h:%p
+  ConnectTimeout 10
   ServerAliveInterval 1
   ServerAliveCountMax 10
   LogLevel ERROR
