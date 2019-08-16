@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "023bd4ca_5d87782b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5035
+      },
+      "writtenOn": "2019-08-16T19:44:06Z",
+      "side": 1,
+      "message": "It can, but only for the valid_before check!",
+      "revId": "41f88dea190e9e83985e2f1767be9d52c43ba48a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100a5573_bb74d54c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5035
+      },
+      "writtenOn": "2019-08-16T19:44:06Z",
+      "side": 1,
+      "message": "This is confusing / misleading.\n\nWe are not touching the valid_before check and this change doesn\u0027t disable this check. It only disables the valid_after.\n\n(This is because we guarantee that the time of the system is prior to what the real-world time)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "41f88dea190e9e83985e2f1767be9d52c43ba48a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
