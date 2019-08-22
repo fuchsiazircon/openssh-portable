@@ -14,6 +14,7 @@
 #include <unistd.h>
 
 #include <fuchsia/hardware/pty/c/fidl.h>
+#include <lib/async-loop/default.h>
 #include <lib/async-loop/loop.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
@@ -33,7 +34,7 @@ static thrd_t loop_thread;
 
 void fuchsia_init_async(void) {
 	zx_status_t status;
-	status = async_loop_create(&kAsyncLoopConfigNoAttachToThread, &loop);
+	status = async_loop_create(&kAsyncLoopConfigNoAttachToCurrentThread, &loop);
 	if (status != ZX_OK) {
 		fprintf(stderr, "fatal: failed to create async loop\n");
 		exit(1);
