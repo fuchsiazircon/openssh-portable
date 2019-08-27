@@ -55,7 +55,7 @@ source_set("fuchsia-compat") {
     "fuchsia/fuchsia-compat.h",
   ]
   public_deps = [
-    "//zircon/public/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
     "//zircon/public/lib/async",
     "//zircon/public/lib/async-loop",
     "//zircon/public/lib/fdio",
@@ -427,7 +427,7 @@ executable("sshd") {
     "//zircon/public/lib/fdio",
   ]
   public_deps = [
-    "//zircon/public/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
   ]
 }
 
