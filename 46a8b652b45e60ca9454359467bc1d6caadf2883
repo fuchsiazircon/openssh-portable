@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cb99b10_336c6c72",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2019-09-03T20:14:31Z",
+      "side": 1,
+      "message": "Why not put this in free_launch_request?",
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b516ded_77243f7c",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2019-09-03T20:14:31Z",
+      "side": 1,
+      "message": "Maybe document that this associates the loader service with the sshd-async-loop thread, not this thread?",
+      "range": {
+        "startLine": 179,
+        "startChar": 40,
+        "endLine": 179,
+        "endChar": 51
+      },
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac13556_d260c77a",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2019-09-03T20:14:31Z",
+      "side": 1,
+      "message": "Could we name this thread? Future us might appreciate it.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
