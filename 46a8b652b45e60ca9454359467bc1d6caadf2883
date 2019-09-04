@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "763aea56_7edd2fda",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-04T01:49:44Z",
+      "side": 1,
+      "message": "It had been, then I was moving things around. I think it\u0027s still useful to document that it\u0027s slightly a separate structure from the launch request itself.",
+      "parentUuid": "3cb99b10_336c6c72",
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b516ded_77243f7c",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "993e7dbe_f4e69bb1",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-04T01:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b516ded_77243f7c",
+      "range": {
+        "startLine": 179,
+        "startChar": 40,
+        "endLine": 179,
+        "endChar": 51
+      },
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aac13556_d260c77a",
         "filename": "fuchsia/fuchsia-compat.c",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159fe671_fa97fb86",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-04T01:49:44Z",
+      "side": 1,
+      "message": "Good call.",
+      "parentUuid": "aac13556_d260c77a",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "46a8b652b45e60ca9454359467bc1d6caadf2883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
