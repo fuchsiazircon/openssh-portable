@@ -245,6 +245,14 @@ static_library("libssh") {
 
 config("openbsd-compat-config") {
   include_dirs = [ "openbsd-compat" ]
+  cflags = [
+    # TODO(36439): Clang introduced a new warning that is raised when we
+    # attempt to check the size of an array through sizeof() division. If the
+    # type of the sizeof() in the divisor is not the same as that of the array
+    # element, a warning is raised.
+    "-Wno-unknown-warning-option",
+    "-Wno-sizeof-array-div",
+  ]
 }
 
 source_set("openbsd-compat") {
