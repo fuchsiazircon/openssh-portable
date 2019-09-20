@@ -5,6 +5,7 @@ LogLevel ERROR
 AuthorizedKeysFile	/boot/data/ssh/authorized_keys /system/data/ssh/authorized_keys /data/ssh/authorized_keys
 
 PasswordAuthentication no
+Protocol 2
 TCPKeepAlive no
 ClientAliveInterval 1
 ClientAliveCountMax 10
