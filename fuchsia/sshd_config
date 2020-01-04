@@ -10,5 +10,7 @@ TCPKeepAlive no
 ClientAliveInterval 1
 ClientAliveCountMax 10
 
+MaxSessions 100
+
 Subsystem	sftp	/pkg/bin/sftp-server
 Subsystem	sl4f	/pkg/bin/sl4f-server
