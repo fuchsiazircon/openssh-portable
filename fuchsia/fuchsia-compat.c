@@ -24,6 +24,7 @@
 #include <lib/fdio/io.h>
 #include <lib/fdio/spawn.h>
 #include <lib/fdio/unsafe.h>
+#include <lib/zircon-internal/paths.h>
 #include <loader-service/loader-service.h>
 #include <zircon/processargs.h>
 #include <zircon/status.h>
@@ -80,7 +81,7 @@ static struct passwd static_passwd = {
 	.pw_gid = 23,
 	.pw_gecos = "Fuchsia",
 	.pw_dir = "/",
-	.pw_shell = "/boot/bin/sh",
+	.pw_shell = ZX_SHELL_DEFAULT,
 };
 
 struct passwd* getpwnam(const char* name) {
@@ -203,7 +204,7 @@ static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, ch
 	// TODO(CF-578): replace most of this with a "shell runner" instead
 	const char* argv[ARGV_MAX];
 	int argc = 1;
-	argv[0] = "/boot/bin/sh";
+	argv[0] = ZX_SHELL_DEFAULT;
 	if (command) {
 		argv[argc++] = "-c";
 		argv[argc++] = command;
