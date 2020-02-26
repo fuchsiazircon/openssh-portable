@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7fea40a_02b176f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2020-02-26T22:50:56Z",
+      "side": 1,
+      "message": "This is a GCC feature that Clang also supports.\nIt\u0027s fine to rely on it for in-tree code IMHO.",
+      "revId": "b06037be3a2aec1a284b46e04c3dee9245c853e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a53771_92cebf22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2020-02-26T22:50:56Z",
+      "side": 1,
+      "message": "Should have a Fixed: line for the label:lsan bug.",
+      "revId": "b06037be3a2aec1a284b46e04c3dee9245c853e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ac6b3b_8ab36d4f",
+        "filename": "fuchsia/hostkeygen/hostkeygen.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2020-02-26T22:50:56Z",
+      "side": 1,
+      "message": "The callee does this so no need.",
+      "revId": "b06037be3a2aec1a284b46e04c3dee9245c853e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff4e9ee_a67fde5a",
+        "filename": "fuchsia/hostkeygen/hostkeygen.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2020-02-26T22:50:56Z",
+      "side": 1,
+      "message": "These need to be initialized to NULL.\nI\u0027d be inclined to move the decls to immediately before each one\u0027s first use.",
+      "revId": "b06037be3a2aec1a284b46e04c3dee9245c853e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
