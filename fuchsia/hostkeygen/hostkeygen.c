@@ -10,8 +10,13 @@
 #include <sys/types.h>
 
 #include "authfile.h"
-#include "sshkey.h"
 #include "ssherr.h"
+#include "sshkey.h"
+
+// Deallocate on each program exit to fix memory leak findings.
+static void sshkey_auto_free(struct sshkey** key) {
+  sshkey_free(*key);
+}
 
 int main() {
   char* key_type = "ed25519";
@@ -20,7 +25,9 @@ int main() {
 
   int type, r;
   struct stat st;
-  struct sshkey *private, *public;
+
+  __attribute__((cleanup(sshkey_auto_free))) struct sshkey* private = NULL;
+  __attribute__((cleanup(sshkey_auto_free))) struct sshkey* public = NULL;
 
   // ignore errors, if the dir already exists, this is benign, if it does not
   // and this fails, the write will fail.
@@ -28,7 +35,9 @@ int main() {
 
   if (stat(path, &st) == 0) {
     return 0;
-  } else if (errno != ENOENT) {
+  }
+
+  if (errno != ENOENT) {
     perror("stat ssh private key");
     return 1;
   }
@@ -49,6 +58,5 @@ int main() {
     fprintf(stderr, "Saving key \"%s\" failed: %s\n", path, ssh_err(r));
     return 1;
   }
-
   return 0;
 }
