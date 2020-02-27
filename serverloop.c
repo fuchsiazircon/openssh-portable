@@ -192,7 +192,7 @@ client_alive_check(struct ssh *ssh)
 	    ssh_packet_inc_alive_timeouts(ssh) >
 	    options.client_alive_count_max) {
 		sshpkt_fmt_connection_id(ssh, remote_id, sizeof(remote_id));
-		logit("Timeout, client not responding from %s", remote_id);
+		logit("Timeout, client not responding from %s in %d", remote_id, options.client_alive_count_max);
 		cleanup_exit(255);
 	}
 
@@ -211,6 +211,7 @@ client_alive_check(struct ssh *ssh)
 	// 	    "keepalive@openssh.com", 1);
 	// }
 
+        logit("sending keepalive on global channel");
         if ((r = sshpkt_start(ssh, SSH2_MSG_GLOBAL_REQUEST)) != 0 ||
             (r = sshpkt_put_cstring(ssh, "keepalive@openssh.com"))
             != 0 ||

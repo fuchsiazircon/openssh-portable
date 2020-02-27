@@ -1,6 +1,6 @@
 HostKey /data/ssh/ssh_host_ed25519_key
 
-LogLevel ERROR
+LogLevel DEBUG
 
 AuthorizedKeysFile	/boot/data/ssh/authorized_keys /system/data/ssh/authorized_keys /data/ssh/authorized_keys
 
