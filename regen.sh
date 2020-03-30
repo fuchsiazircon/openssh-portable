@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# TODO(tamird): why does this detect explicit_bzero?
+
+wget -O config.sub 'https://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD'
+source "$FUCHSIA_DIR"/tools/devshell/lib/vars.sh
+source "$FUCHSIA_DIR"/tools/devshell/lib/prebuilt.sh
+readonly BUILD_DIR="$FUCHSIA_OUT_DIR"/core.qemu-x64
+readonly SYSROOT_DIR="$BUILD_DIR"/sdk/exported/zircon_sysroot/arch/x64/sysroot
+readonly TARGET=x86_64-unknown-fuchsia
+./configure \
+  --host $TARGET \
+  --disable-{pkcs11,security-key,lastlog,utmp,utmpx,wtmp,wtmpx,libutil,pututline,pututxline} \
+  --with-default-path=/bin:/pkg/bin:/boot/bin:/system/bin \
+  --without-openssl-header-check \
+  CC="$PREBUILT_CLANG_DIR"/bin/clang \
+  CFLAGS="-target $TARGET -nostdinc -nostdlib" \
+  CPPFLAGS="-I$SYSROOT_DIR/include -I$PREBUILT_CLANG_DIR/lib/clang/11.0.0/include -I$FUCHSIA_DIR/third_party/boringssl/src/include -I$FUCHSIA_DIR/third_party/zlib" \
+  LDFLAGS="-L$SYSROOT_DIR/lib -L$BUILD_DIR/x64-shared -lc"
+  mv config.h fuchsia
