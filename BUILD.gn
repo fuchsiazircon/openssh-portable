@@ -55,13 +55,13 @@ source_set("fuchsia-compat") {
     "fuchsia/fuchsia-compat.h",
   ]
   public_deps = [
-    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
     "//zircon/public/lib/async",
     "//zircon/public/lib/async-loop",
     "//zircon/public/lib/async-loop-default",
     "//zircon/public/lib/fdio",
     "//zircon/public/lib/loader-service",
     "//zircon/public/lib/zircon-internal",
+    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
   ]
   configs += [ ":fuchsia" ]
 }
@@ -106,9 +106,7 @@ config("umac128_config") {
 }
 
 source_set("umac128") {
-  sources = [
-    "umac.c",
-  ]
+  sources = [ "umac.c" ]
   configs += [
     ":umac128_config",
     ":fuchsia",
@@ -345,9 +343,7 @@ source_set("openbsd-compat") {
     ":fuchsia",
     ":openbsd-compat-config",
   ]
-  public_deps = [
-    "//zircon/public/lib/fdio",
-  ]
+  public_deps = [ "//zircon/public/lib/fdio" ]
 }
 
 executable("ssh") {
@@ -360,9 +356,7 @@ executable("ssh") {
     "sshconnect2.c",
     "sshtty.c",
   ]
-  deps = [
-    ":libssh",
-  ]
+  deps = [ ":libssh" ]
   configs += [ ":fuchsia" ]
 }
 
@@ -436,29 +430,20 @@ executable("sshd") {
     ":libssh",
     "//zircon/public/lib/fdio",
   ]
-  public_deps = [
-    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
-  ]
+  public_deps =
+      [ "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c" ]
 }
 
 executable("ssh-keygen") {
   configs += [ ":fuchsia" ]
-  sources = [
-    "ssh-keygen.c",
-  ]
-  deps = [
-    ":libssh",
-  ]
+  sources = [ "ssh-keygen.c" ]
+  deps = [ ":libssh" ]
 }
 
 executable("hostkeygen") {
   configs += [ ":fuchsia" ]
-  sources = [
-    "fuchsia/hostkeygen/hostkeygen.c",
-  ]
-  deps = [
-    ":libssh",
-  ]
+  sources = [ "fuchsia/hostkeygen/hostkeygen.c" ]
+  deps = [ ":libssh" ]
 }
 
 executable("sftp-server") {
@@ -468,9 +453,7 @@ executable("sftp-server") {
     "sftp-server.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [
-    ":libssh",
-  ]
+  deps = [ ":libssh" ]
 }
 
 executable("scp") {
@@ -479,7 +462,5 @@ executable("scp") {
     "scp.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [
-    ":libssh",
-  ]
+  deps = [ ":libssh" ]
 }
