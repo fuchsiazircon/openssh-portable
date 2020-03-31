@@ -1,4 +1,4 @@
-/* $OpenBSD: sshpty.c,v 1.31 2016/11/29 03:54:50 dtucker Exp $ */
+/* $OpenBSD: sshpty.c,v 1.34 2019/07/04 16:20:10 deraadt Exp $ */
 /*
  * Author: Tatu Ylonen <ylo@cs.hut.fi>
  * Copyright (c) 1995 Tatu Ylonen <ylo@cs.hut.fi>, Espoo, Finland
@@ -39,9 +39,7 @@
 #include "misc.h"
 
 #ifdef HAVE_PTY_H
-#ifndef __Fuchsia__
 # include <pty.h>
-#endif // __Fuchsia__
 #endif
 
 #ifndef O_NOCTTY
@@ -62,9 +60,7 @@
 #include <lib/fdio/unsafe.h>
 #include <zircon/status.h>
 #include <zircon/syscalls.h>
-#endif  // __Fuchsia__
 
-#ifdef __Fuchsia__
 static int fuchsia_get_new_pty_server(void) {
   zx_handle_t local, remote;
   zx_status_t status = zx_channel_create(0, &local, &remote);
@@ -116,32 +112,32 @@ int
 pty_allocate(int *ptyfd, int *ttyfd, char *namebuf, size_t namebuflen)
 {
 #ifdef __Fuchsia__
-  *ptyfd = fuchsia_get_new_pty_server();
-  if (*ptyfd < 0) {
-    return 0;
-  }
-  *ttyfd = fuchsia_open_pty_client(*ptyfd, 0);
-  if (*ttyfd < 0) {
-    return 0;
-  }
-  // ssh thinks it wants to be able to manipulate a PTY by filename but
-  // that isn't possible on Fuchsia.
-  strlcpy(namebuf, "/dev/not-a-file", namebuflen);
+	*ptyfd = fuchsia_get_new_pty_server();
+	if (*ptyfd < 0) {
+		return 0;
+	}
+	*ttyfd = fuchsia_open_pty_client(*ptyfd, 0);
+	if (*ttyfd < 0) {
+		return 0;
+	}
+	// ssh thinks it wants to be able to manipulate a PTY by filename but
+	// that isn't possible on Fuchsia.
+	strlcpy(namebuf, "/dev/not-a-file", namebuflen);
 #else
-  /* openpty(3) exists in OSF/1 and some other os'es */
-  char *name;
-  int i;
+	/* openpty(3) exists in OSF/1 and some other os'es */
+	char *name;
+	int i;
 
-  i = openpty(ptyfd, ttyfd, NULL, NULL, NULL);
-  if (i < 0) {
-    error("openpty: %.100s", strerror(errno));
-    return 0;
-  }
-  name = ttyname(*ttyfd);
-  if (!name)
-    fatal("openpty returns device for which ttyname fails.");
+	i = openpty(ptyfd, ttyfd, NULL, NULL, NULL);
+	if (i == -1) {
+		error("openpty: %.100s", strerror(errno));
+		return 0;
+	}
+	name = ttyname(*ttyfd);
+	if (!name)
+		fatal("openpty returns device for which ttyname fails.");
 
-  strlcpy(namebuf, name, namebuflen); /* possible truncation */
+	strlcpy(namebuf, name, namebuflen);	/* possible truncation */
 #endif  // __Fuchsia__
 	return 1;
 }
@@ -152,9 +148,9 @@ void
 pty_release(const char *tty)
 {
 #if !defined(__APPLE_PRIVPTY__) && !defined(HAVE_OPENPTY)
-	if (chown(tty, (uid_t) 0, (gid_t) 0) < 0)
+	if (chown(tty, (uid_t) 0, (gid_t) 0) == -1)
 		error("chown %.100s 0 0 failed: %.100s", tty, strerror(errno));
-	if (chmod(tty, (mode_t) 0666) < 0)
+	if (chmod(tty, (mode_t) 0666) == -1)
 		error("chmod %.100s 0666 failed: %.100s", tty, strerror(errno));
 #endif /* !__APPLE_PRIVPTY__ && !HAVE_OPENPTY */
 }
@@ -174,7 +170,7 @@ pty_make_controlling_tty(int *ttyfd, const char *tty)
 		close(fd);
 	}
 #endif /* TIOCNOTTY */
-	if (setsid() < 0)
+	if (setsid() == -1)
 		error("setsid: %.100s", strerror(errno));
 
 	/*
@@ -197,14 +193,14 @@ pty_make_controlling_tty(int *ttyfd, const char *tty)
 		error("SETPGRP %s",strerror(errno));
 #endif /* NEED_SETPGRP */
 	fd = open(tty, O_RDWR);
-	if (fd < 0)
+	if (fd == -1)
 		error("%.100s: %.100s", tty, strerror(errno));
 	else
 		close(fd);
 
 	/* Verify that we now have a controlling tty. */
 	fd = open(_PATH_TTY, O_WRONLY);
-	if (fd < 0)
+	if (fd == -1)
 		error("open /dev/tty failed - could not set controlling tty: %.100s",
 		    strerror(errno));
 	else
@@ -218,15 +214,15 @@ pty_change_window_size(int ptyfd, u_int row, u_int col,
 	u_int xpixel, u_int ypixel)
 {
 #ifdef __Fuchsia__
-    fdio_t* io = fdio_unsafe_fd_to_io(ptyfd);
-    fuchsia_hardware_pty_WindowSize w;
+	fdio_t* io = fdio_unsafe_fd_to_io(ptyfd);
+	fuchsia_hardware_pty_WindowSize w;
 	zx_status_t status;
 
 	w.width = col;
 	w.height = row;
 
 	fuchsia_hardware_pty_DeviceSetWindowSize(fdio_unsafe_borrow_channel(io), &w, &status);
-    fdio_unsafe_release(io);
+	fdio_unsafe_release(io);
 #else
 	struct winsize w;
 
@@ -243,10 +239,9 @@ void
 pty_setowner(struct passwd *pw, const char *tty)
 {
 #ifdef __Fuchsia__
-        // This is meaningless on Fuchsia.
-        return;
+	// This is meaningless on Fuchsia.
+	return;
 #endif
-
 	struct group *grp;
 	gid_t gid;
 	mode_t mode;
@@ -254,6 +249,8 @@ pty_setowner(struct passwd *pw, const char *tty)
 
 	/* Determine the group to make the owner of the tty. */
 	grp = getgrnam("tty");
+	if (grp == NULL)
+		debug("%s: no tty group", __func__);
 	gid = (grp != NULL) ? grp->gr_gid : pw->pw_gid;
 	mode = (grp != NULL) ? 0620 : 0600;
 
@@ -262,7 +259,7 @@ pty_setowner(struct passwd *pw, const char *tty)
 	 * Warn but continue if filesystem is read-only and the uids match/
 	 * tty is owned by root.
 	 */
-	if (stat(tty, &st))
+	if (stat(tty, &st) == -1)
 		fatal("stat(%.100s) failed: %.100s", tty,
 		    strerror(errno));
 
@@ -271,7 +268,7 @@ pty_setowner(struct passwd *pw, const char *tty)
 #endif
 
 	if (st.st_uid != pw->pw_uid || st.st_gid != gid) {
-		if (chown(tty, pw->pw_uid, gid) < 0) {
+		if (chown(tty, pw->pw_uid, gid) == -1) {
 			if (errno == EROFS &&
 			    (st.st_uid == pw->pw_uid || st.st_uid == 0))
 				debug("chown(%.100s, %u, %u) failed: %.100s",
@@ -285,7 +282,7 @@ pty_setowner(struct passwd *pw, const char *tty)
 	}
 
 	if ((st.st_mode & (S_IRWXU|S_IRWXG|S_IRWXO)) != mode) {
-		if (chmod(tty, mode) < 0) {
+		if (chmod(tty, mode) == -1) {
 			if (errno == EROFS &&
 			    (st.st_mode & (S_IRGRP | S_IROTH)) == 0)
 				debug("chmod(%.100s, 0%o) failed: %.100s",
