@@ -14,9 +14,7 @@
 #include "sshkey.h"
 
 // Deallocate on each program exit to fix memory leak findings.
-static void sshkey_auto_free(struct sshkey** key) {
-  sshkey_free(*key);
-}
+static void sshkey_auto_free(struct sshkey** key) { sshkey_free(*key); }
 
 int main() {
   char* key_type = "ed25519";
