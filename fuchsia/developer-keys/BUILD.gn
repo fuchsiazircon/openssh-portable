@@ -11,7 +11,5 @@ action("ssh_config") {
     rebase_path("//.ssh/pkey"),
     rebase_path(config_file),
   ]
-  outputs = [
-    config_file,
-  ]
+  outputs = [ config_file ]
 }
