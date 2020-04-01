@@ -124,7 +124,7 @@ static pid_t get_unused_pid() {
   exit(1);
 }
 
-static volatile mysig_t sigchld_handler = SIG_IGN;
+static volatile sshsig_t sigchld_handler = SIG_IGN;
 
 typedef struct {
   pid_t pid;
@@ -269,7 +269,7 @@ static int child_thread_func(void* voidp) {
   child->state = STOPPED;
   child->exit_code = info.return_code;
 
-  mysig_t handler = sigchld_handler;
+  sshsig_t handler = sigchld_handler;
   if (handler == SIG_IGN || handler == SIG_DFL) {
     // Don't call a handler
   } else {
@@ -295,7 +295,7 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
   return pid;
 }
 
-mysig_t mysignal(int signum, mysig_t handler) {
+sshsig_t mysignal(int signum, sshsig_t handler) {
   if (signum == SIGCHLD) {
     sigchld_handler = handler;
   }
@@ -339,7 +339,13 @@ pid_t waitpid(pid_t pid, int* status, int options) {
 // The callers of this (like serverloop) generally have a static set of fds they care about, so
 // it'd be much more efficient for them to register async waits on a port object that persists
 // across blocking calls.
-int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval* timeout) {
+int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
+                   struct timeval* timeout) {
+  if (exceptfds) {
+    errno = EINVAL;
+    return -1;
+  }
+
   fd_set* readfds_fd_set = (fd_set*)readfds;
   fd_set* writefds_fd_set = (fd_set*)writefds;
 
