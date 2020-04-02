@@ -46,6 +46,23 @@
       "revId": "468caf8c02255d6aa50a312403c7a3df38fd3810",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04736c8a_d5c9cefa",
+        "filename": "sntrup4591761.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-02T23:56:32Z",
+      "side": 1,
+      "message": "Needs attention from OSRB\n\nAdam took a look. Resolved.",
+      "revId": "468caf8c02255d6aa50a312403c7a3df38fd3810",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
