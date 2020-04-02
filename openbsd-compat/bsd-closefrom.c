@@ -47,10 +47,6 @@
 # endif
 #endif
 
-#ifdef __Fuchsia__
-#include <lib/fdio/limits.h>
-#endif
-
 #ifndef OPEN_MAX
 # define OPEN_MAX	256
 #endif
@@ -99,8 +95,6 @@ closefrom(int lowfd)
 	 */
 #ifdef HAVE_SYSCONF
 	maxfd = sysconf(_SC_OPEN_MAX);
-#elif __Fuchsia__
-        maxfd = FDIO_MAX_FD;
 #else
 	maxfd = getdtablesize();
 #endif /* HAVE_SYSCONF */

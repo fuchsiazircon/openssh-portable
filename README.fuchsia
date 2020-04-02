@@ -8,3 +8,4 @@ Description:
 OpenSSH is an implementation of the SSH protocol suite, including a client,
 server, scp, sftp and ancilliary tools.
 
+Run regen.sh to regenerate fuchsia/config.h.
