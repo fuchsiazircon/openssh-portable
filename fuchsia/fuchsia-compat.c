@@ -124,7 +124,7 @@ static pid_t get_unused_pid() {
   exit(1);
 }
 
-static volatile mysig_t sigchld_handler = SIG_IGN;
+static volatile sshsig_t sigchld_handler = SIG_IGN;
 
 typedef struct {
   pid_t pid;
@@ -269,7 +269,7 @@ static int child_thread_func(void* voidp) {
   child->state = STOPPED;
   child->exit_code = info.return_code;
 
-  mysig_t handler = sigchld_handler;
+  sshsig_t handler = sigchld_handler;
   if (handler == SIG_IGN || handler == SIG_DFL) {
     // Don't call a handler
   } else {
@@ -295,7 +295,7 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
   return pid;
 }
 
-mysig_t mysignal(int signum, mysig_t handler) {
+sshsig_t ssh_signal(int signum, sshsig_t handler) {
   if (signum == SIGCHLD) {
     sigchld_handler = handler;
   }
