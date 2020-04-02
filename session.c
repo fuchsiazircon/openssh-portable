@@ -393,7 +393,7 @@ xauth_valid_string(const char *s)
 #ifdef __Fuchsia__
 static char **
 do_setup_env(struct ssh *ssh, Session *s, const char *shell);
-#endif
+#endif  // __Fuchsia__
 
 /*
  * This is called to fork and execute a command when we have no tty.  This
@@ -456,26 +456,12 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 	char** env = do_setup_env(ssh, s, "");
 	pid = fuchsia_launch_child(command, env, pin[0], pout[1], perr[1]);
 	if (pid <= 0) {
-#ifdef USE_PIPES
-		close(pin[0]);
-		close(pin[1]);
-		close(pout[0]);
-		close(pout[1]);
-		close(perr[0]);
-		close(perr[1]);
-#else
-		close(inout[0]);
-		close(inout[1]);
-		close(err[0]);
-		close(err[1]);
-#endif
-		return -1;
-	}
 #else
 	/* Fork the child. */
 	switch ((pid = fork())) {
 	case -1:
 		error("%s: fork: %.100s", __func__, strerror(errno));
+#endif  // __Fuchsia__
 #ifdef USE_PIPES
 		close(pin[0]);
 		close(pin[1]);
@@ -490,6 +476,7 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 		close(err[1]);
 #endif
 		return -1;
+#ifndef __Fuchsia__
 	case 0:
 		is_child = 1;
 
@@ -544,16 +531,14 @@ do_exec_no_pty(struct ssh *ssh, Session *s, const char *command)
 		/* NOTREACHED */
 	default:
 		break;
+#endif  // __Fuchsia__
 	}
 
 #ifdef HAVE_CYGWIN
 	cygwin_set_impersonation_token(INVALID_HANDLE_VALUE);
 #endif
 
-#endif  // __Fuchsia__
-
 	s->pid = pid;
-
 	/* Set interactive/non-interactive mode. */
 	packet_set_interactive(s->display != NULL,
 	    options.ip_qos_interactive, options.ip_qos_bulk);
@@ -630,17 +615,19 @@ do_exec_pty(struct ssh *ssh, Session *s, const char *command)
 #ifdef __Fuchsia__
 	char** env = do_setup_env(ssh, s, "");
 	pid = fuchsia_launch_child(command, env, ttyfd, ttyfd, ttyfd);
-
+	if (pid <= 0) {
 #else
 	/* Fork the child. */
 	switch ((pid = fork())) {
 	case -1:
 		error("%s: fork: %.100s", __func__, strerror(errno));
+#endif  // __Fuchsia__
 		close(fdout);
 		close(ptymaster);
 		close(ttyfd);
 		close(ptyfd);
 		return -1;
+#ifndef __Fuchsia__
 	case 0:
 		is_child = 1;
 
@@ -676,13 +663,12 @@ do_exec_pty(struct ssh *ssh, Session *s, const char *command)
 		/* NOTREACHED */
 	default:
 		break;
+#endif  // __Fuchsia__
 	}
 
 #ifdef HAVE_CYGWIN
 	cygwin_set_impersonation_token(INVALID_HANDLE_VALUE);
 #endif
-
-#endif  // __Fuchsia__
 
 	s->pid = pid;
 

@@ -109,7 +109,6 @@ ssh_rsa_generate_additional_parameters(struct sshkey *key)
 	BIGNUM *aux = NULL;
 	BN_CTX *ctx = NULL;
 	BIGNUM d;
-        BIGNUM *dptr;
 	int r;
 
 	if (key == NULL || key->rsa == NULL ||
@@ -129,15 +128,12 @@ ssh_rsa_generate_additional_parameters(struct sshkey *key)
 	BN_init(&d);
 #ifdef BN_FLG_CONSTTIME
 	BN_with_flags(&d, key->rsa->d, BN_FLG_CONSTTIME);
-        dptr = &d;
-#else
-        dptr = key->rsa->d;
 #endif
 
 	if ((BN_sub(aux, key->rsa->q, BN_value_one()) == 0) ||
-	    (BN_mod(key->rsa->dmq1, dptr, aux, ctx) == 0) ||
+	    (BN_mod(key->rsa->dmq1, &d, aux, ctx) == 0) ||
 	    (BN_sub(aux, key->rsa->p, BN_value_one()) == 0) ||
-	    (BN_mod(key->rsa->dmp1, dptr, aux, ctx) == 0)) {
+	    (BN_mod(key->rsa->dmp1, &d, aux, ctx) == 0)) {
 		r = SSH_ERR_LIBCRYPTO_ERROR;
 		goto out;
 	}
