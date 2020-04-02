@@ -32,13 +32,10 @@ config("fuchsia") {
     ".",
     "fuchsia",
   ]
-  defines = [
-    "u_int64_t=uint64_t",
-    "SSHDIR=\"/pkg/data/ssh\"",
-  ]
   cflags = [
     "-include",
     rebase_path("fuchsia/fuchsia-compat.h"),
+    "-Wno-sign-compare",
     "-Wno-newline-eof",
     "-Wno-pointer-sign",
   ]
@@ -46,6 +43,7 @@ config("fuchsia") {
   configs = [
     "//third_party/boringssl:boringssl_config",
     "//third_party/zlib:zlib_config",
+    "//zircon/public/lib/fdio:fdio.config",
   ]
 }
 
@@ -269,6 +267,7 @@ source_set("openbsd-compat") {
     "openbsd-compat/bsd-cygwin_util.h",
     "openbsd-compat/bsd-err.c",
     "openbsd-compat/bsd-getpeereid.c",
+    "openbsd-compat/bsd-malloc.c",
     "openbsd-compat/bsd-misc.c",
     "openbsd-compat/bsd-misc.h",
     "openbsd-compat/bsd-nextstep.c",
@@ -343,7 +342,6 @@ source_set("openbsd-compat") {
     ":fuchsia",
     ":openbsd-compat-config",
   ]
-  public_deps = [ "//zircon/public/lib/fdio" ]
 }
 
 executable("ssh") {
