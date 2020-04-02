@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa9e9cfe_3c1d65f0",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-02T23:09:48Z",
+      "side": 1,
+      "message": "Marking this comment resolved, as this isn\u0027t directly relevant to this change, but I wonder if we should look into avoiding the signal handling code paths entirely, I think they might be able to be config\u0027d out.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "468caf8c02255d6aa50a312403c7a3df38fd3810",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
