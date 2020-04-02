@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba1d078e_4afc2f00",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "Does in PS8.",
+      "parentUuid": "c67349eb_e7aa2da3",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 10
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f67e3b70_41725d52",
         "filename": "canohost.c",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97123d8c_44c972b2",
+        "filename": "canohost.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "http://cs/fuchsia/fuchsia-mirror/zircon/system/ulib/fdio/bsdsocket.cc?l\u003d354\u0026rcl\u003dcd1a168f85c547b9a147e25d082c2a86f6b8313b\n\nhttp://cs/fuchsia/fuchsia-mirror/zircon/system/ulib/fdio/unistd.h?l\u003d40\u0026rcl\u003dcd1a168f85c547b9a147e25d082c2a86f6b8313b\n\nwe always return -1",
+      "parentUuid": "f67e3b70_41725d52",
+      "range": {
+        "startLine": 167,
+        "startChar": 59,
+        "endLine": 167,
+        "endChar": 65
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "76f7a7aa_1250bd1b",
+        "filename": "config.guess",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "Removed in PS8.",
+      "parentUuid": "89dcb00c_bd1d66e2",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e69ccc_6bb6d3f6",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066db85c_2f55cf30",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "I believe this check is skipped when autoconf detects cross compilation.\n\nonfigure.ac:           AC_MSG_WARN([cross compiling: assuming BROKEN_ONE_BYTE_DIRENT_D_NAME])",
+      "parentUuid": "31e69ccc_6bb6d3f6",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f514bebb_df764b5c",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "Why not? these are just defaults and we don\u0027t use any of these features.",
+      "parentUuid": "ea6ae08c_5dc446c2",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa2189b4_5c77b035",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f62a880f_460131c6",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "The shim that is provided if this is not defined is:\n\n#ifndef HAVE_GETSID\npid_t\ngetsid(pid_t pid)\n{\n        errno \u003d ENOSYS;\n        return -1;\n}\n#endif\n\nso it doesn\u0027t matter?",
+      "parentUuid": "aa2189b4_5c77b035",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 21
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08004c04_0855c78c",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -160,6 +304,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf129af2_b9df55a3",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "We should probably file issues to not expose those symbols? The code that uses this is config\u0027d out.",
+      "parentUuid": "08004c04_0855c78c",
+      "range": {
+        "startLine": 1165,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 22
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "efbbd9e6_92f4d9a0",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "How do I test if it works or not?",
+      "parentUuid": "a56b6d39_65a34b9e",
+      "range": {
+        "startLine": 1501,
+        "startChar": 0,
+        "endLine": 1501,
+        "endChar": 24
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5b1f128_1a191f69",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "3ea78a88_2caf4a53",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t have anything to do with the build. This is here because my regen script plumbs zlib. Either way, this is fixed in PS8.",
+      "parentUuid": "f5b1f128_1a191f69",
+      "range": {
+        "startLine": 1971,
+        "startChar": 0,
+        "endLine": 1971,
+        "endChar": 19
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26f253fd_4718ea3c",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -243,6 +459,30 @@
       "writtenOn": "2020-04-02T23:09:48Z",
       "side": 1,
       "message": "I woudln\u0027t have expected these - is it needed?",
+      "range": {
+        "startLine": 2011,
+        "startChar": 13,
+        "endLine": 2011,
+        "endChar": 23
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf6d031_26cc9354",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "No idea. What problems do you anticipate?",
+      "parentUuid": "26f253fd_4718ea3c",
       "range": {
         "startLine": 2011,
         "startChar": 13,
@@ -275,6 +515,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8d193e_957e297e",
+        "filename": "fuchsia/fuchsia-compat.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T23:47:12Z",
+      "side": 1,
+      "message": "Because this file gets included in everything we compile (see BUILD.gn), so defining them here prevents the shims from being config\u0027d in.",
+      "parentUuid": "d2708adf_1d43c836",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
