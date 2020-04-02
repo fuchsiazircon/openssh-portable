@@ -297,7 +297,6 @@ int
 raise(int sig)
 {
 	kill(getpid(), sig);
-        return 0;
 }
 #endif
 
