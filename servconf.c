@@ -462,7 +462,9 @@ fill_default_server_options(ServerOptions *options)
 typedef enum {
 	sBadOption,		/* == unknown option */
 	/* Portable-specific options */
-	sUsePAM, sIgnoreValidAfter,
+	sUsePAM,
+	/* Fuchsia additions */
+	sIgnoreValidAfter,
 	/* Standard Options */
 	sPort, sHostKeyFile, sLoginGraceTime,
 	sPermitRootLogin, sLogFacility, sLogLevel,
