@@ -129,6 +129,10 @@
 #define REEXEC_CONFIG_PASS_FD		(STDERR_FILENO + 3)
 #define REEXEC_MIN_FREE_FD		(STDERR_FILENO + 4)
 
+#ifdef __Fuchsia__
+#define select fuchsia_select
+#endif  // __Fuchsia__
+
 extern char *__progname;
 
 /* Server configuration options. */
@@ -1172,11 +1176,7 @@ server_accept_loop(int *sock_in, int *sock_out, int *newsock, int *config_s)
 				FD_SET(startup_pipes[i], fdset);
 
 		/* Wait in select until there is a connection. */
-#ifdef __Fuchsia__
-		ret = fuchsia_select(maxfd+1, fdset, NULL, NULL);
-#else
 		ret = select(maxfd+1, fdset, NULL, NULL, NULL);
-#endif
 		if (ret < 0 && errno != EINTR)
 			error("select: %.100s", strerror(errno));
 		if (received_sigterm) {
@@ -1940,11 +1940,8 @@ main(int ac, char **av)
 	already_daemon = daemonized();
 	if (!(debug_flag || inetd_flag || no_daemon_flag || already_daemon)) {
 
-		// TODO(kulakowski) Fuchsia doesn't have fork(), and
-		// hence no daemon(3). Consider what semantics this
-		// actually needs and supply that.
-		errno = ENOSYS;
-		fatal("daemon() failed: %.200s", strerror(errno));
+		if (daemon(0, 0) < 0)
+			fatal("daemon() failed: %.200s", strerror(errno));
 
 		disconnect_controlling_tty();
 	}
@@ -1959,9 +1956,9 @@ main(int ac, char **av)
 	/* ignore SIGPIPE */
 	signal(SIGPIPE, SIG_IGN);
 
-	#ifdef __Fuchsia__
+#ifdef __Fuchsia__
 	fuchsia_init_async();
-	#endif
+#endif  // __Fuchsia__
 
 	/* Get a connection, either from inetd or a listening TCP socket */
 	if (inetd_flag) {

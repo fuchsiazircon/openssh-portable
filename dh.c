@@ -123,7 +123,7 @@ parse_prime(int linenum, char *line, struct dhgroup *dhg)
 		error("moduli:%d: could not parse prime value", linenum);
 		goto fail;
 	}
-	if (BN_num_bits(dhg->p) != (unsigned int)dhg->size) {
+	if (BN_num_bits(dhg->p) != dhg->size) {
 		error("moduli:%d: prime has wrong size: actual %d listed %d",
 		    linenum, BN_num_bits(dhg->p), dhg->size - 1);
 		goto fail;
