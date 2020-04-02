@@ -112,6 +112,10 @@
 #include "ssherr.h"
 #include "hostfile.h"
 
+#ifdef __Fuchsia__
+#define select fuchsia_select
+#endif  // __Fuchsia__
+
 /* import options */
 extern Options options;
 
@@ -544,11 +548,7 @@ client_wait_until_can_do_something(struct ssh *ssh,
 		tvp = &tv;
 	}
 
-#ifdef __Fuchsia__
-	ret = fuchsia_select((*maxfdp)+1, *readsetp, *writesetp, tvp);
-#else
 	ret = select((*maxfdp)+1, *readsetp, *writesetp, NULL, tvp);
-#endif
 	if (ret < 0) {
 		/*
 		 * We have to clear the select masks, because we return.
