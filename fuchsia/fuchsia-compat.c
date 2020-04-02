@@ -339,7 +339,13 @@ pid_t waitpid(pid_t pid, int* status, int options) {
 // The callers of this (like serverloop) generally have a static set of fds they care about, so
 // it'd be much more efficient for them to register async waits on a port object that persists
 // across blocking calls.
-int fuchsia_select(int nfds, void* readfds, void* writefds, struct timeval* timeout) {
+int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
+                   struct timeval* timeout) {
+  if (exceptfds) {
+    errno = EINVAL;
+    return -1;
+  }
+
   fd_set* readfds_fd_set = (fd_set*)readfds;
   fd_set* writefds_fd_set = (fd_set*)writefds;
 
