@@ -95,7 +95,6 @@ static_library("libssh") {
     "cipher.c",
     "cleanup.c",
     "compat.c",
-    "crc32.c",
     "dh.c",
     "digest-libc.c",
     "digest-openssl.c",
@@ -112,17 +111,13 @@ static_library("libssh") {
     "hostfile.c",
     "kex.c",
     "kexc25519.c",
-    "kexc25519c.c",
-    "kexc25519s.c",
     "kexdh.c",
-    "kexdhc.c",
-    "kexdhs.c",
     "kexecdh.c",
-    "kexecdhc.c",
-    "kexecdhs.c",
+    "kexgen.c",
     "kexgex.c",
     "kexgexc.c",
     "kexgexs.c",
+    "kexsntrup4591761x25519.c",
     "log.c",
     "mac.c",
     "match.c",
@@ -131,7 +126,6 @@ static_library("libssh") {
     "monitor_fdpass.c",
     "msg.c",
     "nchan.c",
-    "opacket.c",
     "packet.c",
     "platform-misc.c",
     "platform-pledge.c",
@@ -141,17 +135,21 @@ static_library("libssh") {
     "readpass.c",
     "rijndael.c",
     "sc25519.c",
+    "sftp-realpath.c",
     "smult_curve25519_ref.c",
+    "sntrup4591761.c",
     "ssh-dss.c",
+    "ssh-ecdsa-sk.c",
     "ssh-ecdsa.c",
+    "ssh-ed25519-sk.c",
     "ssh-ed25519.c",
     "ssh-pkcs11.c",
     "ssh-rsa.c",
+    "sshbuf-io.c",
     "ttymodes.c",
     "umac.c",
     "umac128.c",
     "utf8.c",
-    "uuencode.c",
     "verify.c",
     "xmalloc.c",
   ]
@@ -200,6 +198,7 @@ source_set("openbsd-compat") {
     "openbsd-compat/explicit_bzero.c",
     "openbsd-compat/fake-rfc2553.c",
     "openbsd-compat/fmt_scaled.c",
+    "openbsd-compat/fnmatch.c",
     "openbsd-compat/freezero.c",
     "openbsd-compat/getcwd.c",
     "openbsd-compat/getgrouplist.c",
@@ -211,7 +210,9 @@ source_set("openbsd-compat") {
     "openbsd-compat/inet_ntoa.c",
     "openbsd-compat/inet_ntop.c",
     "openbsd-compat/kludge-fd_set.c",
+    "openbsd-compat/libressl-api-compat.c",
     "openbsd-compat/md5.c",
+    "openbsd-compat/memmem.c",
     "openbsd-compat/mktemp.c",
     "openbsd-compat/openssl-compat.c",
     "openbsd-compat/port-aix.c",
@@ -223,9 +224,7 @@ source_set("openbsd-compat") {
     "openbsd-compat/pwcache.c",
     "openbsd-compat/readpassphrase.c",
     "openbsd-compat/reallocarray.c",
-    "openbsd-compat/realpath.c",
     "openbsd-compat/recallocarray.c",
-    "openbsd-compat/rmd160.c",
     "openbsd-compat/rresvport.c",
     "openbsd-compat/setenv.c",
     "openbsd-compat/setproctitle.c",
@@ -253,6 +252,11 @@ source_set("openbsd-compat") {
   ]
 }
 
+source_set("sk") {
+  sources = [ "ssh-sk-client.c" ]
+  configs += [ ":fuchsia" ]
+}
+
 executable("ssh") {
   sources = [
     "clientloop.c",
@@ -264,7 +268,10 @@ executable("ssh") {
     "sshtty.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh" ]
+  deps = [
+    ":libssh",
+    ":sk",
+  ]
 }
 
 executable("sshd") {
@@ -318,20 +325,30 @@ executable("sshd") {
   configs += [ ":fuchsia" ]
   deps = [
     ":libssh",
+    ":sk",
     "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
   ]
 }
 
 executable("ssh-keygen") {
-  sources = [ "ssh-keygen.c" ]
+  sources = [
+    "ssh-keygen.c",
+    "sshsig.c",
+  ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh" ]
+  deps = [
+    ":libssh",
+    ":sk",
+  ]
 }
 
 executable("hostkeygen") {
   configs += [ ":fuchsia" ]
   sources = [ "fuchsia/hostkeygen/hostkeygen.c" ]
-  deps = [ ":libssh" ]
+  deps = [
+    ":libssh",
+    ":sk",
+  ]
 }
 
 executable("sftp-server") {
