@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "66972174_e6588c7a",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T00:53:30Z",
+      "side": 1,
+      "message": "Removed in parent.",
+      "parentUuid": "f62a880f_460131c6",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 21
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08004c04_0855c78c",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "d208ad9c_d4d44970",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T00:53:30Z",
+      "side": 1,
+      "message": "Removed in parent.",
+      "parentUuid": "cf129af2_b9df55a3",
+      "range": {
+        "startLine": 1165,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 22
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5405d2_d533708e",
         "filename": "fuchsia/config.h",
         "patchSetId": 5
@@ -351,6 +399,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03eb95c2_2d5139eb",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T00:53:30Z",
+      "side": 1,
+      "message": "We actually do implement this.",
+      "parentUuid": "9d5405d2_d533708e",
+      "range": {
+        "startLine": 1399,
+        "startChar": 0,
+        "endLine": 1399,
+        "endChar": 22
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +470,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c98c00e_982b6388",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T00:53:30Z",
+      "side": 1,
+      "message": "We don\u0027t use sftp though.",
+      "parentUuid": "efbbd9e6_92f4d9a0",
+      "range": {
+        "startLine": 1501,
+        "startChar": 0,
+        "endLine": 1501,
+        "endChar": 24
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -492,6 +588,30 @@
       "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c7a772_39ab3ad4",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T00:53:30Z",
+      "side": 1,
+      "message": "Marking resolved.",
+      "parentUuid": "5bf6d031_26cc9354",
+      "range": {
+        "startLine": 2011,
+        "startChar": 13,
+        "endLine": 2011,
+        "endChar": 23
+      },
+      "revId": "f6ed4121b046c0ac294daf7d32c2aff803521510",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
