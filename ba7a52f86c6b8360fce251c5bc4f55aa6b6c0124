@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3199461_5c5e1492",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-03T00:10:30Z",
+      "side": 1,
+      "message": "definitely doesn\u0027t work on our platform, while we can lean on HAVE_XMSS 0 to avoid it, it\u0027s preferrable to avoid having this set to 1",
+      "range": {
+        "startLine": 488,
+        "startChar": 8,
+        "endLine": 488,
+        "endChar": 18
+      },
+      "revId": "ba7a52f86c6b8360fce251c5bc4f55aa6b6c0124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c1c20e_778efbe7",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-03T00:10:30Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 21
+      },
+      "revId": "ba7a52f86c6b8360fce251c5bc4f55aa6b6c0124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbff222c_fd13f351",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-03T00:10:30Z",
+      "side": 1,
+      "message": "set to 0",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 22
+      },
+      "revId": "ba7a52f86c6b8360fce251c5bc4f55aa6b6c0124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5858a997_44e6e071",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-03T00:10:30Z",
+      "side": 1,
+      "message": "set to 0",
+      "range": {
+        "startLine": 1019,
+        "startChar": 0,
+        "endLine": 1019,
+        "endChar": 24
+      },
+      "revId": "ba7a52f86c6b8360fce251c5bc4f55aa6b6c0124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0588d5_f683f201",
+        "filename": "fuchsia/config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-04-03T00:10:30Z",
+      "side": 1,
+      "message": "as in the child, i\u0027m not sure how we ended up with HAVE_MALLOC 0 and these",
+      "range": {
+        "startLine": 1842,
+        "startChar": 0,
+        "endLine": 1842,
+        "endChar": 25
+      },
+      "revId": "ba7a52f86c6b8360fce251c5bc4f55aa6b6c0124",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
