@@ -12,6 +12,14 @@
 
 #define SSHDIR "/pkg/data/ssh"
 
+// We don't actually have these functions, but the compatibility shims don't compile with BoringSSL.
+// At the time of writing, only pkcs11 uses these functions, and we disable it.
+#define HAVE_RSA_METH_FREE 1
+#define HAVE_RSA_METH_DUP 1
+#define HAVE_RSA_METH_SET1_NAME 1
+#define HAVE_RSA_METH_SET_PRIV_ENC 1
+#define HAVE_RSA_METH_SET_PRIV_DEC 1
+
 #define CUSTOM_SYS_AUTH_PASSWD 1
 
 struct timeval;
