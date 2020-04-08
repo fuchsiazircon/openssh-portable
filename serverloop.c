@@ -185,7 +185,7 @@ static void
 client_alive_check(struct ssh *ssh)
 {
 	char remote_id[512];
-	int r, channel_id;
+	int r; //, channel_id;
 
 	/* timeout, check to see how many we have had */
 	if (options.client_alive_count_max > 0 &&
@@ -200,16 +200,23 @@ client_alive_check(struct ssh *ssh)
 	 * send a bogus global/channel request with "wantreply",
 	 * we should get back a failure
 	 */
-	if ((channel_id = channel_find_open(ssh)) == -1) {
-		if ((r = sshpkt_start(ssh, SSH2_MSG_GLOBAL_REQUEST)) != 0 ||
-		    (r = sshpkt_put_cstring(ssh, "keepalive@openssh.com"))
-		    != 0 ||
-		    (r = sshpkt_put_u8(ssh, 1)) != 0) /* boolean: want reply */
-			fatal("%s: %s", __func__, ssh_err(r));
-	} else {
-		channel_request_start(ssh, channel_id,
-		    "keepalive@openssh.com", 1);
-	}
+	// if ((channel_id = channel_find_open(ssh)) == -1) {
+	// 	if ((r = sshpkt_start(ssh, SSH2_MSG_GLOBAL_REQUEST)) != 0 ||
+	// 	    (r = sshpkt_put_cstring(ssh, "keepalive@openssh.com"))
+	// 	    != 0 ||
+	// 	    (r = sshpkt_put_u8(ssh, 1)) != 0) /* boolean: want reply */
+	// 		fatal("%s: %s", __func__, ssh_err(r));
+	// } else {
+	// 	channel_request_start(ssh, channel_id,
+	// 	    "keepalive@openssh.com", 1);
+	// }
+
+        if ((r = sshpkt_start(ssh, SSH2_MSG_GLOBAL_REQUEST)) != 0 ||
+            (r = sshpkt_put_cstring(ssh, "keepalive@openssh.com"))
+            != 0 ||
+            (r = sshpkt_put_u8(ssh, 1)) != 0) /* boolean: want reply */
+                fatal("%s: %s", __func__, ssh_err(r));
+
 	if ((r = sshpkt_send(ssh)) != 0)
 		fatal("%s: %s", __func__, ssh_err(r));
 }
