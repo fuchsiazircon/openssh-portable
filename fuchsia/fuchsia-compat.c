@@ -147,33 +147,21 @@ LaunchRequest* make_launch_request(const char* command, char** env, int in, int 
   lr->env = env;
 
   /*
-   * ssh's session.c will close out our file descriptors, as it is expecting a
-   * fork() to occur, but we'd otherwise be consuming these fd's "some time
-   * later" in the child thread. We need to consume them now, so we just
-   * decompose them into their handles now. Sadly this repeats some of the work
-   * that fdio_spawn would otherwise be doing for us.
+   * ssh's session.c will close out our file descriptors, as it is expecting a fork() to occur, so
+   * we can't use these fd's "some time later" in the child thread. Clone handles from the fd's now
+   * and use those on the thread. fdio_fd_transfer cannot be used because that immediately consumes
+   * and closes the fd, which results in racy behavior since session.c will still also close these
+   * fd numbers, but they may have been reused by other threads by then.
    */
   zx_status_t status;
-  if (in == out) {
-    if ((status = fdio_fd_clone(in, &lr->in)) != ZX_OK) {
-      fprintf(stderr, "failed to clone fd %d\n", in);
-    }
-  } else {
-    if ((status = fdio_fd_transfer(in, &lr->in)) != ZX_OK) {
-      fprintf(stderr, "failed to transfer fd %d\n", in);
-    }
+  if ((status = fdio_fd_clone(in, &lr->in)) != ZX_OK) {
+    fprintf(stderr, "failed to clone in fd %d\n", in);
   }
-  if (out == err) {
-    if ((status = fdio_fd_clone(out, &lr->out)) != ZX_OK) {
-      fprintf(stderr, "failed to clone fd %d\n", out);
-    }
-  } else {
-    if ((status = fdio_fd_transfer(out, &lr->out)) != ZX_OK) {
-      fprintf(stderr, "failed to transfer fd %d\n", out);
-    }
+  if ((status = fdio_fd_clone(out, &lr->out)) != ZX_OK) {
+    fprintf(stderr, "failed to clone out fd %d\n", out);
   }
-  if ((status = fdio_fd_transfer(err, &lr->err)) != ZX_OK) {
-    fprintf(stderr, "failed to transfer fd %d\n", err);
+  if ((status = fdio_fd_clone(err, &lr->err)) != ZX_OK) {
+    fprintf(stderr, "failed to clone err fd %d\n", err);
   }
   return lr;
 }
