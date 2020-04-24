@@ -11,10 +11,7 @@ Host *
   StrictHostKeyChecking no
   ForwardAgent no
   ForwardX11 no
-  GSSAPIDelegateCredentials no
   UserKnownHostsFile /dev/null
-  User fuchsia
-  IdentitiesOnly yes
   IdentityFile $1
   ControlPersist yes
   ControlMaster auto
@@ -23,4 +20,6 @@ Host *
   ServerAliveInterval 1
   ServerAliveCountMax 10
   LogLevel ERROR
+  PubkeyAuthentication yes
+  PasswordAuthentication no
 EOF
