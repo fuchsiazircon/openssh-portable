@@ -186,13 +186,19 @@ client_alive_check(struct ssh *ssh)
 {
 	char remote_id[512];
 	int r, channel_id;
+        char keepalive_id[512];
+
+        static int request_count = 0;
+        request_count++;
+
+        snprintf(keepalive_id, sizeof (keepalive_id), "keepalive-%d@openssh.com", request_count);
 
 	/* timeout, check to see how many we have had */
 	if (options.client_alive_count_max > 0 &&
 	    ssh_packet_inc_alive_timeouts(ssh) >
 	    options.client_alive_count_max) {
 		sshpkt_fmt_connection_id(ssh, remote_id, sizeof(remote_id));
-		logit("Timeout, client not responding from %s", remote_id);
+		logit("Timeout, client not responding from %s %s in %d", remote_id, keepalive_id, options.client_alive_count_max);
 		cleanup_exit(255);
 	}
 
@@ -201,14 +207,16 @@ client_alive_check(struct ssh *ssh)
 	 * we should get back a failure
 	 */
 	if ((channel_id = channel_find_open(ssh)) == -1) {
+		debug("sending keepalive %s on global channel", keepalive_id);
 		if ((r = sshpkt_start(ssh, SSH2_MSG_GLOBAL_REQUEST)) != 0 ||
-		    (r = sshpkt_put_cstring(ssh, "keepalive@openssh.com"))
+		    (r = sshpkt_put_cstring(ssh, keepalive_id))
 		    != 0 ||
 		    (r = sshpkt_put_u8(ssh, 1)) != 0) /* boolean: want reply */
 			fatal("%s: %s", __func__, ssh_err(r));
 	} else {
+		debug("sending keepalive %s on channel %d", keepalive_id, channel_id);
 		channel_request_start(ssh, channel_id,
-		    "keepalive@openssh.com", 1);
+		    keepalive_id, 1);
 	}
 	if ((r = sshpkt_send(ssh)) != 0)
 		fatal("%s: %s", __func__, ssh_err(r));
