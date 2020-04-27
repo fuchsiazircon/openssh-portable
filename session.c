@@ -2494,6 +2494,7 @@ session_close_by_pid(struct ssh *ssh, pid_t pid, int status)
 		debug("%s: no session for pid %ld", __func__, (long)pid);
 		return;
 	}
+	debug("%s: closing session pid %ld", __func__, (long)pid);
 	if (s->chanid != -1)
 		session_exit_message(ssh, s, status);
 	if (s->ttyfd != -1)
