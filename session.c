@@ -2489,15 +2489,21 @@ session_close(struct ssh *ssh, Session *s)
 void
 session_close_by_pid(struct ssh *ssh, pid_t pid, int status)
 {
+	debug("%s: closing session pid %ld status %d", __func__, (long)pid, status);
 	Session *s = session_by_pid(pid);
 	if (s == NULL) {
 		debug("%s: no session for pid %ld", __func__, (long)pid);
 		return;
 	}
-	if (s->chanid != -1)
+	if (s->chanid != -1) {
+          debug("%s: calling session_exit_message pid %ld for channel %d", __func__, (long)pid, s->chanid);
 		session_exit_message(ssh, s, status);
-	if (s->ttyfd != -1)
+        }
+	if (s->ttyfd != -1) {
+          debug("%s: calling session_pty_cleanup pid %ld for ttyfd %d", __func__, (long)pid, s->ttyfd);
 		session_pty_cleanup(s);
+        }
+        debug("%s: session pid %ld closed", __func__, (long)pid);
 	s->pid = 0;
 }
 
@@ -2508,11 +2514,13 @@ session_close_by_pid(struct ssh *ssh, pid_t pid, int status)
 void
 session_close_by_channel(struct ssh *ssh, int id, void *arg)
 {
+        debug("%s: closing channel %d", __func__, id);
+
 	Session *s = session_by_channel(id);
 	u_int i;
 
 	if (s == NULL) {
-		debug("%s: no session for id %d", __func__, id);
+		debug("%s: no session for channel %d", __func__, id);
 		return;
 	}
 	debug("%s: channel %d child %ld", __func__, id, (long)s->pid);
@@ -2523,23 +2531,36 @@ session_close_by_channel(struct ssh *ssh, int id, void *arg)
 		 * delay detach of session, but release pty, since
 		 * the fd's to the child are already closed
 		 */
-		if (s->ttyfd != -1)
+		if (s->ttyfd != -1) {
+                  debug("%s: channel %d: calling session_pty_cleanup, ttyfd %d", __func__, id, s->ttyfd);
 			session_pty_cleanup(s);
+                }
+                debug("%s: channel %d: delaying closing because has child %ld", __func__, id, (long)s->pid);
 		return;
 	}
+
+    debug("%s: channel %d: has no child processes, detaching channel cleanup", __func__, id);
+
 	/* detach by removing callback */
 	channel_cancel_cleanup(ssh, s->chanid);
 
+    debug("%s: channel %d: has no child processes, cleanup canceled", __func__, id);
+
 	/* Close any X11 listeners associated with this session */
 	if (s->x11_chanids != NULL) {
+    	debug("%s: channel %d: closing session x11", __func__, id);
 		for (i = 0; s->x11_chanids[i] != -1; i++) {
 			session_close_x11(ssh, s->x11_chanids[i]);
 			s->x11_chanids[i] = -1;
 		}
 	}
 
+    debug("%s: channel %d: closing session", __func__, id);
+
 	s->chanid = -1;
 	session_close(ssh, s);
+
+    debug("%s: channel %d: session closed", __func__, id);
 }
 
 void
