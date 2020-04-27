@@ -350,11 +350,14 @@ chan_is_dead(struct ssh *ssh, Channel *c, int do_send)
 	}		
 	if (!(c->flags & CHAN_CLOSE_SENT)) {
 		if (do_send) {
+			debug("%s: channel %d: sending close2", __func__, c->self);
 			chan_send_close2(ssh, c);
+			debug("%s: channel %d: close2 sent", __func__, c->self);
 		} else {
 			/* channel would be dead if we sent a close */
 			if (c->flags & CHAN_CLOSE_RCVD) {
-				debug2("channel %d: almost dead",
+				debug("%s: channel %d: almost dead, received close, haven't sent a close back",
+				__func__,
 				    c->self);
 				return 1;
 			}
