@@ -1,6 +1,6 @@
 HostKey /data/ssh/ssh_host_ed25519_key
 
-LogLevel ERROR
+LogLevel DEBUG1
 
 # Zero or more authorized_keys files may be present under different scenarios:
 #   /data - authorized_keys are typically read from here when running on hardware, copied into minfs

@@ -289,6 +289,8 @@ pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int
     exit(1);
   }
 
+  fprintf(stderr, "%s: launched process for pid %ld - %s\n", __func__, (long)pid, command);
+
   return pid;
 }
 
