@@ -108,9 +108,10 @@ chan_set_ostate(Channel *c, u_int next)
 void
 chan_read_failed(struct ssh *ssh, Channel *c)
 {
-	debug2("channel %d: read failed", c->self);
+	debug("channel %d: read failed", c->self);
 	switch (c->istate) {
 	case CHAN_INPUT_OPEN:
+          debug("%s: channel is opened for reading, closing", __func__);
 		chan_shutdown_read(ssh, c);
 		chan_set_istate(c, CHAN_INPUT_WAIT_DRAIN);
 		break;
@@ -305,10 +306,11 @@ chan_rcvd_oclose(struct ssh *ssh, Channel *c)
 void
 chan_write_failed(struct ssh *ssh, Channel *c)
 {
-	debug2("channel %d: write failed", c->self);
+	debug("channel %d: write failed", c->self);
 	switch (c->ostate) {
 	case CHAN_OUTPUT_OPEN:
 	case CHAN_OUTPUT_WAIT_DRAIN:
+          debug("%s: channel is opened for writing, closing", __func__);
 		chan_shutdown_write(ssh, c);
 		if (strcmp(c->ctype, "session") == 0)
 			chan_send_eow2(ssh, c);
@@ -350,11 +352,14 @@ chan_is_dead(struct ssh *ssh, Channel *c, int do_send)
 	}		
 	if (!(c->flags & CHAN_CLOSE_SENT)) {
 		if (do_send) {
+			debug("%s: channel %d: sending close2", __func__, c->self);
 			chan_send_close2(ssh, c);
+			debug("%s: channel %d: close2 sent", __func__, c->self);
 		} else {
 			/* channel would be dead if we sent a close */
 			if (c->flags & CHAN_CLOSE_RCVD) {
-				debug2("channel %d: almost dead",
+				debug("%s: channel %d: almost dead, received close, haven't sent a close back",
+				__func__,
 				    c->self);
 				return 1;
 			}
