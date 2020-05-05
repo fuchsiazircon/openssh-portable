@@ -12,7 +12,12 @@ LogLevel ERROR
 # These are combined since the sshd will only use the first AuthorizedKeysFile line.
 AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /config/data/authorized_keys_for_test_infra
 
+# We disallow password authentication completely (it's unsupported irrespective of this
+# configuration), so all auth is key-based. Bump the MaxAuthTries limit to accommodate users with
+# many keys added to their SSH agent.
 PasswordAuthentication no
+MaxAuthTries 20
+
 Protocol 2
 TCPKeepAlive no
 ClientAliveInterval 1
