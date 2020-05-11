@@ -54,8 +54,8 @@ source_set("fuchsia-compat") {
     "//zircon/public/lib/zircon-internal:zircon-internal.config",
   ]
   deps = [
+    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
     "//zircon/public/lib/async-loop",
-    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
     "//zircon/system/ulib/loader-service",
   ]
 }
@@ -326,7 +326,7 @@ executable("sshd") {
   deps = [
     ":libssh",
     ":sk",
-    "//zircon/system/fidl/fuchsia-hardware-pty:fuchsia-hardware-pty_c",
+    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
   ]
 }
 
