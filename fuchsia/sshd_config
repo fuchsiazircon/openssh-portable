@@ -19,7 +19,7 @@ PasswordAuthentication no
 MaxAuthTries 20
 
 Protocol 2
-TCPKeepAlive no
+TCPKeepAlive yes
 ClientAliveInterval 1
 ClientAliveCountMax 10
 
