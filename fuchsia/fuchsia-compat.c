@@ -23,6 +23,7 @@
 #include <lib/fdio/spawn.h>
 #include <lib/fdio/unsafe.h>
 #include <lib/zircon-internal/paths.h>
+#include <shell_launcher.h>
 #include <threads.h>
 #include <zircon/processargs.h>
 #include <zircon/status.h>
@@ -183,79 +184,25 @@ void free_launch_request(LaunchRequest* lr) {
   free(lr);
 }
 
-static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, char* err_msg) {
-  const char* command = lr->command;
-  char** env = lr->env;
-
-  // TODO(CF-578): replace most of this with a "shell runner" instead
-  const char* argv[ARGV_MAX];
-  int argc = 1;
-  argv[0] = ZX_SHELL_DEFAULT;
-  if (command) {
-    argv[argc++] = "-c";
-    argv[argc++] = command;
-  } else {
-    command = argv[0];
-  }
-  argv[argc] = NULL;
-
-  zx_status_t status;
-  zx_handle_t ldsvc_hnd;
-  if ((status = loader_service_connect(ldsvc, &ldsvc_hnd)) != ZX_OK) {
-    fprintf(stderr, "failed to connect to loader service: %s\n", zx_status_get_string(status));
-    exit(1);
-  }
-
-  fdio_spawn_action_t actions[4] = {
-      {
-          .action = FDIO_SPAWN_ACTION_ADD_HANDLE,
-          .h = {.id = PA_LDSVC_LOADER, .handle = ldsvc_hnd},
-      },
-      {
-          .action = FDIO_SPAWN_ACTION_ADD_HANDLE,
-          .h = {.id = PA_HND(PA_FD, STDIN_FILENO), .handle = lr->in},
-      },
-      {
-          .action = FDIO_SPAWN_ACTION_ADD_HANDLE,
-          .h = {.id = PA_HND(PA_FD, STDOUT_FILENO), .handle = lr->out},
-      },
-      {
-          .action = FDIO_SPAWN_ACTION_ADD_HANDLE,
-          .h = {.id = PA_HND(PA_FD, STDERR_FILENO), .handle = lr->err},
-      },
-  };
-
-  uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
-  return fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const*)env, 4,
-                        actions, proc, err_msg);
-}
-
 static int child_thread_func(void* voidp) {
   thrd_detach(thrd_current());
 
-  Child* child = get_child(((LaunchRequest*)voidp)->pid);
-  zx_handle_t proc;
+  LaunchRequest* lr = (LaunchRequest*)voidp;
 
-  char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
+  Child* child = get_child(lr->pid);
 
-  zx_status_t status = spawn_launch_request(voidp, &proc, err_msg);
-  free_launch_request(voidp);
+  zx_info_process_t proc_info;
+  zx_status_t status = launch_shell(lr->in, lr->out, lr->err, lr->command, lr->env, &proc_info);
+  free_launch_request(lr);
 
   if (status < 0) {
-    fprintf(stderr, "error from fdio_spawn_etc: %s\n", err_msg);
+    fprintf(stderr, "error from launch_shell:\n");
     fprintf(stderr, " status=%d (%s)\n", status, zx_status_get_string(status));
     exit(1);
   }
 
-  zx_signals_t observed;
-  zx_object_wait_one(proc, ZX_PROCESS_TERMINATED, ZX_TIME_INFINITE, &observed);
-
-  zx_info_process_t info;
-  size_t actual;
-  zx_object_get_info(proc, ZX_INFO_PROCESS, &info, sizeof(info), &actual, NULL);
-
   child->state = STOPPED;
-  child->exit_code = info.return_code;
+  child->exit_code = proc_info.return_code;
 
   sshsig_t handler = sigchld_handler;
   if (handler == SIG_IGN || handler == SIG_DFL) {
@@ -264,7 +211,6 @@ static int child_thread_func(void* voidp) {
     handler(SIGCHLD);
   }
 
-  zx_handle_close(proc);
   return 0;
 }
 
