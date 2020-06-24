@@ -1,5 +1,6 @@
 #!/bin/sh
-cat <<EOF > $2
+
+cat <<EOF >"$2"
 Host 127.0.0.1
   Port 8022
 
