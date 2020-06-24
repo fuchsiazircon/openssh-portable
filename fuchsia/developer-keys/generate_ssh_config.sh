@@ -1,5 +1,8 @@
 #!/bin/sh
-cat <<EOF > $2
+
+read -r privkey <"$1"
+
+cat <<EOF >"$2"
 Host 127.0.0.1
   Port 8022
 
@@ -12,7 +15,7 @@ Host *
   ForwardAgent no
   ForwardX11 no
   UserKnownHostsFile /dev/null
-  IdentityFile $1
+  IdentityFile $privkey
   ControlPersist yes
   ControlMaster auto
   ControlPath /tmp/fuchsia-$USER-%r@%h:%p
