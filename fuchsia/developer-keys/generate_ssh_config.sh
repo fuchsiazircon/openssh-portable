@@ -1,5 +1,5 @@
 #!/bin/sh
-cat <<EOF > $2
+cat <<EOF > "$1"
 Host 127.0.0.1
   Port 8022
 
@@ -12,7 +12,7 @@ Host *
   ForwardAgent no
   ForwardX11 no
   UserKnownHostsFile /dev/null
-  IdentityFile $1
+  IdentityFile ~/.ssh/fuchsia_ed25519
   ControlPersist yes
   ControlMaster auto
   ControlPath /tmp/fuchsia-$USER-%r@%h:%p
