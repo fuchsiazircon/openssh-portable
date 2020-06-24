@@ -5,10 +5,13 @@
 keys_dir = "${root_build_dir}/ssh-keys"
 
 action("ssh_config") {
+  # Assumes that //.fx-ssh-path exists. If it doesn't, the user must manually
+  # run //tools/ssh-keys/gen-ssh-keys.sh
+  manifest = read_file("//.fx-ssh-path", "list lines")
   config_file = "${keys_dir}/ssh_config"
   script = "generate_ssh_config.sh"
   args = [
-    rebase_path("//.ssh/pkey"),
+    manifest[0],
     rebase_path(config_file),
   ]
   outputs = [ config_file ]
