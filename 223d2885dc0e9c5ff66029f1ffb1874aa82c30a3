@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8715f47d_c3a6b9cd",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-07-09T19:46:24Z",
+      "side": 1,
+      "message": "As this template is no longer actually a template, we could do one of:\n\n - copy it into the build dir\n - or just reference it straight from source\n\nI\u0027d prefer the latter.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "223d2885dc0e9c5ff66029f1ffb1874aa82c30a3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
