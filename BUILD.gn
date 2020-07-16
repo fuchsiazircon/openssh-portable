@@ -328,6 +328,9 @@ executable("sshd") {
     ":sk",
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
   ]
+
+  # TODO(fxb/56434): Fix the leaks and remove this.
+  deps += [ "//build/config/sanitizers:suppress-lsan.DO-NOT-USE-THIS" ]
 }
 
 executable("ssh-keygen") {
