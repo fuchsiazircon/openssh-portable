@@ -161,6 +161,9 @@ static_library("libssh") {
     "//third_party/boringssl",
     "//third_party/zlib:zlib_static",
   ]
+
+  # TODO(fxb/56434): Fix the leaks and remove this.
+  deps += [ "//build/config/sanitizers:suppress-lsan.DO-NOT-USE-THIS" ]
 }
 
 config("openbsd-compat-config") {
