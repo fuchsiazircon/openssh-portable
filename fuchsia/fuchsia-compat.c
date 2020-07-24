@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <zircon/device/vfs.h>
 
 #ifndef _ALL_SOURCE
 #define _ALL_SOURCE  // Enables thrd_create_with_name in <threads.h>.
@@ -18,6 +19,7 @@
 #include <fuchsia/hardware/pty/c/fidl.h>
 #include <lib/async-loop/default.h>
 #include <lib/async-loop/loop.h>
+#include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/io.h>
 #include <lib/fdio/spawn.h>
@@ -55,7 +57,15 @@ void fuchsia_init_async(void) {
     exit(1);
   }
 
-  if ((status = loader_service_create_fs(get_async(), &ldsvc)) != ZX_OK) {
+  int boot_dir;
+  status = fdio_open_fd(
+      "/boot", ZX_FS_RIGHT_READABLE | ZX_FS_RIGHT_EXECUTABLE | ZX_FS_FLAG_DIRECTORY, &boot_dir);
+  if (status != ZX_OK) {
+    fprintf(stderr, "fatal: failed to open /boot: %d\n", status);
+    exit(1);
+  }
+
+  if ((status = loader_service_create_fd(get_async(), boot_dir, &ldsvc)) != ZX_OK) {
     fprintf(stderr, "failed to create loader service: %s\n", zx_status_get_string(status));
     exit(1);
   }
