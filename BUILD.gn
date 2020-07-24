@@ -48,15 +48,21 @@ config("fuchsia") {
 }
 
 source_set("fuchsia-compat") {
-  sources = [ "fuchsia/fuchsia-compat.c" ]
+  sources = [
+    "fuchsia/fuchsia-compat.c",
+    "fuchsia/loader-wrapper.cc"
+  ]
   configs += [
     ":fuchsia",
     "//zircon/public/lib/zircon-internal:zircon-internal.config",
   ]
   deps = [
+    "//src/lib/loader_service",
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//zircon/public/lib/fbl",
+    "//zircon/public/lib/zx",
     "//zircon/system/ulib/async-loop",
-    "//zircon/system/ulib/loader-service",
+    "//zircon/system/ulib/async-loop:async-loop-default",
   ]
 }
 
