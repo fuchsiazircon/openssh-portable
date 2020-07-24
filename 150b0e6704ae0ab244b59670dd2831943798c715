@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbb2f516_bbe9747c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31692
+      },
+      "writtenOn": "2020-07-24T19:06:21Z",
+      "side": 1,
+      "message": "Looks like CQ is happy with this after all!",
+      "revId": "150b0e6704ae0ab244b59670dd2831943798c715",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
