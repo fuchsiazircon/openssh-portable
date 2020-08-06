@@ -31,8 +31,7 @@
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/port.h>
 
-#include <loader-service/loader-service.h>
-
+#include "fuchsia/loader-wrapper.h"
 #include "misc.h"
 #include "openbsd-compat/bsd-misc.h"
 #include "xmalloc.h"
@@ -57,15 +56,16 @@ void fuchsia_init_async(void) {
     exit(1);
   }
 
-  int boot_dir;
-  status = fdio_open_fd(
-      "/boot", ZX_FS_RIGHT_READABLE | ZX_FS_RIGHT_EXECUTABLE | ZX_FS_FLAG_DIRECTORY, &boot_dir);
+  int boot_lib_dir;
+  status = fdio_open_fd("/boot/lib",
+                        ZX_FS_RIGHT_READABLE | ZX_FS_RIGHT_EXECUTABLE | ZX_FS_FLAG_DIRECTORY,
+                        &boot_lib_dir);
   if (status != ZX_OK) {
-    fprintf(stderr, "fatal: failed to open /boot: %d\n", status);
+    fprintf(stderr, "fatal: failed to open /boot/lib: %d\n", status);
     exit(1);
   }
 
-  if ((status = loader_service_create_fd(get_async(), boot_dir, &ldsvc)) != ZX_OK) {
+  if ((status = loader_service_create(get_async(), boot_lib_dir, "openssh", &ldsvc)) != ZX_OK) {
     fprintf(stderr, "failed to create loader service: %s\n", zx_status_get_string(status));
     exit(1);
   }
