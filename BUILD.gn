@@ -75,6 +75,7 @@ static_library("libopenssh") {
     "sshkey.c",
   ]
   configs += [ ":fuchsia" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 # This needs to be a static library because some of its symbols are replaced
