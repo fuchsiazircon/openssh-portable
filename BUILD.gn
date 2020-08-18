@@ -280,6 +280,7 @@ executable("ssh") {
   deps = [
     ":libssh",
     ":sk",
+    "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 }
 
@@ -336,6 +337,7 @@ executable("sshd") {
     ":libssh",
     ":sk",
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 
   # TODO(fxb/56434): Fix the leaks and remove this.
@@ -351,6 +353,7 @@ executable("ssh-keygen") {
   deps = [
     ":libssh",
     ":sk",
+    "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 }
 
@@ -360,6 +363,7 @@ executable("hostkeygen") {
   deps = [
     ":libssh",
     ":sk",
+    "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 }
 
@@ -370,7 +374,9 @@ executable("sftp-server") {
     "sftp-server.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh" ]
+  deps = [ ":libssh",
+    "//sdk/lib/syslog/cpp:backend_legacy",
+  ]
 }
 
 executable("scp") {
@@ -379,5 +385,7 @@ executable("scp") {
     "scp.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh" ]
+  deps = [ ":libssh",
+    "//sdk/lib/syslog/cpp:backend_legacy",
+  ]
 }
