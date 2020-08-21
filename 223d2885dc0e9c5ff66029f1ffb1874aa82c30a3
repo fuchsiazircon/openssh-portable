@@ -22,6 +22,30 @@
       "revId": "223d2885dc0e9c5ff66029f1ffb1874aa82c30a3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34979fee_2926cfcc",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 42783
+      },
+      "writtenOn": "2020-08-21T21:09:16Z",
+      "side": 1,
+      "message": "No action taken. The variable $USER remains in the template.",
+      "parentUuid": "8715f47d_c3a6b9cd",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "223d2885dc0e9c5ff66029f1ffb1874aa82c30a3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
