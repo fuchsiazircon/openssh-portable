@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac0130b5_ae8ed248",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-08-25T20:49:53Z",
+      "side": 1,
+      "message": "I know this isn\u0027t strictly the purpose of your CL, but would you mind moving this into ~/.ssh/fuchsia-... too ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
