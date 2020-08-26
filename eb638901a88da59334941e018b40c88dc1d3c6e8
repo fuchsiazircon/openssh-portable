@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "29144bca_23f9a44d",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30967
+      },
+      "writtenOn": "2020-08-26T02:58:40Z",
+      "side": 1,
+      "message": "technically, this should come from the manifest (~/.fx-ssh-path), but I don\u0027t know what\u0027s the best way to do it here. Maybe BUILD.gn can read the manifest and feed it into this? I think we must talk about it to evaluate the options.",
+      "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac0130b5_ae8ed248",
         "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
         "patchSetId": 2
