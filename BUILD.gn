@@ -36,8 +36,10 @@ config("fuchsia") {
     "-include",
     rebase_path("fuchsia/fuchsia-compat.h"),
 
+    # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-sign-compare",
     "-Wno-pointer-sign",
+    "-Wno-conversion",
   ]
 
   configs = [
@@ -50,15 +52,15 @@ config("fuchsia") {
 source_set("fuchsia-compat") {
   sources = [
     "fuchsia/fuchsia-compat.c",
-    "fuchsia/loader-wrapper.cc"
+    "fuchsia/loader-wrapper.cc",
   ]
   configs += [
     ":fuchsia",
     "//zircon/public/lib/zircon-internal:zircon-internal.config",
   ]
   deps = [
-    "//src/lib/loader_service",
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//src/lib/loader_service",
     "//zircon/public/lib/fbl",
     "//zircon/public/lib/zx",
     "//zircon/system/ulib/async-loop",
@@ -374,7 +376,8 @@ executable("sftp-server") {
     "sftp-server.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh",
+  deps = [
+    ":libssh",
     "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 }
@@ -385,7 +388,8 @@ executable("scp") {
     "scp.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh",
+  deps = [
+    ":libssh",
     "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 }
