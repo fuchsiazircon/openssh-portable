@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "583d2224_bea60eff",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 42783
+      },
+      "writtenOn": "2020-09-14T21:40:19Z",
+      "side": 1,
+      "message": "Done in contributed patchset 4.",
+      "parentUuid": "29144bca_23f9a44d",
+      "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac0130b5_ae8ed248",
         "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1450ef9_2fe7afb0",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 42783
+      },
+      "writtenOn": "2020-09-14T21:40:19Z",
+      "side": 1,
+      "message": "I\u0027d rather not until I ask around. I\u0027ll pass this along to wilkinsonclay - I think he\u0027s looking at unifying the ssh control sockets, so I\u0027ll find out where this should go and what the format is.",
+      "parentUuid": "ac0130b5_ae8ed248",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
