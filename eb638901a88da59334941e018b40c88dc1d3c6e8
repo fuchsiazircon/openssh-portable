@@ -81,6 +81,30 @@
       "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7706cda1_e98b8eff",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 42783
+      },
+      "writtenOn": "2020-09-14T22:28:04Z",
+      "side": 1,
+      "message": "Done in fxr/427148. I\u0027ve spoken to wilkinsonclay and I\u0027ll make a corresponding change for the GN SDK.",
+      "parentUuid": "c1450ef9_2fe7afb0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "eb638901a88da59334941e018b40c88dc1d3c6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
