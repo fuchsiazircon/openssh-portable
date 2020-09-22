@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141add5d_7b77fd0c",
+        "filename": "fuchsia/developer-keys/generate_ssh_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 42783
+      },
+      "writtenOn": "2020-09-22T18:01:33Z",
+      "side": 0,
+      "message": "Removed. See explanation in https://fuchsia-review.googlesource.com/c/fuchsia/+/427149/comment/292bfbfa_1198b71e/.",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "e2b881f6f48529f8ccfbca4e2d3af450aa81895e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
