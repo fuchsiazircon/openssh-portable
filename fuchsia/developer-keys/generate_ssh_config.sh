@@ -16,7 +16,7 @@ Host *
   IdentityFile $1
   ControlPersist yes
   ControlMaster auto
-  ControlPath ~/.ssh/fuchsia--%r@%h:%p
+  ControlPath /tmp/fuchsia-$USER-%r@%h:%p
   ConnectTimeout 10
   ServerAliveInterval 1
   ServerAliveCountMax 10
