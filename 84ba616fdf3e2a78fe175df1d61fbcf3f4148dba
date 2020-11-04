@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b715ba4c_acfa2fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2020-11-04T21:10:14Z",
+      "side": 1,
+      "message": "Since fdio is a Fuchsia-specific library, it doesn\u0027t make sense to depend on it from host. The existing code happens to work because the fdio GN target happened to translate into a `group` that exposes all the fdio headers when under the host toolchain, which is not exactly ideal.",
+      "revId": "84ba616fdf3e2a78fe175df1d61fbcf3f4148dba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
