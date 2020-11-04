@@ -59,6 +59,7 @@ source_set("fuchsia-compat") {
     "//zircon/public/lib/zircon-internal:zircon-internal.config",
   ]
   deps = [
+    "//sdk/lib/fdio",
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
     "//src/lib/loader_service",
     "//zircon/public/lib/fbl",
@@ -163,12 +164,15 @@ static_library("libssh") {
   ]
   configs += [ ":fuchsia" ]
   deps = [
-    ":fuchsia-compat",
     ":libopenssh",
     ":openbsd-compat",
     "//third_party/boringssl",
     "//third_party/zlib:zlib_static",
   ]
+
+  if (is_fuchsia) {
+    deps += [ ":fuchsia-compat" ]
+  }
 
   # TODO(fxb/56434): Fix the leaks and remove this.
   deps += [ "//build/config/sanitizers:suppress-lsan.DO-NOT-USE-THIS" ]
