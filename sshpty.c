@@ -54,7 +54,6 @@
 #endif
 
 #ifdef __Fuchsia__
-#include <fuchsia/hardware/pty/c/fidl.h>
 #include <lib/fdio/directory.h>
 #include <lib/fdio/fd.h>
 #include <lib/fdio/unsafe.h>
@@ -213,17 +212,6 @@ void
 pty_change_window_size(int ptyfd, u_int row, u_int col,
 	u_int xpixel, u_int ypixel)
 {
-#ifdef __Fuchsia__
-	fdio_t* io = fdio_unsafe_fd_to_io(ptyfd);
-	fuchsia_hardware_pty_WindowSize w;
-	zx_status_t status;
-
-	w.width = col;
-	w.height = row;
-
-	fuchsia_hardware_pty_DeviceSetWindowSize(fdio_unsafe_borrow_channel(io), &w, &status);
-	fdio_unsafe_release(io);
-#else
 	struct winsize w;
 
 	/* may truncate u_int -> u_short */
@@ -232,7 +220,6 @@ pty_change_window_size(int ptyfd, u_int row, u_int col,
 	w.ws_xpixel = xpixel;
 	w.ws_ypixel = ypixel;
 	(void) ioctl(ptyfd, TIOCSWINSZ, &w);
-#endif  // __Fuchsia__
 }
 
 void
