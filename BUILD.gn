@@ -52,6 +52,7 @@ config("fuchsia") {
 source_set("fuchsia-compat") {
   sources = [
     "fuchsia/fuchsia-compat.c",
+    "fuchsia/fuchsia-pty.cc",
     "fuchsia/loader-wrapper.cc",
   ]
   configs += [
@@ -60,7 +61,7 @@ source_set("fuchsia-compat") {
   ]
   deps = [
     "//sdk/lib/fdio",
-    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
+    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_llcpp",
     "//src/lib/loader_service",
     "//zircon/public/lib/fbl",
     "//zircon/public/lib/zx",
@@ -342,7 +343,6 @@ executable("sshd") {
   deps = [
     ":libssh",
     ":sk",
-    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_c",
     "//sdk/lib/syslog/cpp:backend_legacy",
   ]
 
