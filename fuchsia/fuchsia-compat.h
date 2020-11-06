@@ -6,6 +6,9 @@
 #define THIRD_PARTY_OPENSSH_PORTABLE_FUCHSIA_FUCHSIA_COMPAT_H_
 
 #include <stdint.h>
+#include <zircon/compiler.h>
+
+__BEGIN_CDECLS
 
 #define SSHDIR "/pkg/data/ssh"
 
@@ -40,5 +43,7 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
 // the controlling client. Returns a file descriptor for the newly opened
 // client.
 int fuchsia_open_pty_client(int fd, uint32_t id);
+
+__END_CDECLS
 
 #endif  // THIRD_PARTY_OPENSSH_PORTABLE_FUCHSIA_FUCHSIA_COMPAT_H_
