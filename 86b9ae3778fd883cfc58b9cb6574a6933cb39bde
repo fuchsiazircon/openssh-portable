@@ -22,6 +22,30 @@
       },
       "revId": "86b9ae3778fd883cfc58b9cb6574a6933cb39bde",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c27635d_222b3e6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2020-11-06T16:30:58Z",
+      "side": 1,
+      "message": "I did a manual test of \"fx shell\" into the device and then \"vim\".  I\u0027ll add a Test line that describes it.",
+      "parentUuid": "1cf13d3e_218f44ec",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "86b9ae3778fd883cfc58b9cb6574a6933cb39bde",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
