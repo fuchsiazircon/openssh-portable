@@ -234,7 +234,7 @@ static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, ch
       },
   };
 
-  uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE;
+  uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE | FDIO_SPAWN_CLONE_UTC_CLOCK;
   return fdio_spawn_etc(ZX_HANDLE_INVALID, flags, argv[0], argv, (const char* const*)env, 4,
                         actions, proc, err_msg);
 }
