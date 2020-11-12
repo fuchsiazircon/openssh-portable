@@ -16,6 +16,23 @@
       "message": "I don\u0027t know of other stakeholders who might be interested, feel free to add others if you know someone who might be.",
       "revId": "3d0122e3fdd4e6e4abe6565d62a7d069a5650c58",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e7a5ca_1446baf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28182
+      },
+      "writtenOn": "2020-11-12T17:40:31Z",
+      "side": 1,
+      "message": "+olivernewman\n\ntools/net/sshutil does it\u0027s own keepalive, so removing this by default should be okay, at least in regards to our testing infrastructure. Two questions though:\n\n* I thought you were against against TCP keepalives in the past because they could be spoofed, or dropped by an intermediary.\n* I believe openssh only sends a keepalive if the connection is idle, did you consider instead switching to increasing the AliveInterval to some larger value, like every 10 seconds or something?",
+      "revId": "3d0122e3fdd4e6e4abe6565d62a7d069a5650c58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
