@@ -33,6 +33,24 @@
       "message": "+olivernewman\n\ntools/net/sshutil does it\u0027s own keepalive, so removing this by default should be okay, at least in regards to our testing infrastructure. Two questions though:\n\n* I thought you were against against TCP keepalives in the past because they could be spoofed, or dropped by an intermediary.\n* I believe openssh only sends a keepalive if the connection is idle, did you consider instead switching to increasing the AliveInterval to some larger value, like every 10 seconds or something?",
       "revId": "3d0122e3fdd4e6e4abe6565d62a7d069a5650c58",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4283d6_5c3e93e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-11-13T19:40:38Z",
+      "side": 1,
+      "message": "TCPKeepAlives were buggy in the past, they\u0027re now on by default in SSH clients, and a while back we turned them on in the Fuchsia daemon configuration.\n\nIncreasing the timeout to such a high value would largely make the in-protocol liveness operations less useful, as TCPKeepAlive would fire first.",
+      "parentUuid": "e3e7a5ca_1446baf2",
+      "revId": "3d0122e3fdd4e6e4abe6565d62a7d069a5650c58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
