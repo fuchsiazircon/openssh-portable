@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1723c4b0_8d39c289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37003
+      },
+      "writtenOn": "2020-12-15T23:12:28Z",
+      "side": 1,
+      "message": "Integration patch was OK with this change.",
+      "revId": "3327cbab6294dd062a8e7d1e492d167470b5032e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
