@@ -390,7 +390,7 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
       goto cleanup;
     }
     uint64_t key = fd;
-    st = zx_object_wait_async(h, port, key, sigs, ZX_WAIT_ASYNC_ONCE);
+    st = zx_object_wait_async(h, port, key, sigs, 0);
     if (st != ZX_OK) {
       fprintf(stderr, "Can't wait on object %d.\n", st);
       errno = EINVAL;
