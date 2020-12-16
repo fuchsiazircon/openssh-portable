@@ -35,7 +35,7 @@ zx_status_t loader_service_connect(loader_service_t* svc, zx_handle_t* out) {
   if (status.is_error()) {
     return status.status_value();
   }
-  *out = std::move(status).value().release();
+  *out = std::move(status).value().TakeChannel().release();
   return ZX_OK;
 }
 
