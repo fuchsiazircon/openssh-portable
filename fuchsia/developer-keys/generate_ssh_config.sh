@@ -29,6 +29,8 @@ Host *
   ControlPath ~/.ssh/fx-%C
 
   ConnectTimeout 10
+  ServerAliveInterval 1
+  ServerAliveCountMax 10
   LogLevel ERROR
   PubkeyAuthentication yes
   PasswordAuthentication no
