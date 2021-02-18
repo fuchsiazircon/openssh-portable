@@ -39,6 +39,30 @@
       },
       "revId": "ca8bbe155d2272ba686a4839511953377c951b73",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47441285_829bd109",
+        "filename": "fuchsia/loader-wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2021-02-18T20:58:24Z",
+      "side": 1,
+      "message": "Yeah and it shouldn\u0027t be needed.",
+      "parentUuid": "78662fe4_25057e99",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "ca8bbe155d2272ba686a4839511953377c951b73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
