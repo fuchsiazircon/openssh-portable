@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259cbfac_2f568e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-02-18T20:21:05Z",
+      "side": 1,
+      "message": "sometimes i wonder if we should add |release()| just for the migration",
+      "revId": "ca8bbe155d2272ba686a4839511953377c951b73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78662fe4_25057e99",
+        "filename": "fuchsia/loader-wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-02-18T20:21:05Z",
+      "side": 1,
+      "message": "I think this is \u003cfuchsia/ldsvc/llcpp/fidl.h\u003e?",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "ca8bbe155d2272ba686a4839511953377c951b73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
