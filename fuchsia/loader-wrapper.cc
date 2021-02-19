@@ -29,18 +29,12 @@ zx_status_t loader_service_create(async_dispatcher_t* dispatcher, int lib_dir_fd
   return ZX_OK;
 }
 
-// TODO(ianloic) remove after typed channel migration
-zx_handle_t loader_channel(zx::channel channel) { return channel.release(); }
-zx_handle_t loader_channel(fidl::ClientEnd<::llcpp::fuchsia::ldsvc::Loader> client_end) {
-  return client_end.TakeChannel().release();
-}
-
 zx_status_t loader_service_connect(loader_service_t* svc, zx_handle_t* out) {
   auto status = svc->loader->Connect();
   if (status.is_error()) {
     return status.status_value();
   }
-  *out = loader_channel(std::move(*status));
+  *out = status->TakeChannel().release();
   return ZX_OK;
 }
 
