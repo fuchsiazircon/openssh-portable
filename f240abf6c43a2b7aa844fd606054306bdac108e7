@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4da2c7_089cb1ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2021-02-23T21:58:51Z",
+      "side": 1,
+      "message": "Caught this when I removed the allow-list from public_configs",
+      "revId": "f240abf6c43a2b7aa844fd606054306bdac108e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
