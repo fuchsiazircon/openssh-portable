@@ -19,6 +19,22 @@
 
 namespace fpty = ::llcpp::fuchsia::hardware::pty;
 
+fpty::Device::ResultOf::OpenClient OpenClient(
+    fpty::Device::ResultOf::OpenClient (*fn)(fidl::UnownedClientEnd<fpty::Device>, uint32_t,
+                                             zx::channel),
+    fidl::UnownedClientEnd<fpty::Device> client_end, uint32_t id,
+    fidl::ServerEnd<fpty::Device> request) {
+  return fn(std::move(client_end), id, request.TakeChannel());
+}
+
+fpty::Device::ResultOf::OpenClient OpenClient(
+    fpty::Device::ResultOf::OpenClient (*fn)(fidl::UnownedClientEnd<fpty::Device>, uint32_t,
+                                             fidl::ServerEnd<fpty::Device>),
+    fidl::UnownedClientEnd<fpty::Device> client_end, uint32_t id,
+    fidl::ServerEnd<fpty::Device> request) {
+  return fn(std::move(client_end), id, std::move(request));
+}
+
 int fuchsia_open_pty_client(int fd, uint32_t id) {
   fdio_cpp::UnownedFdioCaller caller(fd);
 
@@ -27,15 +43,13 @@ int fuchsia_open_pty_client(int fd, uint32_t id) {
     return -1;
   }
 
-  zx::channel device_channel, client_channel;
-  zx_status_t status = zx::channel::create(0, &device_channel, &client_channel);
-  if (status != ZX_OK) {
-    fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(status));
+  auto endpoints = fidl::CreateEndpoints<fpty::Device>();
+  if (endpoints.is_error()) {
+    fprintf(stderr, "Failed to open PTY client: %s\n", endpoints.status_string());
     return -1;
   }
-
-  auto result = fpty::Device::Call::OpenClient(caller.borrow_as<fpty::Device>(), id,
-                                               std::move(device_channel));
+  auto result = OpenClient(fpty::Device::Call::OpenClient, caller.borrow_as<fpty::Device>(), id,
+                           std::move(endpoints->server));
 
   if (result.status() != ZX_OK) {
     fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(result.status()));
@@ -47,7 +61,7 @@ int fuchsia_open_pty_client(int fd, uint32_t id) {
   }
 
   int client_fd;
-  status = fdio_fd_create(client_channel.release(), &client_fd);
+  zx_status_t status = fdio_fd_create(endpoints->client.channel().release(), &client_fd);
   if (status != ZX_OK) {
     fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(status));
     return -1;
