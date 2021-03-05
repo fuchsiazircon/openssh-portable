@@ -19,22 +19,6 @@
 
 namespace fpty = fuchsia_hardware_pty;
 
-fpty::Device::ResultOf::OpenClient OpenClient(
-    fpty::Device::ResultOf::OpenClient (*fn)(fidl::UnownedClientEnd<fpty::Device>, uint32_t,
-                                             zx::channel),
-    fidl::UnownedClientEnd<fpty::Device> client_end, uint32_t id,
-    fidl::ServerEnd<fpty::Device> request) {
-  return fn(std::move(client_end), id, request.TakeChannel());
-}
-
-fpty::Device::ResultOf::OpenClient OpenClient(
-    fpty::Device::ResultOf::OpenClient (*fn)(fidl::UnownedClientEnd<fpty::Device>, uint32_t,
-                                             fidl::ServerEnd<fpty::Device>),
-    fidl::UnownedClientEnd<fpty::Device> client_end, uint32_t id,
-    fidl::ServerEnd<fpty::Device> request) {
-  return fn(std::move(client_end), id, std::move(request));
-}
-
 int fuchsia_open_pty_client(int fd, uint32_t id) {
   fdio_cpp::UnownedFdioCaller caller(fd);
 
@@ -48,8 +32,8 @@ int fuchsia_open_pty_client(int fd, uint32_t id) {
     fprintf(stderr, "Failed to open PTY client: %s\n", endpoints.status_string());
     return -1;
   }
-  auto result = OpenClient(fpty::Device::Call::OpenClient, caller.borrow_as<fpty::Device>(), id,
-                           std::move(endpoints->server));
+  auto result = fpty::Device::Call::OpenClient(caller.borrow_as<fpty::Device>(), id,
+                                               std::move(endpoints->server));
 
   if (result.status() != ZX_OK) {
     fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(result.status()));
