@@ -17,7 +17,7 @@
 
 #include "fuchsia-compat.h"
 
-namespace fpty = ::llcpp::fuchsia::hardware::pty;
+namespace fpty = fuchsia_hardware_pty;
 
 int fuchsia_open_pty_client(int fd, uint32_t id) {
   fdio_cpp::UnownedFdioCaller caller(fd);
