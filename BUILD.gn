@@ -2,29 +2,29 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/package.gni")
+import("//src/sys/build/components.gni")
 
-package("openssh-tools") {
+group("openssh-tools") {
   deps = [
-    ":scp",
-    ":ssh",
-    ":ssh-keygen",
+    ":scp-shell",
+    ":ssh-keygen-shell",
+    ":ssh-shell",
   ]
+}
 
-  binaries = [
-    {
-      name = "scp"
-      shell = true
-    },
-    {
-      name = "ssh"
-      shell = true
-    },
-    {
-      name = "ssh-keygen"
-      shell = true
-    },
-  ]
+fuchsia_shell_package("scp-shell") {
+  package_name = "scp"
+  deps = [ ":scp" ]
+}
+
+fuchsia_shell_package("ssh-shell") {
+  package_name = "ssh"
+  deps = [ ":ssh" ]
+}
+
+fuchsia_shell_package("ssh-keygen-shell") {
+  package_name = "ssh-keygen"
+  deps = [ ":ssh-keygen" ]
 }
 
 config("fuchsia") {
