@@ -124,6 +124,24 @@
       "parentUuid": "48aab8d9_1ae95a19",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c72f9b_8fb72ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-03-15T18:13:06Z",
+      "side": 1,
+      "message": "This matches on some irrelevant things:\n1. Output names (e.g. /abs/path/to/some/output:  command \u003d something/relative --flag)\n2. Commands themselves, which - while I agree they\u0027re better if they\u0027re relative paths than absolutes - can be absolute paths for this purpose AFAIU.\n\nWe can probably polish this. Or sanitize build.ninja files with actual code rather than regex.",
+      "parentUuid": "26d65d47_61e26c0c",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
