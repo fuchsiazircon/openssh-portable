@@ -88,6 +88,24 @@
       "parentUuid": "1982852e_11781897",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48aab8d9_1ae95a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31066
+      },
+      "writtenOn": "2021-03-15T17:49:50Z",
+      "side": 1,
+      "message": "build.ninja references many other ninja files, just as an example for the openssh-portable issue, I limited it to those but it should work generally: https://paste.googleplex.com/5429286522585088",
+      "parentUuid": "b4858d32_c019b6c6",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
