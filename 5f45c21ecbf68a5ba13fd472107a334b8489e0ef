@@ -70,6 +70,24 @@
       "parentUuid": "fcbdcd8c_62736c4f",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4858d32_c019b6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-03-15T17:17:20Z",
+      "side": 1,
+      "message": "Hmm, you know, I wonder if it\u0027s as simple as looking for absolute paths in the generated Ninja file:\n\n$ grep $(pwd) out/default/build.ninja\n  command \u003d ../../prebuilt/third_party/gn/linux-x64/gn --root\u003d../.. -q --check\u003dsystem --export-compile-commands\u003ddefault --export-rust-project --fail-on-unused-args --ninja-executable\u003d/usr/local/google/home/shayba/fuchsia/prebuilt/third_party/ninja/linux-x64/ninja --regeneration gen .\n\nOk, so either there are no issues, or my approach doesn\u0027t work.",
+      "parentUuid": "1982852e_11781897",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
