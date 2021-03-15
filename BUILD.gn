@@ -34,7 +34,7 @@ config("fuchsia") {
   ]
   cflags = [
     "-include",
-    rebase_path("fuchsia/fuchsia-compat.h"),
+    rebase_path("fuchsia/fuchsia-compat.h", root_build_dir),
 
     # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-sign-compare",
