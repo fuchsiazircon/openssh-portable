@@ -16,6 +16,24 @@
       "message": "Thanks! What\u0027s the context please? ",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65632f4f_53d6f16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31066
+      },
+      "writtenOn": "2021-03-15T15:55:22Z",
+      "side": 1,
+      "message": "Updated the commit message but its this https://screenshot.googleplex.com/C9caBK4goJSXZDr\n\nIt essentially means that Goma is using an absolute path in the cache key which means no one is sharing cache for openssh-portable compiles.",
+      "parentUuid": "63e300a5_5f08fab3",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
