@@ -52,6 +52,24 @@
       "parentUuid": "65632f4f_53d6f16d",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1982852e_11781897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31066
+      },
+      "writtenOn": "2021-03-15T17:06:09Z",
+      "side": 1,
+      "message": "I would assume you just want some kind of static analysis that looks for absolute paths in GN output, also possibly something that rejects the 1 arg case of rebase_path().",
+      "parentUuid": "fcbdcd8c_62736c4f",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
