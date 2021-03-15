@@ -34,6 +34,24 @@
       "parentUuid": "63e300a5_5f08fab3",
       "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbdcd8c_62736c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-03-15T16:05:21Z",
+      "side": 1,
+      "message": "Nice find, thank you!\nIs there a way that we can enforce this? Change the tools somehow such that absolute paths would fail here?",
+      "parentUuid": "65632f4f_53d6f16d",
+      "revId": "5f45c21ecbf68a5ba13fd472107a334b8489e0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
