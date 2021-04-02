@@ -17,6 +17,7 @@ AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /con
 # many keys added to their SSH agent.
 PasswordAuthentication no
 MaxAuthTries 20
+MaxSessions 20
 
 Protocol 2
 TCPKeepAlive yes
