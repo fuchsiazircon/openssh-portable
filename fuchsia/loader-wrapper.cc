@@ -8,7 +8,8 @@
 #include <zircon/errors.h>
 
 #include <fbl/unique_fd.h>
-#include <src/lib/loader_service/loader_service.h>
+
+#include "src/lib/loader_service/loader_service.h"
 
 struct loader_service {
   std::shared_ptr<loader::LoaderService> loader;
@@ -34,7 +35,7 @@ zx_status_t loader_service_connect(loader_service_t* svc, zx_handle_t* out) {
   if (status.is_error()) {
     return status.status_value();
   }
-  *out = status->TakeChannel().release();
+  *out = std::move(status).value().release();
   return ZX_OK;
 }
 
