@@ -16,6 +16,24 @@
       "message": "Note that this indicates that there is likely a bug in the mechanism you\u0027re using to timeout tests, and setting the value to 20 may be insufficient to avoid the problem.\n\nYou\u0027ll need to apply a timeout on the target side system in those cases, so that IO is shut down for the session.",
       "revId": "1feadf144971c7a6732d7f5b0ee0104f8b0eab7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21320b7e_6a996a42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 44598
+      },
+      "writtenOn": "2021-04-05T16:32:23Z",
+      "side": 1,
+      "message": "Thanks James, I\u0027ll check our test runner to ensure that ssh process from the host are being killed when a test ends.",
+      "parentUuid": "8d314ef0_d6017851",
+      "revId": "1feadf144971c7a6732d7f5b0ee0104f8b0eab7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
