@@ -255,11 +255,6 @@ struct ssh *the_active_state;
 
 /* global key/cert auth options. XXX move to permanent ssh->authctxt? */
 struct sshauthopt *auth_opts = NULL;
-static void atexit_cleanup_auth_opts() {
-	if (auth_opts == NULL) { return; }
-	free(auth_opts);
-	auth_opts = NULL;
-}
 
 /* sshd_config buffer */
 struct sshbuf *cfg;
@@ -2195,7 +2190,6 @@ main(int ac, char **av)
 	/* Set default key authentication options */
 	if ((auth_opts = sshauthopt_new_with_keys_defaults()) == NULL)
 		fatal("allocation failed");
-	atexit(atexit_cleanup_auth_opts);
 
 	/* prepare buffer to collect messages to display to user after login */
 	if ((loginmsg = sshbuf_new()) == NULL)
@@ -2336,14 +2330,6 @@ sshd_hostkey_sign(struct ssh *ssh, struct sshkey *privkey,
 	return 0;
 }
 
-// Frees the memory pointed to by the char* pointed to by s.
-// Used for auto-freeing strings.
-static void charptr_auto_free(char **s) {
-	if (*s != NULL) {
-		free(*s);
-	}
-}
-
 /* SSH2 key exchange */
 static void
 do_ssh2_kex(struct ssh *ssh)
@@ -2370,11 +2356,8 @@ do_ssh2_kex(struct ssh *ssh)
 		ssh_packet_set_rekey_limits(ssh, options.rekey_limit,
 		    options.rekey_interval);
 
-	// pkgalg_proposal owns this string.
-	__attribute__((cleanup(charptr_auto_free))) char *pkgalg_proposal =
-		compat_pkalg_proposal(list_hostkey_types());
-	// Ownership of pkgalg_proposal is not transferred.
-	myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = pkgalg_proposal;
+	myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = compat_pkalg_proposal(
+	    list_hostkey_types());
 
 	/* start key exchange */
 	if ((r = kex_setup(ssh, myproposal)) != 0)
