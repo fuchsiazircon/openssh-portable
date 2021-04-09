@@ -2,29 +2,29 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//src/sys/build/components.gni")
+import("//build/package.gni")
 
-group("openssh-tools") {
+package("openssh-tools") {
   deps = [
-    ":scp-shell",
-    ":ssh-keygen-shell",
-    ":ssh-shell",
+    ":scp",
+    ":ssh",
+    ":ssh-keygen",
   ]
-}
 
-fuchsia_shell_package("scp-shell") {
-  package_name = "scp"
-  deps = [ ":scp" ]
-}
-
-fuchsia_shell_package("ssh-shell") {
-  package_name = "ssh"
-  deps = [ ":ssh" ]
-}
-
-fuchsia_shell_package("ssh-keygen-shell") {
-  package_name = "ssh-keygen"
-  deps = [ ":ssh-keygen" ]
+  binaries = [
+    {
+      name = "scp"
+      shell = true
+    },
+    {
+      name = "ssh"
+      shell = true
+    },
+    {
+      name = "ssh-keygen"
+      shell = true
+    },
+  ]
 }
 
 config("fuchsia") {
@@ -34,7 +34,7 @@ config("fuchsia") {
   ]
   cflags = [
     "-include",
-    rebase_path("fuchsia/fuchsia-compat.h", root_build_dir),
+    rebase_path("fuchsia/fuchsia-compat.h"),
 
     # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-sign-compare",
@@ -60,14 +60,13 @@ source_set("fuchsia-compat") {
     "//zircon/public/lib/zircon-internal:zircon-internal.config",
   ]
   deps = [
-    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_llcpp",
     "//sdk/lib/fdio",
+    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_llcpp",
     "//src/lib/loader_service",
     "//zircon/public/lib/fbl",
     "//zircon/public/lib/zx",
     "//zircon/system/ulib/async-loop",
     "//zircon/system/ulib/async-loop:async-loop-default",
-    "//zircon/system/ulib/fdio-caller",
   ]
 }
 
