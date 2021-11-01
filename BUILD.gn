@@ -42,6 +42,7 @@ config("fuchsia") {
     "-Wno-pointer-sign",
     "-Wno-sign-compare",
     "-Wno-write-strings",
+    "-Wno-extra-semi",
   ]
 
   configs = [
