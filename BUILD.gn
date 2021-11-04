@@ -41,6 +41,7 @@ config("fuchsia") {
     "-Wno-implicit-fallthrough",
     "-Wno-pointer-sign",
     "-Wno-sign-compare",
+    "-Wno-strict-prototypes",
     "-Wno-write-strings",
     "-Wno-extra-semi",
   ]
