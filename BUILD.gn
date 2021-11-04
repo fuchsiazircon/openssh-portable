@@ -38,11 +38,12 @@ config("fuchsia") {
 
     # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-conversion",
+    "-Wno-extra-semi",
     "-Wno-implicit-fallthrough",
     "-Wno-pointer-sign",
     "-Wno-sign-compare",
+    "-Wno-strict-prototypes",
     "-Wno-write-strings",
-    "-Wno-extra-semi",
   ]
 
   configs = [
