@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ceb6b6c_79caddae",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-11-05T01:09:13Z",
+      "side": 1,
+      "message": "care to alphabetize since this is the odd one out?",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "ad6ac541ee28cb38e470d1e7c71ebc84b1575cc7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
