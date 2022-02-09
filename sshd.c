@@ -134,6 +134,10 @@
 #define select fuchsia_select
 #endif  // __Fuchsia__
 
+#if defined(__has_feature) && __has_feature(address_sanitizer)
+#include <sanitizer/lsan_interface.h>
+#endif
+
 extern char *__progname;
 
 /* Server configuration options. */
@@ -255,11 +259,6 @@ struct ssh *the_active_state;
 
 /* global key/cert auth options. XXX move to permanent ssh->authctxt? */
 struct sshauthopt *auth_opts = NULL;
-static void atexit_cleanup_auth_opts() {
-	if (auth_opts == NULL) { return; }
-	free(auth_opts);
-	auth_opts = NULL;
-}
 
 /* sshd_config buffer */
 struct sshbuf *cfg;
@@ -2195,7 +2194,12 @@ main(int ac, char **av)
 	/* Set default key authentication options */
 	if ((auth_opts = sshauthopt_new_with_keys_defaults()) == NULL)
 		fatal("allocation failed");
-	atexit(atexit_cleanup_auth_opts);
+	/* NB: A previous attempt to avoid this leak was made using atexit, but
+	 * several failure paths call _exit which skips atexit. Instead we
+	 * simply ignore this known-to-leak global. */
+#if defined(__has_feature) && __has_feature(address_sanitizer)
+	__lsan_ignore_object(auth_opts);
+#endif
 
 	/* prepare buffer to collect messages to display to user after login */
 	if ((loginmsg = sshbuf_new()) == NULL)

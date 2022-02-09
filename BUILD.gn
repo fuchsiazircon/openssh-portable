@@ -179,9 +179,6 @@ static_library("libssh") {
   if (is_fuchsia) {
     deps += [ ":fuchsia-compat" ]
   }
-
-  # TODO(fxb/56434): Fix the leaks and remove this.
-  deps += [ "//build/config/sanitizers:suppress-lsan.DO-NOT-USE-THIS" ]
 }
 
 config("openbsd-compat-config") {
@@ -350,9 +347,6 @@ executable("sshd") {
     ":sk",
     "//sdk/lib/syslog/cpp:backend_legacy",
   ]
-
-  # TODO(fxb/56434): Fix the leaks and remove this.
-  deps += [ "//build/config/sanitizers:suppress-lsan.DO-NOT-USE-THIS" ]
 }
 
 executable("ssh-keygen") {
