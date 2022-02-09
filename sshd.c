@@ -255,8 +255,10 @@ struct ssh *the_active_state;
 
 /* global key/cert auth options. XXX move to permanent ssh->authctxt? */
 struct sshauthopt *auth_opts = NULL;
-static void authopts_auto_free(struct sshauthopt **opt) {
-	free(*opt);
+static void atexit_cleanup_auth_opts() {
+	if (auth_opts == NULL) { return; }
+	free(auth_opts);
+	auth_opts = NULL;
 }
 
 /* sshd_config buffer */
@@ -2193,11 +2195,7 @@ main(int ac, char **av)
 	/* Set default key authentication options */
 	if ((auth_opts = sshauthopt_new_with_keys_defaults()) == NULL)
 		fatal("allocation failed");
-	// Arrange for automatic cleanup of auth_opts. NB: atexit doesn't run when the binary is
-	// instrumented.
-	__attribute__((unused))
-	__attribute__((cleanup(authopts_auto_free)))
-	struct sshauthopt *auth_opts_shadow = auth_opts;
+	atexit(atexit_cleanup_auth_opts);
 
 	/* prepare buffer to collect messages to display to user after login */
 	if ((loginmsg = sshbuf_new()) == NULL)
