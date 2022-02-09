@@ -2434,5 +2434,10 @@ cleanup_exit(int i)
 	if (the_active_state != NULL && (!use_privsep || mm_is_monitor()))
 		audit_event(the_active_state, SSH_CONNECTION_ABANDON);
 #endif
+	// https://man7.org/linux/man-pages/man3/exit.3.html:
+	//
+	// The function _exit() is like exit(3), but does not call any
+	// functions registered with atexit(3) or on_exit(3).
+	atexit_cleanup_auth_opts();
 	_exit(i);
 }
