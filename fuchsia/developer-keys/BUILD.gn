@@ -12,7 +12,7 @@ action("ssh_config") {
   script = "generate_ssh_config.sh"
   args = [
     manifest[0],
-    rebase_path(config_file),
+    rebase_path(config_file, root_build_dir),
   ]
   outputs = [ config_file ]
 }
