@@ -15,4 +15,7 @@ action("ssh_config") {
     rebase_path(config_file, root_build_dir),
   ]
   outputs = [ config_file ]
+
+  # This action uses local absolute paths into $HOME.
+  no_output_dir_leaks = false
 }
