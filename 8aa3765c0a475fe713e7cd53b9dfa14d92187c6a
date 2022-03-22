@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01528321_b3877607",
+        "filename": "fuchsia/loader-wrapper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2022-03-22T23:22:16Z",
+      "side": 1,
+      "message": "Maybe a more ugly name?",
+      "revId": "8aa3765c0a475fe713e7cd53b9dfa14d92187c6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
