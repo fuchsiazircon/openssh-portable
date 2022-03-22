@@ -4,11 +4,17 @@
 
 #include "third_party/openssh-portable/fuchsia/loader-wrapper.h"
 
+#include <fidl/fuchsia.io/cpp/wire.h>
 #include <lib/zx/status.h>
 #include <zircon/errors.h>
 
 #include <fbl/unique_fd.h>
 #include <src/lib/loader_service/loader_service.h>
+
+uint32_t flags() {
+  return fuchsia_io::wire::kOpenRightReadable | fuchsia_io::wire::kOpenRightExecutable |
+         fuchsia_io::wire::kOpenFlagDirectory;
+}
 
 struct loader_service {
   std::shared_ptr<loader::LoaderService> loader;

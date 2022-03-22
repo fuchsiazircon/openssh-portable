@@ -11,7 +11,6 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <zircon/device/vfs.h>
 
 #ifndef _ALL_SOURCE
 #define _ALL_SOURCE  // Enables thrd_create_with_name in <threads.h>.
@@ -56,9 +55,7 @@ void fuchsia_init_async(void) {
   }
 
   int boot_lib_dir;
-  status = fdio_open_fd("/boot/lib",
-                        ZX_FS_RIGHT_READABLE | ZX_FS_RIGHT_EXECUTABLE | ZX_FS_FLAG_DIRECTORY,
-                        &boot_lib_dir);
+  status = fdio_open_fd("/boot/lib", flags(), &boot_lib_dir);
   if (status != ZX_OK) {
     fprintf(stderr, "fatal: failed to open /boot/lib: %d\n", status);
     exit(1);
@@ -102,9 +99,7 @@ struct passwd* getpwnam(const char* name) {
   return &static_passwd;
 }
 
-struct passwd* getpwuid(uid_t uid) {
-  return &static_passwd;
-}
+struct passwd* getpwuid(uid_t uid) { return &static_passwd; }
 
 #define ARGV_MAX 256
 
