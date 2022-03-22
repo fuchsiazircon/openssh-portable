@@ -4,6 +4,7 @@
 
 #include <assert.h>
 #include <fcntl.h>
+#include <fidl/fuchsia.io/cpp/wire.h>
 #include <pwd.h>
 #include <signal.h>
 #include <stdio.h>
@@ -11,7 +12,6 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <zircon/device/vfs.h>
 
 #ifndef _ALL_SOURCE
 #define _ALL_SOURCE  // Enables thrd_create_with_name in <threads.h>.
@@ -30,10 +30,12 @@
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/port.h>
 
+extern "C" {
 #include "fuchsia/loader-wrapper.h"
 #include "misc.h"
 #include "openbsd-compat/bsd-misc.h"
 #include "xmalloc.h"
+}
 
 static async_loop_t* loop;
 static thrd_t loop_thread;
@@ -56,9 +58,11 @@ void fuchsia_init_async(void) {
   }
 
   int boot_lib_dir;
-  status = fdio_open_fd("/boot/lib",
-                        ZX_FS_RIGHT_READABLE | ZX_FS_RIGHT_EXECUTABLE | ZX_FS_FLAG_DIRECTORY,
-                        &boot_lib_dir);
+  status =
+      fdio_open_fd("/boot/lib",
+                   fuchsia_io::wire::kOpenRightReadable | fuchsia_io::wire::kOpenRightExecutable |
+                       fuchsia_io::wire::kOpenFlagDirectory,
+                   &boot_lib_dir);
   if (status != ZX_OK) {
     fprintf(stderr, "fatal: failed to open /boot/lib: %d\n", status);
     exit(1);
@@ -74,7 +78,7 @@ int chroot(const char* path) { return -1; }
 
 typedef struct Authctxt Authctxt;
 
-int sys_auth_passwd(Authctxt* authctxt, const char* password) {
+extern "C" int sys_auth_passwd(Authctxt* authctxt, const char* password) {
   // Password authentication always fails.
   return 0;
 }
@@ -102,9 +106,7 @@ struct passwd* getpwnam(const char* name) {
   return &static_passwd;
 }
 
-struct passwd* getpwuid(uid_t uid) {
-  return &static_passwd;
-}
+struct passwd* getpwuid(uid_t uid) { return &static_passwd; }
 
 #define ARGV_MAX 256
 
@@ -125,7 +127,7 @@ static Child* get_child(pid_t pid) {
 
 static pid_t get_unused_pid() {
   for (int i = 0; i < NUM_CHILDREN; i++) {
-    if (children[i].state == UNUSED) {
+    if (children[i].state == Child::UNUSED) {
       return i + BASE_PID;
     }
   }
@@ -144,12 +146,12 @@ typedef struct {
 
 // make_launch_request copies command, but takes ownership over env.
 LaunchRequest* make_launch_request(const char* command, char** env, int in, int out, int err) {
-  LaunchRequest* lr = xmalloc(sizeof(LaunchRequest));
+  LaunchRequest* lr = (LaunchRequest*)xmalloc(sizeof(LaunchRequest));
   lr->pid = get_unused_pid();
   if (command == NULL) {
     lr->command = NULL;
   } else {
-    lr->command = xmalloc(strlen(command) + 1);
+    lr->command = (char*)xmalloc(strlen(command) + 1);
     strcpy(lr->command, command);
   }
 
@@ -242,13 +244,14 @@ static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, ch
 static int child_thread_func(void* voidp) {
   thrd_detach(thrd_current());
 
-  Child* child = get_child(((LaunchRequest*)voidp)->pid);
+  LaunchRequest* lr = (LaunchRequest*)voidp;
+  Child* child = get_child(lr->pid);
   zx_handle_t proc;
 
   char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
 
-  zx_status_t status = spawn_launch_request(voidp, &proc, err_msg);
-  free_launch_request(voidp);
+  zx_status_t status = spawn_launch_request(lr, &proc, err_msg);
+  free_launch_request(lr);
 
   if (status < 0) {
     fprintf(stderr, "error from fdio_spawn_etc: %s\n", err_msg);
@@ -263,7 +266,7 @@ static int child_thread_func(void* voidp) {
   size_t actual;
   zx_object_get_info(proc, ZX_INFO_PROCESS, &info, sizeof(info), &actual, NULL);
 
-  child->state = STOPPED;
+  child->state = Child::STOPPED;
   child->exit_code = info.return_code;
 
   sshsig_t handler = sigchld_handler;
@@ -281,7 +284,7 @@ static int child_thread_func(void* voidp) {
 pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int err) {
   LaunchRequest* lr = make_launch_request(command, env, in, out, err);
   pid_t pid = lr->pid;
-  get_child(pid)->state = RUNNING;
+  get_child(pid)->state = Child::RUNNING;
 
   thrd_t child_thread;
   if (thrd_create_with_name(&child_thread, child_thread_func, (void*)lr, "child-waiter") != 0) {
@@ -304,7 +307,7 @@ pid_t waitpid(pid_t pid, int* status, int options) {
   if (pid == -1 || pid == 0) {
     // Find an exited process.
     for (pid = BASE_PID; pid < BASE_PID + NUM_CHILDREN; pid++) {
-      if (get_child(pid)->state == STOPPED) {
+      if (get_child(pid)->state == Child::STOPPED) {
         return waitpid(pid, status, options);
       }
     }
@@ -317,7 +320,7 @@ pid_t waitpid(pid_t pid, int* status, int options) {
   }
 
   Child* child = get_child(pid);
-  if (child->state != STOPPED) {
+  if (child->state != Child::STOPPED) {
     fprintf(stderr, "Child with pid %d isn't stopped.\n", pid);
     exit(1);
   }
@@ -326,7 +329,7 @@ pid_t waitpid(pid_t pid, int* status, int options) {
     // Make a status that can be parsed by WIFEXITED/WEXITSTATUS/etc.
     *status = (0xFF & child->exit_code) << 8;
   }
-  child->state = UNUSED;
+  child->state = Child::UNUSED;
 
   return pid;
 }
@@ -342,6 +345,10 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
     errno = EINVAL;
     return -1;
   }
+
+  zx_time_t deadline = (timeout == NULL)
+                           ? ZX_TIME_INFINITE
+                           : zx_deadline_after(ZX_SEC(timeout->tv_sec) + ZX_USEC(timeout->tv_usec));
 
   fd_set* readfds_fd_set = (fd_set*)readfds;
   fd_set* writefds_fd_set = (fd_set*)writefds;
@@ -398,10 +405,6 @@ int fuchsia_select(int nfds, void* readfds, void* writefds, void* exceptfds,
       goto cleanup;
     }
   }
-
-  zx_time_t deadline = (timeout == NULL)
-                           ? ZX_TIME_INFINITE
-                           : zx_deadline_after(ZX_SEC(timeout->tv_sec) + ZX_USEC(timeout->tv_usec));
 
   for (;;) {
     zx_port_packet_t packet;
