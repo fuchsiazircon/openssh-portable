@@ -55,7 +55,7 @@ config("fuchsia") {
 
 source_set("fuchsia-compat") {
   sources = [
-    "fuchsia/fuchsia-compat.c",
+    "fuchsia/fuchsia-compat.cc",
     "fuchsia/fuchsia-pty.cc",
     "fuchsia/loader-wrapper.cc",
   ]
@@ -65,6 +65,7 @@ source_set("fuchsia-compat") {
   ]
   deps = [
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_llcpp",
+    "//sdk/fidl/fuchsia.io:fuchsia.io_llcpp",
     "//sdk/lib/fdio",
     "//src/lib/loader_service",
     "//zircon/public/lib/fbl",
