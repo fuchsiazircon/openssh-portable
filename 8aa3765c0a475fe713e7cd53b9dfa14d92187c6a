@@ -16,6 +16,24 @@
       "message": "Maybe a more ugly name?",
       "revId": "8aa3765c0a475fe713e7cd53b9dfa14d92187c6a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7ca5af_ee8eb6b8",
+        "filename": "fuchsia/loader-wrapper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-03-22T23:24:48Z",
+      "side": 1,
+      "message": "uglified",
+      "parentUuid": "01528321_b3877607",
+      "revId": "8aa3765c0a475fe713e7cd53b9dfa14d92187c6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
