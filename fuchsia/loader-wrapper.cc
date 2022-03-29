@@ -12,9 +12,9 @@
 #include <src/lib/loader_service/loader_service.h>
 
 uint32_t lib_dir_open_flags() {
-  return static_cast<uint32_t>(fuchsia_io::wire::kOpenRightReadable |
-                               fuchsia_io::wire::kOpenRightExecutable |
-                               fuchsia_io::wire::kOpenFlagDirectory);
+  return static_cast<uint32_t>(fuchsia_io::wire::OpenFlags::kRightReadable |
+                               fuchsia_io::wire::OpenFlags::kRightExecutable |
+                               fuchsia_io::wire::OpenFlags::kDirectory);
 }
 
 struct loader_service {
