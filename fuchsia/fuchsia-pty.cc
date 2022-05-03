@@ -32,15 +32,15 @@ int fuchsia_open_pty_client(int fd, uint32_t id) {
     fprintf(stderr, "Failed to open PTY client: %s\n", endpoints.status_string());
     return -1;
   }
-  auto result =
-      fidl::WireCall(caller.borrow_as<fpty::Device>())->OpenClient(id, std::move(endpoints->server));
+  auto result = fidl::WireCall(caller.borrow_as<fpty::Device>())
+                    ->OpenClient(id, std::move(endpoints->server));
 
   if (result.status() != ZX_OK) {
     fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(result.status()));
     return -1;
   }
-  if (result->s != ZX_OK) {
-    fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(result->s));
+  if (result.value().s != ZX_OK) {
+    fprintf(stderr, "Failed to open PTY client: %s\n", zx_status_get_string(result.value().s));
     return -1;
   }
 
