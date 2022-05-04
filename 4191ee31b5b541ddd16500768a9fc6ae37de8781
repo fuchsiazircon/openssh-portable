@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b916bdcc_662ce9df",
+        "filename": "fuchsia/fuchsia-pty.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T18:31:26Z",
+      "side": 1,
+      "message": "Do we have a way to get back to the `-\u003es` after the migration? Or would these stay as `result.value().s`?\n\nIt would be nice if we have a way to recover that information, but it\u0027s probably not a big deal.",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
