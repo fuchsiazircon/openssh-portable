@@ -70,6 +70,30 @@
       },
       "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6873000_191ca64e",
+        "filename": "fuchsia/fuchsia-pty.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2022-05-04T20:14:05Z",
+      "side": 1,
+      "message": "It proved very difficult to deduce in a rote manner which methods do and do not use the result syntax from just their call sites (my brief survey indicated that uses were split roughly 50/50, if anything slightly favoring uses of the error syntax vs not).  Rather than inspecting each call-site manually, I did as much as I could via naive regex search and replace, then manually burned through the build errors.  The upshot is that we have situations like this.\n\nThe end state here will be to migrate `result-\u003es` to `result.value().s`, which, while a bit more verbose, seems ok to me for the purposes of expedited migration.",
+      "parentUuid": "95a0e64d_552dccd7",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
