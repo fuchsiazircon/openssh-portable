@@ -22,6 +22,30 @@
       },
       "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1025fc8d_fc47c54c",
+        "filename": "fuchsia/fuchsia-pty.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T18:33:56Z",
+      "side": 1,
+      "message": "Actually, this method does not seem to be using the error syntax. Do we need to change _all_ WireResult types to `value_NEW()`? Restricting the scope to just `WireResult` types with the error syntax could reduce churn quite a bit.",
+      "parentUuid": "b916bdcc_662ce9df",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
