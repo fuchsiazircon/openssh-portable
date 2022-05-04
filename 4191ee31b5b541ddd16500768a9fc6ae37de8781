@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5645d7ec_ae768fc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T20:36:39Z",
+      "side": 1,
+      "message": "nit: not just result unions. all `fidl::___Result\u003cT\u003e` types.",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84814481_3c358ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T20:36:39Z",
+      "side": 1,
+      "message": "Feel free to land if you intend to introduce a migration state where \"-\u003e\" is absent",
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b916bdcc_662ce9df",
         "filename": "fuchsia/fuchsia-pty.cc",
         "patchSetId": 1
