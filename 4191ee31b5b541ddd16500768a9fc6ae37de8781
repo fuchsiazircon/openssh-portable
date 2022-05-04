@@ -46,6 +46,30 @@
       },
       "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a0e64d_552dccd7",
+        "filename": "fuchsia/fuchsia-pty.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2022-05-04T18:35:07Z",
+      "side": 1,
+      "message": "See https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/fidl/fuchsia.hardware.pty/pty.fidl;l\u003d59?q\u003dOpenClient%20f:fidl\u0026ss\u003dfuchsia%2Ffuchsia",
+      "parentUuid": "1025fc8d_fc47c54c",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "4191ee31b5b541ddd16500768a9fc6ae37de8781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
