@@ -60,20 +60,18 @@ source_set("fuchsia-compat") {
     "fuchsia/fuchsia-pty.cc",
     "fuchsia/loader-wrapper.cc",
   ]
-  configs += [
-    ":fuchsia",
-    "//zircon/public/lib/zircon-internal:zircon-internal.config",
-  ]
+  configs += [ ":fuchsia" ]
   deps = [
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_cpp_wire",
     "//sdk/fidl/fuchsia.io:fuchsia.io_cpp_wire",
     "//sdk/lib/fdio",
     "//src/lib/loader_service",
-    "//zircon/public/lib/fbl",
-    "//zircon/public/lib/zx",
     "//zircon/system/ulib/async-loop",
     "//zircon/system/ulib/async-loop:async-loop-default",
+    "//zircon/system/ulib/fbl",
     "//zircon/system/ulib/fdio-caller",
+    "//zircon/system/ulib/zircon-internal",
+    "//zircon/system/ulib/zx",
   ]
 }
 
