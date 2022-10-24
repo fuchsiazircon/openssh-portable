@@ -5,7 +5,7 @@
 #include "third_party/openssh-portable/fuchsia/loader-wrapper.h"
 
 #include <fidl/fuchsia.io/cpp/wire.h>
-#include <lib/zx/stub.h>
+#include <lib/zx/result.h>
 #include <zircon/errors.h>
 
 #include <fbl/unique_fd.h>
