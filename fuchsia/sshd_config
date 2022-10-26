@@ -26,3 +26,5 @@ ClientAliveCountMax 10
 
 Subsystem	sftp	/pkg/bin/sftp-server
 Subsystem	sl4f	/pkg/bin/sl4f-server
+
+AcceptEnv FFX_DAEMON_ABI_REVISION
