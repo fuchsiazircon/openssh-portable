@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4c4325_bcf694a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45474
+      },
+      "writtenOn": "2022-10-27T16:40:26Z",
+      "side": 1,
+      "message": "Hi Ian. This is used to verify that the ffx daemon is compatible with the target in fxrev.dev/679147.",
+      "revId": "74e5384ef0b71742715863cc0123c7a52852ed24",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
