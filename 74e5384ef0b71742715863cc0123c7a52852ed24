@@ -16,6 +16,23 @@
       "message": "Hi Ian. This is used to verify that the ffx daemon is compatible with the target in fxrev.dev/679147.",
       "revId": "74e5384ef0b71742715863cc0123c7a52852ed24",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6423b116_603c09d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2022-11-01T21:02:06Z",
+      "side": 1,
+      "message": "Sure.",
+      "revId": "74e5384ef0b71742715863cc0123c7a52852ed24",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
