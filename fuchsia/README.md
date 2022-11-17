@@ -43,7 +43,22 @@ User keys can be provisioned to Fuchsia devices in several ways:
 * The SSH client feature `-N` typically used to background a connection does
   not currently work. The workaround is to run a long running program such as
   `cat`.
+* Fuchsia supports a `ignore_valid_after` configuration option to ignore the
+  `valid_after` date check when authenticating via certificate. This is used
+  during development to connect to devices that do not have a synchronized time
+  source. See https://fxrev.dev/302848 for details.
+* Fuchsia does not support password authentication.
 
 ## Client
 
 The clients are built but don't work yet.
+
+## Updating
+
+To update Fuchsia's fork to a new version of openssh-portable perform the following steps:
+
+1. Identify a released version of openssh-portable and find the corresponding
+tag prefixed by 'upstream' in our mirror.
+2. Merge changes from upstream into origin/main and resolve merge conflicts.
+3. Compare the build rules in Makefile.in and reconcile changes in BUILD.gn.
+4. Compare changes in the autoconf configuration and update fuchsia/config.h.

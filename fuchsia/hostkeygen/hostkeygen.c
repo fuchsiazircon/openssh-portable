@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 // hostkeygen is a minimalist program to generate host keys iff needed.
+#include "includes.h"
+
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
