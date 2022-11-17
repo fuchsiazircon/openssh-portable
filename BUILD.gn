@@ -96,6 +96,7 @@ static_library("libopenssh") {
 # when it is linked into executables.
 static_library("libssh") {
   sources = [
+    "addr.c",
     "addrmatch.c",
     "atomicio.c",
     "authfd.c",
@@ -105,8 +106,8 @@ static_library("libssh") {
     "channels.c",
     "cipher-aes.c",
     "cipher-aesctr.c",
+    "cipher-chachapoly-libcrypto.c",
     "cipher-chachapoly.c",
-    "cipher-ctr.c",
     "cipher.c",
     "cleanup.c",
     "compat.c",
@@ -132,7 +133,7 @@ static_library("libssh") {
     "kexgex.c",
     "kexgexc.c",
     "kexgexs.c",
-    "kexsntrup4591761x25519.c",
+    "kexsntrup761x25519.c",
     "log.c",
     "mac.c",
     "match.c",
@@ -152,7 +153,7 @@ static_library("libssh") {
     "sc25519.c",
     "sftp-realpath.c",
     "smult_curve25519_ref.c",
-    "sntrup4591761.c",
+    "sntrup761.c",
     "ssh-dss.c",
     "ssh-ecdsa-sk.c",
     "ssh-ecdsa.c",
@@ -189,6 +190,7 @@ config("openbsd-compat-config") {
 source_set("openbsd-compat") {
   sources = [
     "openbsd-compat/arc4random.c",
+    "openbsd-compat/arc4random_uniform.c",
     "openbsd-compat/base64.c",
     "openbsd-compat/basename.c",
     "openbsd-compat/bcrypt_pbkdf.c",
@@ -199,6 +201,7 @@ source_set("openbsd-compat") {
     "openbsd-compat/bsd-cygwin_util.c",
     "openbsd-compat/bsd-err.c",
     "openbsd-compat/bsd-flock.c",
+    "openbsd-compat/bsd-getentropy.c",
     "openbsd-compat/bsd-getline.c",
     "openbsd-compat/bsd-getpagesize.c",
     "openbsd-compat/bsd-getpeereid.c",
@@ -207,9 +210,12 @@ source_set("openbsd-compat") {
     "openbsd-compat/bsd-nextstep.c",
     "openbsd-compat/bsd-openpty.c",
     "openbsd-compat/bsd-poll.c",
+    "openbsd-compat/bsd-pselect.c",
     "openbsd-compat/bsd-setres_id.c",
+    "openbsd-compat/bsd-signal.c",
     "openbsd-compat/bsd-snprintf.c",
     "openbsd-compat/bsd-statvfs.c",
+    "openbsd-compat/bsd-timegm.c",
     "openbsd-compat/bsd-waitpid.c",
     "openbsd-compat/daemon.c",
     "openbsd-compat/dirname.c",
@@ -233,12 +239,6 @@ source_set("openbsd-compat") {
     "openbsd-compat/memmem.c",
     "openbsd-compat/mktemp.c",
     "openbsd-compat/openssl-compat.c",
-    "openbsd-compat/port-aix.c",
-    "openbsd-compat/port-irix.c",
-    "openbsd-compat/port-linux.c",
-    "openbsd-compat/port-net.c",
-    "openbsd-compat/port-solaris.c",
-    "openbsd-compat/port-uw.c",
     "openbsd-compat/pwcache.c",
     "openbsd-compat/readpassphrase.c",
     "openbsd-compat/reallocarray.c",
@@ -272,6 +272,15 @@ source_set("openbsd-compat") {
 
 source_set("sk") {
   sources = [ "ssh-sk-client.c" ]
+  configs += [ ":fuchsia" ]
+}
+
+source_set("sftp-client") {
+  sources = [
+    "sftp-client.c",
+    "sftp-common.c",
+    "sftp-glob.c",
+  ]
   configs += [ ":fuchsia" ]
 }
 
@@ -313,12 +322,12 @@ executable("sshd") {
     "auth2-none.c",
     "auth2-passwd.c",
     "auth2-pubkey.c",
+    "auth2-pubkeyfile.c",
     "auth2.c",
     "groupaccess.c",
     "gss-serv-krb5.c",
     "gss-serv.c",
     "loginrec.c",
-    "md5crypt.c",
     "monitor.c",
     "monitor_wrap.c",
     "platform.c",
@@ -335,6 +344,7 @@ executable("sshd") {
     "session.c",
     "sftp-common.c",
     "sftp-server.c",
+    "srclimit.c",
     "sshd.c",
     "sshlogin.c",
     "sshpty.c",
@@ -384,5 +394,8 @@ executable("scp") {
     "scp.c",
   ]
   configs += [ ":fuchsia" ]
-  deps = [ ":libssh" ]
+  deps = [
+    ":libssh",
+    ":sftp-client",
+  ]
 }
