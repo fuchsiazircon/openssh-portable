@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffec6d1_1d59e00a",
+        "filename": "auth2-pubkey.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-22T22:57:35Z",
+      "side": 1,
+      "message": "This is a Fuchsia-specific addition documented (now) in the readme. Added a comment here as well that this is specific to our fork.",
+      "parentUuid": "09181206_14de2cf1",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 3
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058dc93a_fed960dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-22T22:35:52Z",
       "side": 1,
       "message": "by any chance did you notice regen.sh? I wrote that a while ago to attempt to automate this procedure.",
+      "range": {
+        "startLine": 64,
+        "startChar": 60,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1edaf59_a9d7eb9f",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-22T22:57:35Z",
+      "side": 1,
+      "message": "I tried it but couldn\u0027t get it to work - the script errors out with this output at the end:\n\nchecking for /usr/local/google/home/jamesr/fuchsia/prebuilt/third_party/clang/linux-x64/bin/clang options needed to detect all undeclared functions... cannot detect\nconfigure: error: in `/usr/local/google/home/jamesr/fuchsia/third_party/openssh-portable\u0027:\nconfigure: error: cannot make /usr/local/google/home/jamesr/fuchsia/prebuilt/third_party/clang/linux-x64/bin/clang report undeclared builtins\nSee `config.log\u0027 for more details\n\nI don\u0027t know the autoconf family well enough to try to debug further. Do you think it\u0027s worth reviving? Does it work for you? IMHO it\u0027s not that much effort to go through the config file on stable releases to see what\u0027s changed.",
+      "parentUuid": "058dc93a_fed960dc",
       "range": {
         "startLine": 64,
         "startChar": 60,
@@ -64,6 +112,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6253b7_40ccf9a8",
+        "filename": "misc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-22T22:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990d931f_e02a144e",
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52209a2f_6e46e7bc",
@@ -87,6 +153,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a4b2a0_448a38c1",
+        "filename": "sshd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-22T22:57:35Z",
+      "side": 1,
+      "message": "Yup, removed.",
+      "parentUuid": "52209a2f_6e46e7bc",
+      "range": {
+        "startLine": 2390,
+        "startChar": 0,
+        "endLine": 2396,
+        "endChar": 1
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9b745e_5e6f8e83",
@@ -100,6 +190,24 @@
       "writtenOn": "2022-11-22T22:35:52Z",
       "side": 1,
       "message": "not present upstream",
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdba2f46_777589fe",
+        "filename": "sshkey.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-22T22:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9b745e_5e6f8e83",
       "revId": "d671678154d9b7420bc81167998c22ba05355109",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
