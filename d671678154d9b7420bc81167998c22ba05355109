@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09181206_14de2cf1",
+        "filename": "auth2-pubkey.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-22T22:35:52Z",
+      "side": 1,
+      "message": "this isn\u0027t present upstream. intentional?",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 3
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058dc93a_fed960dc",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-22T22:35:52Z",
+      "side": 1,
+      "message": "by any chance did you notice regen.sh? I wrote that a while ago to attempt to automate this procedure.",
+      "range": {
+        "startLine": 64,
+        "startChar": 60,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990d931f_e02a144e",
+        "filename": "misc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-22T22:35:52Z",
+      "side": 1,
+      "message": "also not present upstream",
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52209a2f_6e46e7bc",
+        "filename": "sshd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-22T22:35:52Z",
+      "side": 1,
+      "message": "not present upstream (and not used?)",
+      "range": {
+        "startLine": 2390,
+        "startChar": 0,
+        "endLine": 2396,
+        "endChar": 1
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9b745e_5e6f8e83",
+        "filename": "sshkey.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-22T22:35:52Z",
+      "side": 1,
+      "message": "not present upstream",
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
