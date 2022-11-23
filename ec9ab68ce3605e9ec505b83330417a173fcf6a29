@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda438d6_8c0e4e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-23T00:35:34Z",
+      "side": 1,
+      "message": "Thanks for the review. I\u0027m about to head out for the holiday and won\u0027t be back until next week. I\u0027ll attempt to land it once I\u0027m back.",
+      "revId": "ec9ab68ce3605e9ec505b83330417a173fcf6a29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
