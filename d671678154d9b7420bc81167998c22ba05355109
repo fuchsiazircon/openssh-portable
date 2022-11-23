@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4733528e_23bd275c",
+        "filename": "fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-23T00:03:44Z",
+      "side": 1,
+      "message": "Yeah, looks broken. Let\u0027s remove it -- @ghanan@google.com wrote a nicer one in https://fuchsia-review.googlesource.com/c/fuchsia/+/604061 that should probably use when we revive this.",
+      "parentUuid": "f1edaf59_a9d7eb9f",
+      "range": {
+        "startLine": 64,
+        "startChar": 60,
+        "endLine": 64,
+        "endChar": 77
+      },
+      "revId": "d671678154d9b7420bc81167998c22ba05355109",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "990d931f_e02a144e",
         "filename": "misc.h",
         "patchSetId": 1
