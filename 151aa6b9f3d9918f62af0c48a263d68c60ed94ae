@@ -33,6 +33,29 @@
       "message": "I think it\u0027s also leaky upstream:\n\nAllocation is here:\nhttps://github.com/openssh/openssh-portable/blob/master/sshd.c#L2390\n\nCall into dispatch loop which has several calls that lead into cleanup_exit() is here:\nhttps://github.com/openssh/openssh-portable/blob/master/sshd.c#L2416\n\nThe cleanup routine looks the same:\nhttps://github.com/openssh/openssh-portable/blob/master/sshd.c#L2432",
       "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8126f078_81c6add9",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-28T21:56:49Z",
+      "side": 1,
+      "message": "maybe we can use this same hack below.",
+      "range": {
+        "startLine": 2245,
+        "startChar": 0,
+        "endLine": 2250,
+        "endChar": 6
+      },
+      "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
