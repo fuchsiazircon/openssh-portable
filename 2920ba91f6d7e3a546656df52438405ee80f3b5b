@@ -46,6 +46,30 @@
       },
       "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a475628f_caf9cd19",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-28T21:49:28Z",
+      "side": -1,
+      "message": "list_hostkey_types() allocates memory.\n\nssh_dispatch_run_fatal(), called further down, does a non-local exit by calling one of the fatal..() family of log functions. This calls back into cleanup_exit() which deallocates some memory but it does not deallocate the hostkey types string which is stored only in locals.\n\nAnnoying :/. Checking if this is also leaky upstream.",
+      "parentUuid": "ecb2c1ab_3f8a9e31",
+      "range": {
+        "startLine": 2377,
+        "startChar": 0,
+        "endLine": 2381,
+        "endChar": 61
+      },
+      "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
