@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5369332b_fcfcd363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-28T21:30:32Z",
+      "side": 1,
+      "message": "ASAN says that there\u0027s a leak in the new version of sshd and it is usually correct about such things:\n\n[00249.738] 67443:67445\u003e \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n[00249.738] 67443:67445\u003e \u001b[1m\u001b[31mERROR: LeakSanitizer: detected memory leaks\n[00249.738] 67443:67445\u003e \u001b[1m\u001b[0m\n[00249.738] 67443:67445\u003e \u001b[1m\u001b[34mDirect leak of 12 byte(s) in 1 object(s) allocated from:\n[00249.738] 67443:67445\u003e \u001b[1m\u001b[0m   #0    0x0000406262f3658c in malloc() compiler-rt/lib/asan/asan_malloc_linux.cpp:69 \u003clibclang_rt.asan.so\u003e+0x5558c\n[00249.738] 67443:67445\u003e    #1    0x00004135b1dfe734 in sshbuf_dup_string(sshbuf*) ../../third_party/openssh-portable/sshbuf-misc.c:229 \u003c\u003capplication\u003e\u003e+0x303734\n[00249.738] 67443:67445\u003e    #2.1  0x00004135b1c287c8 in list_hostkey_types() ../../third_party/openssh-portable/sshd.c:667 \u003c\u003capplication\u003e\u003e+0x12d7c8\n[00249.738] 67443:67445\u003e    #2    0x00004135b1c287c8 in do_ssh2_kex(ssh*) ../../third_party/openssh-portable/sshd.c:2417 \u003c\u003capplication\u003e\u003e+0x12d7c8\n[00249.738] 67443:67445\u003e    #3    0x00004135b1c20434 in main(int, char**) ../../third_party/openssh-portable/sshd.c:2269 \u003c\u003capplication\u003e\u003e+0x125434\n[00249.738] 67443:67445\u003e    #4    0x0000818e64827d04 in start_main(const start_params*) ../../zircon/third_party/ulib/musl/src/env/__libc_start_main.c:161 \u003clibc.so\u003e+0xe2d04\n[00249.738] 67443:67445\u003e    #5    0x0000818e648285e8 in __libc_start_main(zx_handle_t, int (*)(int, char**, char**)) ../../zircon/third_party/ulib/musl/src/env/__libc_start_main.c:280 \u003clibc.so\u003e+0xe35e8\n[00249.738] 67443:67445\u003e \n[00249.738] 67443:67445\u003e SUMMARY: AddressSanitizer: 12 byte(s) leaked in 1 allocation(s).\n\nI\u0027m trying to reproduce and debug.",
+      "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
