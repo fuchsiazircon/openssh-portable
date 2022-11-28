@@ -35,6 +35,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9a3227_8adecef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-28T22:08:28Z",
+      "side": 1,
+      "message": "https://bugzilla.mindrot.org/show_bug.cgi?id\u003d3244 - the second report covers this.\n\nI\u0027m seeing if I can shove this pointer into a static variable so cleanup_exit() can free it, but no luck so far. Since this leak exists upstream perhaps it\u0027s more prudent to suppress ASAN for this binary and try to fix after landing the uprev.",
+      "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8126f078_81c6add9",
