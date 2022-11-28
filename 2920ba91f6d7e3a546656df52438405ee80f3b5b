@@ -22,6 +22,30 @@
       },
       "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb2c1ab_3f8a9e31",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-28T21:45:36Z",
+      "side": -1,
+      "message": "ah but there\u0027s now a cleanup stanza starting on line 2452. odd that this leaks.",
+      "parentUuid": "bdf584e7_93e55b9e",
+      "range": {
+        "startLine": 2377,
+        "startChar": 0,
+        "endLine": 2381,
+        "endChar": 61
+      },
+      "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
