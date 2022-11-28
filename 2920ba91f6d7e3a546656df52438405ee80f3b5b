@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf584e7_93e55b9e",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-11-28T21:39:52Z",
+      "side": -1,
+      "message": "this automatic cleanup seems to have gone away, leading to the leak",
+      "range": {
+        "startLine": 2377,
+        "startChar": 0,
+        "endLine": 2381,
+        "endChar": 61
+      },
+      "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
