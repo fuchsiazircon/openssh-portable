@@ -70,6 +70,30 @@
       },
       "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc3d971_9e507525",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-28T22:41:03Z",
+      "side": -1,
+      "message": "The comment is slightly off. LSan scans the stack for locals in the _exit call(), so the fact that prop_hostkey is sitting on the stack is OK.\n\nThe issue is that the call to list_hostkey_types() allocates a string and returns a pointer. The call to compat_pkalg_proposal() then duplicates this string either through strdup or indirectly through match_filter_denylist. The buffer allocated by list_hostkey_types() is then unreachable. The fix is to remember the pointer that list_hostkey_types() returns and then free it after compat_pkalg_proposal(). I\u0027ll try that and send a PR upstream.",
+      "parentUuid": "a475628f_caf9cd19",
+      "range": {
+        "startLine": 2377,
+        "startChar": 0,
+        "endLine": 2381,
+        "endChar": 61
+      },
+      "revId": "2920ba91f6d7e3a546656df52438405ee80f3b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
