@@ -70,6 +70,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345920f3_f18a7619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-29T00:34:42Z",
+      "side": 1,
+      "message": "Fixed in the most recent patchset and submitted upstream at https://github.com/openssh/openssh-portable/pull/359/",
+      "parentUuid": "5369332b_fcfcd363",
+      "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8126f078_81c6add9",
@@ -83,6 +101,30 @@
       "writtenOn": "2022-11-28T21:56:49Z",
       "side": 1,
       "message": "maybe we can use this same hack below.",
+      "range": {
+        "startLine": 2245,
+        "startChar": 0,
+        "endLine": 2250,
+        "endChar": 6
+      },
+      "revId": "151aa6b9f3d9918f62af0c48a263d68c60ed94ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d02b5b_e6128dc7",
+        "filename": "sshd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-29T00:34:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8126f078_81c6add9",
       "range": {
         "startLine": 2245,
         "startChar": 0,
