@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e937fc7_c68a8e8e",
+        "filename": "fuchsia/fuchsia-compat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2022-11-29T21:18:23Z",
+      "side": 0,
+      "message": "Such a beautiful sea of red lines.",
+      "revId": "53b52aae3b8bacbedf8ee29fec602b791705ab71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
