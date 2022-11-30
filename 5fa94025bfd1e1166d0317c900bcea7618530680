@@ -16,6 +16,24 @@
       "message": "LSan in the GI roller identified another leak here:\n\n```\n[01357.390] 68365:68367\u003e \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n [01357.390] 68365:68367\u003e \u001b[1m\u001b[31mERROR: LeakSanitizer: detected memory leaks\n [01357.390] 68365:68367\u003e \u001b[1m\u001b[0m\n [01357.390] 68365:68367\u003e \u001b[1m\u001b[34mDirect leak of 512 byte(s) in 1 object(s) allocated from:\n [01357.390] 68365:68367\u003e \u001b[1m\u001b[0m   #0    0x00004009df70b5ac in malloc() compiler-rt/lib/asan/asan_malloc_linux.cpp:69 \u003clibclang_rt.asan.so\u003e+0x555ac\n [01357.390] 68365:68367\u003e    #1    0x00004081fa823968 in process_read(u_int32_t) ../../third_party/openssh-portable/sftp-server.c:824 \u003c\u003capplication\u003e\u003e+0x13968\n [01357.390] 68365:68367\u003e    #2.1  0x00004081fa82141c in process() ../../third_party/openssh-portable/sftp-server.c:1854 \u003c\u003capplication\u003e\u003e+0x1141c\n [01357.390] 68365:68367\u003e    #2    0x00004081fa82141c in sftp_server_main(int, char**, passwd*) ../../third_party/openssh-portable/sftp-server.c:2106 \u003c\u003capplication\u003e\u003e+0x1141c\n [01357.390] 68365:68367\u003e    #3    0x000081540e14ecf8 in start_main(const start_params*) ../../zircon/third_party/ulib/musl/src/env/__libc_start_main.c:161 \u003clibc.so\u003e+0xe2cf8\n [01357.390] 68365:68367\u003e    #4    0x000081540e14f5dc in __libc_start_main(zx_handle_t, int (*)(int, char**, char**)) ../../zircon/third_party/ulib/musl/src/env/__libc_start_main.c:280 \u003clibc.so\u003e+0xe35dc\n```\n \n It looks like the intent here is to realloc() buf if it needs to grow, but instead the code is calling realloc(NULL, ..) aka malloc() and assigning that on top of the existing \u0027buf\u0027 static which will leak if this grows more than once. The code looks so have been this way in upstream since March 2021:\n \nhttps://github.com/openssh/openssh-portable/commit/1269b8a686bf1254b03cd38af78167a04aa6ec88\n \nI do not know why the CQ bots failed to find this or how to directly test the sftp-server logic. I\u0027ll try the correct-looking change locally.",
       "revId": "5fa94025bfd1e1166d0317c900bcea7618530680",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a813fa8_f4b1238a",
+        "filename": "sftp-server.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-11-30T01:05:23Z",
+      "side": 1,
+      "message": "Fix uploaded in https://fxrev.dev/767974",
+      "parentUuid": "2cef9f23_bb015e48",
+      "revId": "5fa94025bfd1e1166d0317c900bcea7618530680",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
