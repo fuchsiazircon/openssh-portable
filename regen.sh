@@ -1,7 +1,6 @@
 #!/bin/bash
 
 source "$FUCHSIA_DIR"/tools/devshell/lib/vars.sh
-source "$FUCHSIA_DIR"/tools/devshell/lib/prebuilt.sh
 
 set -euxo pipefail
 
