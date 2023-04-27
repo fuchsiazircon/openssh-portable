@@ -135,7 +135,7 @@
 #define REEXEC_CONFIG_PASS_FD		(STDERR_FILENO + 3)
 #define REEXEC_MIN_FREE_FD		(STDERR_FILENO + 4)
 
-#if defined(__has_feature) && __has_feature(address_sanitizer)
+#if defined(__has_feature) && (__has_feature(address_sanitizer) || __has_feature(hwaddress_sanitizer))
 #include <sanitizer/lsan_interface.h>
 #endif
 
@@ -2245,7 +2245,7 @@ main(int ac, char **av)
 	/* NB: A previous attempt to avoid this leak was made using atexit, but
 	 * several failure paths call _exit which skips atexit. Instead we
 	 * simply ignore this known-to-leak global. */
-#if defined(__has_feature) && __has_feature(address_sanitizer)
+#if defined(__has_feature) && (__has_feature(address_sanitizer) || __has_feature(hwaddress_sanitizer))
 	__lsan_ignore_object(auth_opts);
 #endif
 
