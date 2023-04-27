@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065a07ee_d123901c",
+        "filename": "sshd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2023-04-27T22:35:13Z",
+      "side": 1,
+      "message": "is there a way to just ask if lsan is enabled? that seems more maintainable than keeping track of which other sanitizers enable leak checking",
+      "revId": "57819017d86b3cbe7342c9164cbad42b2b9e1f0e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
