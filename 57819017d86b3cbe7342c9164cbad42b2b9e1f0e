@@ -52,6 +52,24 @@
       "parentUuid": "2766a641_321697a1",
       "revId": "57819017d86b3cbe7342c9164cbad42b2b9e1f0e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca061541_02dd4054",
+        "filename": "sshd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-04-27T23:00:26Z",
+      "side": 1,
+      "message": "\u003e Is it valid to call __lsan_ignore_object() even if lsan is runtime-disabled? Seems like that should work and so we would only need to #ifdef to make sure the header is visible and the symbol can be called.\n\nYeah, it can be called as long as either the asan or hwasan or lsan runtime is linked in to define the symbol. Then even if the lsan runtime is off, this can still be called and do nothing. But for an unsanitized build the header and the runtime lib won\u0027t be available so I think we\u0027d still need at least a `__has_feature(*_sanitizer)` for those.",
+      "parentUuid": "8facd7b7_f41aba58",
+      "revId": "57819017d86b3cbe7342c9164cbad42b2b9e1f0e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
