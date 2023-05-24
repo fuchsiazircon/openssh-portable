@@ -6,11 +6,18 @@ LogLevel ERROR
 #   /data - authorized_keys are typically read from here when running on hardware, copied into minfs
 #           during the paving process.
 #   /boot - authorized_keys should only present be in bootfs when running Fuchsia in an emulator.
-#   authorized_keys_for_test_infra - This file is not expected to be present on any standard build,
-#           only on builds produced for automated testing. See go/fuchsia-ssh-for-testing.
+#   /config/data/authorized_keys - This file is not expected to be present on standard builds, only
+#           on those that need to inject keys for special circumstances, such as testing in infra.
+#           see go/fuchsia-ssh-for-testing for more informaton on that.
+#   /config/data/authorized_keys_for_test_infra - This file is being transitioned away from.
 #
 # These are combined since the sshd will only use the first AuthorizedKeysFile line.
-AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /config/data/authorized_keys_for_test_infra
+AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /config/data/authorized_keys_for_test_infra /config/data/authorized_keys
+
+# Enable SSH using Certificate Authority-issued SSH credentials.  These are not expected to be
+# present in most builds, and products will add keys to this location in config-data to enable this
+# feature.
+TrustedUserCAKeys	/config/data/ssh_ca_pub_keys
 
 # We disallow password authentication completely (it's unsupported irrespective of this
 # configuration), so all auth is key-based. Bump the MaxAuthTries limit to accommodate users with
