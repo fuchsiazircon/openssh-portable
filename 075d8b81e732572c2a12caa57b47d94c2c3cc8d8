@@ -22,6 +22,30 @@
       },
       "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d4921e_a5bc2ef9",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-24T19:09:32Z",
+      "side": 1,
+      "message": "http://fxrev.dev/861324 does this.",
+      "parentUuid": "c34da1bd_5a91cf4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
