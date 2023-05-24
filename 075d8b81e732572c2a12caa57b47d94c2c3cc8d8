@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c311084a_8a026aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2023-05-24T23:34:45Z",
+      "side": 1,
+      "message": "Can you verify that if this configuration is present on and ssh_ca_pub_keys is not present that we don\u0027t end up presenting a certificate to a device and getting an auth failure before trying keypair authentication? It\u0027s not clear to me in which order the auth methods are attempted and how errors are treated.",
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34da1bd_5a91cf4c",
@@ -43,6 +60,29 @@
         "startChar": 3,
         "endLine": 9,
         "endChar": 32
+      },
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291aeed0_3eab2980",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2023-05-24T23:34:45Z",
+      "side": 1,
+      "message": "nit: is this a tab? it looks like we\u0027re inconsistent here about tab vs spaces",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 18
       },
       "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
