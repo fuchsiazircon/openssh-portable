@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd56bc83_620ad17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-25T23:19:44Z",
+      "side": 1,
+      "message": "I\u0027ve verified that while using this file, and without using ssh_ca_pub_keys, starting an emulator (`ffx emu start`) will connect to the ffx daemon, and I don\u0027t get a prompt for the CA-based keys.\n\nbased on the logs, I just see a successful connection via ssh:\n```\n[00008.389] 15081:15083\u003e [sshd-host] INFO: [src/developer/sshd-host/service.cc(156)] listen() for inbound SSH connections port\u003d22\n[00008.390] 15081:15083\u003e [sshd-host] INFO: [src/developer/sshd-host/service.cc(183)] Waiting for next connection\n...\n[00009.600] 01103:01171\u003e [mdns] INFO: Starting mDNS on interface ethp0004 using port 5353\n...\n[00010.486] 15081:15083\u003e [sshd-host] INFO: [src/developer/sshd-host/service.cc(220)] accepted connection remote\u003dfe80::\u003credacted\u003ef%ethp0004:49530\n```\n\nSo it looks like adding the config, but not providing the CA cert keys is fine.  Will also try with the CA certs provided that match my key.",
+      "parentUuid": "c311084a_8a026aba",
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34da1bd_5a91cf4c",
         "filename": "fuchsia/sshd_config",
         "patchSetId": 1
