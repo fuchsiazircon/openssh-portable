@@ -18,6 +18,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afb4d1a_e58ee823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35536
+      },
+      "writtenOn": "2023-05-25T12:48:34Z",
+      "side": 1,
+      "message": "LGTM % nit.",
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34da1bd_5a91cf4c",
@@ -60,6 +77,29 @@
         "startChar": 3,
         "endLine": 9,
         "endChar": 32
+      },
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1150633_4e35a757",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 35536
+      },
+      "writtenOn": "2023-05-25T12:48:34Z",
+      "side": 1,
+      "message": "super nit: in prose, avoid short forms; maybe \"on infrastructure bots\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 89,
+        "endLine": 10,
+        "endChar": 97
       },
       "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
