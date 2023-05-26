@@ -71,6 +71,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9455cb_9a84cc1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-26T19:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23a8918f_8624bbf7",
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34da1bd_5a91cf4c",
@@ -141,6 +159,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01633bb8_0658ae35",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-26T19:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1150633_4e35a757",
+      "range": {
+        "startLine": 10,
+        "startChar": 89,
+        "endLine": 10,
+        "endChar": 97
+      },
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "291aeed0_3eab2980",
@@ -154,6 +196,30 @@
       "writtenOn": "2023-05-24T23:34:45Z",
       "side": 1,
       "message": "nit: is this a tab? it looks like we\u0027re inconsistent here about tab vs spaces",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d09573_9c93f4be",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-26T19:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291aeed0_3eab2980",
       "range": {
         "startLine": 20,
         "startChar": 17,
