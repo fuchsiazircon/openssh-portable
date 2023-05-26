@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23a8918f_8624bbf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-05-26T18:55:10Z",
+      "side": 1,
+      "message": "If CA roots are provided in the device configuration, ffx does appear to use the CA-signed keys in preference to the bare ssh pub/private keys in the `AuthorizedKeysFile\u0027 listing.  But if those CA roots aren\u0027t present in the device, ffx connects without triggering a touch prompt, so I think this is working the way we want it to.",
+      "parentUuid": "bd56bc83_620ad17e",
+      "revId": "075d8b81e732572c2a12caa57b47d94c2c3cc8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34da1bd_5a91cf4c",
         "filename": "fuchsia/sshd_config",
         "patchSetId": 1
