@@ -44,6 +44,19 @@
 
 #include "atomicio.h"
 
+// Do not instrument this function with function-type-mismatch checks since `f`
+// could be either `read` or `write`. Each of them takes a different type for
+// the 2nd buffer argument. `write` accepts a const void* whereas `read` accepts
+// a regular void*. Ideally, we'd have a `atomicio6` for both `read` and
+// `write`.
+#if __has_feature(undefined_behavior_sanitizer)
+__attribute__((no_sanitize("function")))
+#endif
+static inline ssize_t call_readwrite(ssize_t (*f) (int, void *, size_t),
+                                     int fd, void *buf, size_t n) {
+  return f(fd, buf, n);
+}
+
 /*
  * ensure all of data on socket comes through. f==read || f==vwrite
  */
@@ -63,7 +76,7 @@ atomicio6(ssize_t (*f) (int, void *, size_t), int fd, void *_s, size_t n,
 	pfd.events = POLLIN|POLLOUT;
 #endif
 	while (n > pos) {
-		res = (f) (fd, s + pos, n - pos);
+		res = call_readwrite(f, fd, s + pos, n - pos);
 		switch (res) {
 		case -1:
 			if (errno == EINTR) {
