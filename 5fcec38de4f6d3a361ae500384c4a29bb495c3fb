@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f60b04_24d81b83",
+        "filename": "atomicio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2023-06-02T21:57:15Z",
+      "side": 1,
+      "message": "It\u0027d be nicer if `no_sanitize` was usable as a statement attribute so you didn\u0027t have to introduce a new function, this might be something worth looking into.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "5fcec38de4f6d3a361ae500384c4a29bb495c3fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
