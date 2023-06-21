@@ -20,6 +20,11 @@ AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /con
 # feature.
 TrustedUserCAKeys /config/data/ssh_ca_pub_keys
 
+# This is an opion specific to the Fuchsia fork which disables validation of the "valid_after" field
+# of CA-signed ssh key certificates, so that ssh can be used when the current time has not been able
+# to be synced with, and the system is using the backstop time.
+IgnoreValidAfter yes
+
 # We disallow password authentication completely (it's unsupported irrespective of this
 # configuration), so all auth is key-based. Bump the MaxAuthTries limit to accommodate users with
 # many keys added to their SSH agent.
