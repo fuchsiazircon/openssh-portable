@@ -19,6 +19,7 @@ AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /con
 # present in most builds, and products will add keys to this location in config-data to enable this
 # feature.
 TrustedUserCAKeys /config/data/ssh_ca_pub_keys
+IgnoreValidAfter	yes
 
 # We disallow password authentication completely (it's unsupported irrespective of this
 # configuration), so all auth is key-based. Bump the MaxAuthTries limit to accommodate users with
