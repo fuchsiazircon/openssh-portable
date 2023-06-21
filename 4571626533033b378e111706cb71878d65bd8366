@@ -33,6 +33,24 @@
       "message": "It\u0027s probably worth a comment inline describing that this is specific to the Fuchsia fork of opensshd and linking to the bug documenting the feature.",
       "revId": "4571626533033b378e111706cb71878d65bd8366",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f46bc1_9cac5f34",
+        "filename": "fuchsia/sshd_config",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-06-21T22:29:26Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem to have a bug, but I\u0027ve added a comment that it\u0027s fuchsia-specific, and reiterating the reasoning for adding it from the CL that added the option.",
+      "parentUuid": "44c6de3e_49e5b21d",
+      "revId": "4571626533033b378e111706cb71878d65bd8366",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
