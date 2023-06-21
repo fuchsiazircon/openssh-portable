@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f76ab4_211ab219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-06-21T19:10:58Z",
+      "side": 1,
+      "message": "This was missed in the earlier alignment with the other sshd-host config files.",
+      "revId": "4571626533033b378e111706cb71878d65bd8366",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
