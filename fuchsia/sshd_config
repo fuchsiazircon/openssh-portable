@@ -9,11 +9,10 @@ LogLevel ERROR
 #   /config/data/authorized_keys - This file is not expected to be present on standard builds, only
 #           on those that need to inject keys for special circumstances, such as when being tested
 #           from automated infrastructure.
-#           see go/fuchsia-ssh-for-testing for more informaton on that.
-#   /config/data/authorized_keys_for_test_infra - This file is being transitioned away from.
+#           See go/fuchsia-ssh-for-testing for more informaton on that.
 #
 # These are combined since the sshd will only use the first AuthorizedKeysFile line.
-AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /config/data/authorized_keys_for_test_infra /config/data/authorized_keys
+AuthorizedKeysFile /data/ssh/authorized_keys /boot/data/ssh/authorized_keys /config/data/authorized_keys
 
 # Enable SSH using Certificate Authority-issued SSH credentials.  These are not expected to be
 # present in most builds, and products will add keys to this location in config-data to enable this
