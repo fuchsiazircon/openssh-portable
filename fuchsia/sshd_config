@@ -1,5 +1,7 @@
 HostKey /data/ssh/ssh_host_ed25519_key
 
+# DO NOT SUBMIT - checking to make sure the CQ error isn't my fault
+# LogLevel INFO
 LogLevel ERROR
 
 # Zero or more authorized_keys files may be present under different scenarios:
