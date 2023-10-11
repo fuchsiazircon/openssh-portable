@@ -63,8 +63,8 @@ source_set("fuchsia-compat") {
   ]
   configs += [ ":fuchsia" ]
   deps = [
-    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_cpp_wire",
-    "//sdk/fidl/fuchsia.io:fuchsia.io_cpp_wire",
+    "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_cpp",
+    "//sdk/fidl/fuchsia.io:fuchsia.io_cpp",
     "//sdk/lib/fdio",
     "//src/lib/loader_service",
     "//zircon/system/ulib/async-loop",
