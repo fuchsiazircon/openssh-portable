@@ -46,6 +46,10 @@ config("fuchsia") {
     "-Wno-write-strings",
     "-Wno-unused-but-set-variable",
     "-Wno-builtin-macro-redefined",
+
+    # UBSan detects the use of misaligned pointers that reach compiler builtins,
+    # like memcpy. Disable this check for upstream code
+    "-fno-sanitize=alignment",
   ]
 
   configs = [
