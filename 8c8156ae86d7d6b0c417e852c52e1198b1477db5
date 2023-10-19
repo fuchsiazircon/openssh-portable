@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2a9f3e_f9a12a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2023-10-19T19:41:52Z",
+      "side": 1,
+      "message": "Hi, Leo. I think this is the right change roughly, but I think I\u0027ve made it in the wrong place. If you have a chance, can you get this put in the right build file. I don\u0027t think I\u0027ll have time before I leave. If not, please relate this in the linked bug.",
+      "revId": "8c8156ae86d7d6b0c417e852c52e1198b1477db5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
