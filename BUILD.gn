@@ -12,6 +12,21 @@ group("openssh-tools") {
   ]
 }
 
+fuchsia_package("scp-shell-pkg") {
+  package_name = "scp"
+  deps = [ ":scp" ]
+}
+
+fuchsia_package("ssh-shell-pkg") {
+  package_name = "ssh"
+  deps = [ ":ssh" ]
+}
+
+fuchsia_package("ssh-keygen-shell-pkg") {
+  package_name = "ssh-keygen"
+  deps = [ ":ssh-keygen" ]
+}
+
 fuchsia_shell_package("scp-shell") {
   package_name = "scp"
   deps = [ ":scp" ]
