@@ -6,9 +6,9 @@ import("//build/components.gni")
 
 group("openssh-tools") {
   deps = [
-    ":scp-shell",
-    ":ssh-keygen-shell",
-    ":ssh-shell",
+    ":scp-shell-pkg",
+    ":ssh-keygen-shell-pkg",
+    ":ssh-shell-pkg",
   ]
 }
 
@@ -23,21 +23,6 @@ fuchsia_package("ssh-shell-pkg") {
 }
 
 fuchsia_package("ssh-keygen-shell-pkg") {
-  package_name = "ssh-keygen"
-  deps = [ ":ssh-keygen" ]
-}
-
-fuchsia_shell_package("scp-shell") {
-  package_name = "scp"
-  deps = [ ":scp" ]
-}
-
-fuchsia_shell_package("ssh-shell") {
-  package_name = "ssh"
-  deps = [ ":ssh" ]
-}
-
-fuchsia_shell_package("ssh-keygen-shell") {
   package_name = "ssh-keygen"
   deps = [ ":ssh-keygen" ]
 }
