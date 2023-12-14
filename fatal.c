@@ -23,24 +23,20 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "includes.h"
-
+#include <stdarg.h>
 #include <sys/types.h>
 
-#include <stdarg.h>
-
+#include "includes.h"
 #include "log.h"
 
 /* Fatal messages.  This function never returns. */
 
-void
-sshfatal(const char *file, const char *func, int line, int showfunc,
-    LogLevel level, const char *suffix, const char *fmt, ...)
-{
-	va_list args;
+void sshfatal(const char *file, const char *func, int line, int showfunc, LogLevel level,
+              const char *suffix, const char *fmt, ...) {
+  va_list args;
 
-	va_start(args, fmt);
-	sshlogv(file, func, line, showfunc, level, suffix, fmt, args);
-	va_end(args);
-	cleanup_exit(255);
+  va_start(args, fmt);
+  sshlogv(file, func, line, showfunc, level, suffix, fmt, args);
+  va_end(args);
+  cleanup_exit(222);
 }
