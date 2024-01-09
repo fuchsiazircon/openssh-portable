@@ -41,7 +41,7 @@
 int
 _ssh_compat_getentropy(void *s, size_t len)
 {
-#ifdef WITH_OPENSSL
+#if defined(WITH_OPENSSL) && defined(OPENSSL_PRNG_ONLY)
 	if (RAND_bytes(s, len) <= 0)
 		fatal("Couldn't obtain random bytes (error 0x%lx)",
 		    (unsigned long)ERR_get_error());
@@ -50,8 +50,17 @@ _ssh_compat_getentropy(void *s, size_t len)
 	ssize_t r;
 	size_t o = 0;
 
+<<<<<<< HEAD   (17e852 [assembly] Remove unused ssh shell package)
 #ifdef HAVE_GETENTROPY
 	if (r = getentropy(s, len) == 0)
+=======
+#ifdef WITH_OPENSSL
+	if (RAND_bytes(s, len) == 1)
+		return 0;
+#endif
+#ifdef HAVE_GETENTROPY
+	if ((r = getentropy(s, len)) == 0)
+>>>>>>> BRANCH (95cd4a better detection of broken -fzero-call-used-regs)
 		return 0;
 #endif /* HAVE_GETENTROPY */
 #ifdef HAVE_GETRANDOM
