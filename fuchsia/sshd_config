@@ -34,7 +34,7 @@ MaxSessions 20
 Protocol 2
 TCPKeepAlive yes
 ClientAliveInterval 1
-ClientAliveCountMax 10
+ClientAliveCountMax 20
 
 Subsystem sftp /pkg/bin/sftp-server
 Subsystem sl4f /pkg/bin/sl4f-server
