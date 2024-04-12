@@ -120,8 +120,6 @@ static_library("libssh") {
     "ed25519.c",
     "entropy.c",
     "fatal.c",
-    "fe25519.c",
-    "ge25519.c",
     "gss-genr.c",
     "hash.c",
     "hmac.c",
@@ -151,7 +149,6 @@ static_library("libssh") {
     "progressmeter.c",
     "readpass.c",
     "rijndael.c",
-    "sc25519.c",
     "sftp-realpath.c",
     "smult_curve25519_ref.c",
     "sntrup761.c",
@@ -167,7 +164,6 @@ static_library("libssh") {
     "umac.c",
     "umac128.c",
     "utf8.c",
-    "verify.c",
     "xmalloc.c",
   ]
   configs += [ ":fuchsia" ]
