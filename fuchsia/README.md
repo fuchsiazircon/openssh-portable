@@ -18,22 +18,12 @@ present.
 
 ## User Keys
 
-The `jiri` tool is configured to run a script on checkout that provisions a
-user specific SSH key into `$FUCHSIA_DIR/.ssh/pkey` and an associated
-authorized_keys file into `$FUCHSIA_DIR/.ssh/authorized_keys`. Users are free
-to replace the contents of the authorized_keys file with their preferred keys
-if they desire, for example to add keys from your ssh-agent, one might
-invoke: `ssh-add -L > $FUCHSIA_DIR/.ssh/authorized_keys`.
+User keys are configured and managed by using ffx. See
+[SSH keys](https://fuchsia.dev/fuchsia-src/development/sdk/ffx/create-ssh-keys-for-devices)
+for details.
 
-User keys can be provisioned to Fuchsia devices in several ways:
-
-* During "paving", using the `bootserver` tools `--authorized-keys` argument
-  (`fx pave` does this).
-* By embedding keys into the build, using the `extra_authorized_keys` build
-  argument. This approach is not recommended, as the image artifacts produced
-  by a build in this case are by side effect specialized to the given keys.
-* By some usual on-target means, such as fetching the keys from Github:
-  `curl -o /data/ssh/authorized_keys https://github.com/<username>.keys`
+For development usage, the authorized public keys are added when flashing
+or starting the emulator via _ffx_.
 
 ## Notes
 
@@ -46,7 +36,7 @@ User keys can be provisioned to Fuchsia devices in several ways:
 * Fuchsia supports a `ignore_valid_after` configuration option to ignore the
   `valid_after` date check when authenticating via certificate. This is used
   during development to connect to devices that do not have a synchronized time
-  source. See https://fxrev.dev/302848 for details.
+  source. See [fxr/302848](https://fxrev.dev/302848) for details.
 * Fuchsia does not support password authentication.
 
 ## Client
@@ -55,7 +45,8 @@ The clients are built but don't work yet.
 
 ## Updating
 
-To update Fuchsia's fork to a new version of openssh-portable perform the following steps:
+To update Fuchsia's fork to a new version of openssh-portable perform the
+following steps:
 
 1. Identify a released version of openssh-portable and find the corresponding
 tag prefixed by 'upstream' in our mirror.
