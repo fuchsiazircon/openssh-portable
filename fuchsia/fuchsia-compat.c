@@ -227,7 +227,6 @@ static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, ch
   const char* command = lr->command;
   char** env = lr->env;
 
-  // TODO(fxbug.dev/42121054): replace most of this with a "shell runner" instead
   const char* argv[ARGV_MAX];
   int argc = 1;
   argv[0] = ZX_SHELL_DEFAULT;
@@ -268,6 +267,42 @@ static zx_status_t spawn_launch_request(LaunchRequest* lr, zx_handle_t* proc, ch
   uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE | FDIO_SPAWN_CLONE_UTC_CLOCK;
   return fdio_spawn_etc(get_container_job(), flags, argv[0], argv, (const char* const*)env, 4,
                         actions, proc, err_msg);
+}
+
+void do_execv_subcommand(const char* cmd, const char** argv, int extra_fd) {
+  zx_status_t status;
+  zx_handle_t ldsvc_hnd;
+  zx_handle_t proc;
+  char err_msg[FDIO_SPAWN_ERR_MSG_MAX_LENGTH];
+
+  status = loader_service_connect(ldsvc, &ldsvc_hnd);
+  if (status != ZX_OK) {
+    fprintf(stderr, "failed to connect to loader service: %s\n", zx_status_get_string(status));
+    exit(1);
+  }
+  fdio_spawn_action_t actions[] = {
+      {
+          .action = FDIO_SPAWN_ACTION_ADD_HANDLE,
+          .h = {.id = PA_LDSVC_LOADER, .handle = ldsvc_hnd},
+      },
+      {
+          .action = FDIO_SPAWN_ACTION_CLONE_FD,
+          .fd = {.local_fd = extra_fd, .target_fd = extra_fd},
+      },
+  };
+
+  uint32_t flags = FDIO_SPAWN_CLONE_JOB | FDIO_SPAWN_CLONE_NAMESPACE | FDIO_SPAWN_CLONE_UTC_CLOCK |
+                   FDIO_SPAWN_CLONE_STDIO | FDIO_SPAWN_CLONE_ENVIRON;
+  status = fdio_spawn_etc(get_container_job(), flags, cmd, argv, NULL,
+                          sizeof(actions) / sizeof(actions[0]), actions, &proc, err_msg);
+
+  if (status == ZX_OK) {
+    exit(0);
+  }
+
+  fprintf(stderr, "Error trying to exec %s: %s\n", cmd, err_msg);
+  fprintf(stderr, " status=%d (%s)\n", status, zx_status_get_string(status));
+  exit(1);
 }
 
 static int child_thread_func(void* voidp) {

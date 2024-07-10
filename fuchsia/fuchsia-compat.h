@@ -37,6 +37,9 @@ int fuchsia_launch_child(const char* command, char** env, int in, int out, int e
 // client.
 int fuchsia_open_pty_client(int fd, uint32_t id);
 
+// Run a different command and terminate this one.
+void do_execv_subcommand(const char* cmd, const char** argv, int extra_fd);
+
 __END_CDECLS
 
 #endif  // THIRD_PARTY_OPENSSH_PORTABLE_FUCHSIA_FUCHSIA_COMPAT_H_

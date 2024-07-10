@@ -301,6 +301,62 @@ executable("ssh") {
   ]
 }
 
+executable("sshd-session") {
+  sources = [
+    "audit-bsm.c",
+    "audit-linux.c",
+    "audit.c",
+    "auth-bsdauth.c",
+    "auth-krb5.c",
+    "auth-options.c",
+    "auth-pam.c",
+    "auth-passwd.c",
+    "auth-rhosts.c",
+    "auth-shadow.c",
+    "auth-sia.c",
+    "auth.c",
+    "auth2-chall.c",
+    "auth2-gss.c",
+    "auth2-hostbased.c",
+    "auth2-kbdint.c",
+    "auth2-none.c",
+    "auth2-passwd.c",
+    "auth2-pubkey.c",
+    "auth2-pubkeyfile.c",
+    "auth2.c",
+    "groupaccess.c",
+    "gss-serv-krb5.c",
+    "gss-serv.c",
+    "loginrec.c",
+    "monitor.c",
+    "monitor_wrap.c",
+    "platform.c",
+    "sandbox-capsicum.c",
+    "sandbox-darwin.c",
+    "sandbox-null.c",
+    "sandbox-pledge.c",
+    "sandbox-rlimit.c",
+    "sandbox-seccomp-filter.c",
+    "sandbox-solaris.c",
+    "sandbox-systrace.c",
+    "servconf.c",
+    "serverloop.c",
+    "session.c",
+    "sftp-common.c",
+    "sftp-server.c",
+    "srclimit.c",
+    "sshd-session.c",
+    "sshlogin.c",
+    "sshpty.c",
+    "uidswap.c",
+  ]
+  configs += [ ":fuchsia" ]
+  deps = [
+    ":libssh",
+    ":sk",
+  ]
+}
+
 executable("sshd") {
   sources = [
     "audit-bsm.c",

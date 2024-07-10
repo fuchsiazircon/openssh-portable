@@ -24,6 +24,7 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include "fuchsia-compat.h"
 #include "includes.h"
 
 #include <sys/types.h>
@@ -682,7 +683,10 @@ send_rexec_state(int fd, struct sshbuf *conf)
 {
 	struct sshbuf *m = NULL, *inc = NULL, *hostkeys = NULL;
 	struct include_item *item = NULL;
-	int r, sz;
+	int r;
+#ifndef __Fuchsia__
+	int sz;
+#endif
 
 	debug3_f("entering fd = %d config len %zu", fd,
 	    sshbuf_len(conf));
@@ -722,10 +726,12 @@ send_rexec_state(int fd, struct sshbuf *conf)
 	    (r = sshbuf_put_stringb(m, inc)) != 0)
 		fatal_fr(r, "compose config");
 
+#ifndef __Fuchsia__
 	/* We need to fit the entire message inside the socket send buffer */
 	sz = ROUNDUP(sshbuf_len(m) + 5, 16*1024);
 	if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &sz, sizeof sz) == -1)
 		fatal_f("setsockopt SO_SNDBUF: %s", strerror(errno));
+#endif
 
 	if (ssh_msg_send(fd, 0, m) == -1)
 		error_f("ssh_msg_send failed");
@@ -1650,7 +1656,11 @@ main(int ac, char **av)
 		fatal("rexec_argc %d < 0", rexec_argc);
 	rexec_argv = xcalloc(rexec_argc + 3, sizeof(char *));
 	/* Point to the sshd-session binary instead of sshd */
+#ifdef __Fuchsia__
+	rexec_argv[0] = "pkg/bin/sshd-session";
+#else
 	rexec_argv[0] = options.sshd_session_path;
+#endif
 	for (i = 1; i < (u_int)rexec_argc; i++) {
 		debug("rexec_argv[%d]='%s'", i, saved_argv[i]);
 		rexec_argv[i] = saved_argv[i];
@@ -1784,7 +1794,11 @@ main(int ac, char **av)
 	closefrom(REEXEC_MIN_FREE_FD);
 
 	ssh_signal(SIGHUP, SIG_IGN); /* avoid reset to SIG_DFL */
+#ifdef __Fuchsia__
+	do_execv_subcommand(rexec_argv[0], (const char**)rexec_argv, REEXEC_CONFIG_PASS_FD);
+#else
 	execv(rexec_argv[0], rexec_argv);
+#endif
 
 	fatal("rexec of %s failed: %s", rexec_argv[0], strerror(errno));
 }
