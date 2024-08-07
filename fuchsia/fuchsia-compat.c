@@ -32,6 +32,7 @@
 
 #include "fuchsia/loader-wrapper.h"
 #include "includes.h"
+#include "log.h"
 #include "misc.h"
 #include "openbsd-compat/bsd-misc.h"
 #include "xmalloc.h"
@@ -310,6 +311,7 @@ static int child_thread_func(void* voidp) {
 
 // Note: **env is consumed by this function and will be freed.
 pid_t fuchsia_launch_child(const char* command, char** env, int in, int out, int err) {
+  logit_f("Launching child %s", command);
   LaunchRequest* lr = make_launch_request(command, env, in, out, err);
   pid_t pid = lr->pid;
   get_child(pid)->state = RUNNING;
