@@ -65,10 +65,10 @@ source_set("fuchsia-compat") {
   deps = [
     "//sdk/fidl/fuchsia.hardware.pty:fuchsia.hardware.pty_cpp",
     "//sdk/fidl/fuchsia.io:fuchsia.io_cpp",
+    "//sdk/lib/async-loop",
+    "//sdk/lib/async-loop:async-loop-default",
     "//sdk/lib/fdio",
     "//src/lib/loader_service",
-    "//zircon/system/ulib/async-loop",
-    "//zircon/system/ulib/async-loop:async-loop-default",
     "//zircon/system/ulib/fbl",
     "//zircon/system/ulib/fdio-caller",
     "//zircon/system/ulib/zircon-internal",
