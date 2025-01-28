@@ -14,7 +14,7 @@ __BEGIN_CDECLS
 
 typedef struct loader_service loader_service_t;
 
-uint32_t lib_dir_open_flags();
+uint64_t lib_dir_open_flags();
 
 // Create a new file-descriptor backed fuchsia.ldsvc.Loader service capable of handling any number
 // of clients.

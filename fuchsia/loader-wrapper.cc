@@ -11,10 +11,9 @@
 #include <fbl/unique_fd.h>
 #include <src/lib/loader_service/loader_service.h>
 
-uint32_t lib_dir_open_flags() {
-  return static_cast<uint32_t>(fuchsia_io::wire::OpenFlags::kRightReadable |
-                               fuchsia_io::wire::OpenFlags::kRightExecutable |
-                               fuchsia_io::wire::OpenFlags::kDirectory);
+uint64_t lib_dir_open_flags() {
+  return uint64_t{fuchsia_io::wire::kPermReadable | fuchsia_io::wire::kPermExecutable |
+                  fuchsia_io::wire::Flags::kProtocolDirectory};
 }
 
 struct loader_service {

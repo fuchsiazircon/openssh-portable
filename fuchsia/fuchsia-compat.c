@@ -92,7 +92,7 @@ void fuchsia_init_async(void) {
   }
 
   int boot_lib_dir;
-  status = fdio_open_fd("/boot/lib", lib_dir_open_flags(), &boot_lib_dir);
+  status = fdio_open3_fd("/boot/lib", lib_dir_open_flags(), &boot_lib_dir);
   if (status != ZX_OK) {
     fprintf(stderr, "fatal: failed to open /boot/lib: %d\n", status);
     exit(1);
